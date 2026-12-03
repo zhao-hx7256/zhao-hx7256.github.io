@@ -122,9 +122,12 @@
     </div>
     <div class="tags">
       <span class="tag">AI 适用性判断</span>
-      <span class="tag">Agent 工作流</span>
+      <span class="tag">Agent 工作流 · Dify</span>
+      <span class="tag">Prompt Engineering</span>
+      <span class="tag">RAG 知识库检索</span>
       <span class="tag">评测与度量</span>
-      <span class="tag">需求定义</span>
+      <span class="tag">Vibe Coding · Cursor</span>
+      <span class="tag">需求定义 · PRD</span>
     </div>
   </section>
 
@@ -146,12 +149,18 @@
         <div class="k">AI 答错了会怎样</div>
         <div class="v">最坏结果是措辞不够好，而不是把急症放走。急症召回 100%、误拦 0%，这两条是红线，写死在代码里，不交给概率。</div>
       </div>
+      <div class="point">
+        <div class="k">竞品查完，位置换了一个说法</div>
+        <div class="v">查了 4 类玩家：全院 HIS（贝塔猫等，用户是医生）、平台问诊（京东健康、爱宠医生，且已有免费真人问诊）、AI 自检轻工具（停在给参考、不承接交易）、国际设备厂商（路径不可复制）。结论是不做「更聪明的 AI 问诊」，做「诊所自己能控的入口」，且问完要变成一张预约单——差别在闭环，不在智能。</div>
+      </div>
 
       <div class="stats">
         <span class="stat"><b>52</b>REST 接口</span>
         <span class="stat"><b>219</b>自动化测试</span>
         <span class="stat"><b>30/30</b>导诊评测通过</span>
-        <span class="stat"><b>0.2s</b>急症拦截</span>
+        <span class="stat"><b>100% / 0%</b>急症召回 / 误拦</span>
+        <span class="stat"><b>0.2s</b>急症拦截（不调模型）</span>
+        <span class="stat"><b>P50 4.0s</b>导诊响应</span>
         <span class="stat"><b>¥0.0012</b>单次导诊</span>
       </div>
 
@@ -199,11 +208,12 @@
   <section>
     <div class="label">能做什么</div>
     <ul class="plain">
-      <li><b>Agent / 工作流设计</b>　Dify 21 节点工作流：意图路由、槽位状态机、工具调用、兜底转人工</li>
-      <li><b>提示词工程</b>　输出结构化（三行字段由代码解析）、合规拦截、约束优先级</li>
-      <li><b>评测与度量</b>　写评测用例与断言口径、定北极星与红线，能说清哪些数现在测不到</li>
-      <li><b>需求与文档</b>　两份 PRD、评测明细、BUG 根因记录</li>
-      <li><b>工程协作</b>　能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
+      <li><b>Agent / 工作流设计</b>　Dify 21 节点工作流：意图路由、多轮槽位状态机、工具调用（Function Calling）、知识库检索（RAG）、兜底转人工</li>
+      <li><b>提示词工程</b>　结构化输出（三行字段交代码解析）、约束优先级、否定词与时态处理、合规拦截</li>
+      <li><b>评测与度量</b>　评测用例与断言口径、badcase 复盘、北极星指标与红线、P50/P95 延迟与召回率</li>
+      <li><b>需求与文档</b>　PRD、状态机、权限矩阵、验收清单、BUG 根因记录</li>
+      <li><b>AI 编程（Vibe Coding）</b>　用 Cursor / Claude Code 把需求直接推成可运行的产品，能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
+      <li><b>数据与竞品</b>　SQL / Excel 基础数据处理；做过 4 类竞品的定位分析</li>
     </ul>
   </section>
 
