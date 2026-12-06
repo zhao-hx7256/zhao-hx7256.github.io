@@ -105,29 +105,54 @@
   /* ---------- 证据索引 ---------- */
   .proof{margin-top:26px;border-top:1px solid var(--line-soft);padding-top:20px}
   .proof > .h{
-    display:flex;align-items:baseline;gap:10px;font-size:12px;letter-spacing:.12em;color:var(--faint);
-    margin-bottom:6px;
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;
+    color:var(--faint);margin-bottom:6px;
   }
   .proof > .h span{letter-spacing:0;font-size:12px}
+  .proof > .h .hint{
+    font-style:normal;font-size:11.5px;letter-spacing:0;
+    color:var(--accent);opacity:.85;
+  }
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
   .cell{
     display:block;padding:11px 0 12px;border-bottom:1px solid var(--line-soft);
-    color:var(--text);border-bottom-color:var(--line-soft);
+    color:var(--text);
   }
   .cell:hover{color:var(--accent)}
   .cell .row1{display:flex;align-items:baseline;gap:8px}
-  .cell .num{font-size:11px;color:#B3B1A9;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-  .cell .name{font-size:13.5px;font-weight:500}
+  .cell .num{
+    font-size:11px;color:#B3B1A9;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+    transition:color .15s;
+  }
+  .cell:hover .num{color:var(--accent)}
+  .cell .name{
+    font-size:13.5px;font-weight:500;
+    border-bottom:1px solid rgba(15,110,86,.3);padding-bottom:1px;
+    transition:border-bottom-color .15s;
+  }
+  .cell:hover .name{border-bottom-color:var(--accent)}
+  .cell .name::after{
+    content:"↗";font-size:9.5px;font-weight:400;color:var(--accent);
+    opacity:.6;margin-left:5px;vertical-align:1.5px;
+  }
+  .cell:hover .name::after{opacity:1}
   .cell .dot{
     width:5px;height:5px;border-radius:50%;background:var(--accent);
     display:inline-block;margin-left:2px;transform:translateY(-2px)
   }
-  .cell .desc{font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:2px;padding-left:28px}
-  .cell.soon{cursor:default}
-  .cell.soon .name{color:var(--faint)}
+  .cell .desc{
+    font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:2px;padding-left:28px;
+    transition:color .15s;
+  }
+  .cell:hover .desc{color:var(--muted)}
+  .cell.soon{cursor:default;border-bottom-color:var(--line-soft)}
+  .cell.soon .name{color:var(--faint);border-bottom:0}
+  .cell.soon .name::after{content:none}
   .cell.soon:hover{color:var(--faint)}
+  .cell.soon:hover .num,.cell.soon:hover .desc{color:inherit}
   .more{font-size:12.5px;color:var(--faint);line-height:1.7;margin-top:14px}
-  .more a{border-bottom:1px solid var(--line-soft)}
+  .more a{color:var(--accent);border-bottom:1px solid rgba(15,110,86,.3);padding-bottom:1px}
+  .more a:hover{border-bottom-color:var(--accent)}
 
   /* ---------- 底部能力 ---------- */
   ul.plain{list-style:none}
@@ -274,7 +299,7 @@
       </div>
 
       <div class="proof">
-        <div class="h">证据 <span>· 7 份材料 + 源码，点开即看</span></div>
+        <div class="h">证据 <span>· 7 份材料 + 源码</span><em class="hint">点标题打开 ↗</em></div>
         <div class="grid">
           <a class="cell" href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">
             <div class="row1"><span class="num">01</span><span class="name">在线演示（完整站）</span><span class="dot"></span></div>
@@ -364,7 +389,7 @@
       </div>
 
       <div class="proof">
-        <div class="h">证据 <span>· 2 份</span></div>
+        <div class="h">证据 <span>· 2 份</span><em class="hint">点标题打开 ↗</em></div>
         <div class="grid">
           <a class="cell" href="https://zhao-hx7256.github.io/Table-Checker/" target="_blank" rel="noopener">
             <div class="row1"><span class="num">01</span><span class="name">项目文档</span><span class="dot"></span></div>
