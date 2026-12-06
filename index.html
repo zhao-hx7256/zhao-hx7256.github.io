@@ -129,8 +129,8 @@
   .more{font-size:12.5px;color:var(--faint);line-height:1.7;margin-top:14px}
   .more a{border-bottom:1px solid var(--line-soft)}
 
-  /* ---------- 嵌入演示 ---------- */
-  .stage{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;position:relative}
+  /* ---------- 界面实拍 ---------- */
+  .stage{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
   .stage-bar{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:9px 14px;background:var(--bg);border-bottom:1px solid var(--line);
@@ -141,12 +141,28 @@
     content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);
   }
   .stage-bar a{font-size:12px;border-bottom-color:var(--line)}
-  .stage iframe{display:block;width:100%;height:820px;border:0;position:relative;z-index:1}
-  .loading{
-    position:absolute;left:0;right:0;top:37px;height:660px;z-index:0;
-    display:flex;align-items:center;justify-content:center;
-    font-size:13px;color:var(--faint);letter-spacing:.02em;
+  .shots figure{margin:0;background:#fff}
+  .shots figure > a{display:block;border-bottom:0}
+  .shots img{display:block;width:100%;height:auto}
+  .shots .cap{
+    font-size:11.5px;color:var(--faint);line-height:1.6;letter-spacing:.01em;
+    padding:7px 12px 10px;border-top:1px solid var(--line-soft);
   }
+  .shots .cap a{color:var(--accent);border-bottom:1px solid rgba(15,110,86,.2)}
+  .shots .cap a:hover{border-bottom-color:var(--accent)}
+  .shot-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+  .shot-row figure{background:#fff;display:flex;flex-direction:column}
+  .shot-row .cap{margin-top:auto}
+  .stage-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:11px 14px;border-top:1px solid var(--line);background:var(--bg);
+    font-size:12.5px;color:var(--muted);line-height:1.7;
+  }
+  .stage-foot .btn{
+    font-size:12.5px;font-weight:600;color:#fff;background:var(--accent);
+    border-radius:6px;padding:7px 14px;border-bottom:0;white-space:nowrap;
+  }
+  .stage-foot .btn:hover{background:#0B5843;color:#fff;border-bottom:0}
   .stage-note{font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:10px}
   .stage-note b{color:var(--text);font-weight:600}
 
@@ -185,7 +201,7 @@
     .proj{padding:22px 18px}
     .proj h2{font-size:19px}
     .grid{grid-template-columns:1fr}
-    .stage iframe{height:560px}
+    .shot-row{grid-template-columns:1fr}
     section{margin-bottom:44px}
     .stats{grid-template-columns:repeat(2,1fr)}
   }
@@ -336,21 +352,36 @@
 
       <div class="stage" id="run">
         <div class="stage-bar">
-          <div class="t">可运行 · 不是截图 · 直接在这里试</div>
-          <a href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">打开完整演示站 →</a>
+          <div class="t">界面实拍 · 不是示意图</div>
+          <a href="docs/full.html" target="_blank" rel="noopener">12 章完整文档 →</a>
         </div>
-        <div class="loading">演示加载中，约需几秒…</div>
-        <iframe src="https://pet-hospital-demo.app.workbuddy.host/dify.html?sharecode=PBCV3B2QFB"
-                title="宠物医院：导诊与问数工作流在线演示"
-                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                allow="clipboard-write"></iframe>
+        <div class="shots">
+          <figure>
+            <a href="docs/shots/d1-workflow-export.webp" target="_blank" rel="noopener">
+              <img src="docs/shots/d1-workflow-export.webp" alt="Dify 导诊工作流画布，共 21 个节点" loading="lazy">
+            </a>
+            <div class="cap">21 节点导诊工作流（Dify 导出）：分诊规则写在代码节点里，模型只负责把结论说成人话 · <a href="docs/shots/d1-workflow-export.webp" target="_blank" rel="noopener">点图看全尺寸</a></div>
+          </figure>
+          <div class="shot-row">
+            <figure>
+              <img src="docs/shots/p5-ai-triage.webp" alt="主人端智能导诊对话实拍" loading="lazy">
+              <div class="cap">主人端 · 导诊对话（吐两天 → 指向内科 + 挂「挂号」）</div>
+            </figure>
+            <figure>
+              <img src="docs/shots/s1-dashboard.webp" alt="员工端控制台实拍" loading="lazy">
+              <div class="cap">员工端 · 控制台，右上角是问数入口</div>
+            </figure>
+          </div>
+        </div>
+        <div class="stage-foot">
+          <span>两个工作流在演示站里可跑通；规则路径不消耗额度，随时可验</span>
+          <a class="btn" href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">打开可运行演示站 →</a>
+        </div>
       </div>
       <p class="stage-note">
-        嵌在这里的是<b>两个 AI 工作流本体</b>，可运行、不是截图。员工端、主人端不在这一块里——点右上
-        「打开完整演示站」看全部入口。<br>
-        切到<b>「问数工作流」</b>可以问一句「这个月收入多少」；切回「导诊工作流」，点「猫尿不出」会看到
-        <b>规则拦截、0 次模型调用</b>，点「绝育多少钱」会看到它不追问症状、直接给价格区间。这两个标签走规则路径，不消耗额度，随时可验。<br>
-        框里如果看不到输入框，是内层页面要再滚一下——点右上「打开完整演示站」在新窗口跑更顺手。
+        进演示站后切到<b>「问数工作流」</b>，问一句「这个月收入多少」；切回<b>「导诊工作流」</b>，
+        点「猫尿不出」会看到<b>规则拦截、0 次模型调用</b>，点「绝育多少钱」则不追问症状、直接给价格区间。
+        这两个标签走规则路径，不消耗额度。
       </p>
 
     </article>
