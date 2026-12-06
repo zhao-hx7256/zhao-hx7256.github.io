@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术链路 · 宠物医院智慧诊疗系统 · 赵海霞</title>
+<meta name="description" content="五层分工、三条真实路径的耗时与成本差">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  main table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13px;color:var(--muted);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　宠物医院智慧诊疗系统　/　技术链路</span>
+    <a href="../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 4 / 7</div>
+  <main>
+<h1>04 · 技术链路图描述</h1>
+<blockquote>
+<p><strong>卡片摘要</strong>：浏览器只认 <code>/api/ai/*</code>；后端负责取数、注入、鉴权；Dify 只做"翻译"；解析与合规在代码层；任一层挂了都有出口。</p>
+</blockquote>
+<hr />
+<h2>1. 主链路（文字描述，可直接给绘图 AI）</h2>
+<p><strong>① 用户端（浏览器）</strong>
+主人在 <code>portal.html</code> 点「智能导诊」，员工在 <code>dashboard.html</code> 点「数据分析」。前端只发一个请求：<code>POST /api/ai/triage</code> 或 <code>POST /api/ai/analysis</code>，body 是 <code>{ query, conversationId }</code>。<strong>前端不持有任何模型密钥，也不知道背后是哪个平台。</strong></p>
+<p><strong>② 服务端（Express 转发层）</strong>
+做四件事，顺序不能换：</p>
+<ol>
+<li>鉴权与限流（会话 token，失败直接 401，不进模型）</li>
+<li><strong>取数与注入</strong>：按 <code>conversationId</code> 取出宠物档案、最近一次就诊、本轮检索片段（top_k=5）——<strong>模型不查库，数据由后端查好塞进 prompt</strong></li>
+<li>组装请求，带 <code>conversation_id</code> 调 Dify OpenAPI（<code>POST /v1/workflows/run</code>），模型 Key 只在服务端环境变量里</li>
+<li>拿回 <code>answer</code> 后交解析层，再统一包成 <code>{ answer, source, needBooking, meta }</code> 返回</li>
+</ol>
+<p><strong>③ Dify 工作流（21 节点）</strong>
+只做"语言活"：意图分类、槽位提取、追问生成、分诊结论、院内问答。安全判断、路由兜底、格式校验<strong>不在这一层</strong>——它们要么在入口规则里，要么在出口代码里。工作流内部持有会话变量（槽位、轮次），所以多轮不靠模型记忆。</p>
+<p><strong>④ 解析与合规层（代码）</strong>
+按行剥离 <code>URGENCY / SERVICE / RISK</code>；剥离 <code>thinking</code> 与 8 类中间态文字；剂量与疗效承诺正则替换；科室格式校验（必须能匹配 <code>挂『X』</code>）；解析失败则整段当正文 + 字段取保守默认。</p>
+<p><strong>⑤ 兜底层</strong>
+超时 180s → 504；空返回重试 1 次 → 502；429 → 提示稍后；额度不足 → 不重试；全链路不可用 → 给前台电话；网页演示版 → 降级为"实录回放"。</p>
+<hr />
+<h2>2. 可直接使用的流程图（Mermaid）</h2>
+<pre><code class="language-mermaid">flowchart LR
+  U[用户&lt;br/&gt;主人端 / 员工端] --&gt;|POST /api/ai/*| S[服务端转发层&lt;br/&gt;鉴权 · 限流]
+  S --&gt;|取档案 / 最近就诊 / 检索片段| DB[(MySQL&lt;br/&gt;业务库)]
+  S --&gt;|prompt 注入 top_k=5| D[Dify 工作流&lt;br/&gt;21 节点]
+  D --&gt;|answer + usage| P[解析与合规层&lt;br/&gt;剥字段 · 去 think · 换剂量]
+  P --&gt; G{判定}
+  G --&gt;|正常| R[返回结构化结果&lt;br/&gt;answer + source]
+  G --&gt;|触红线| F[兜底话术 / 转人工]
+  F --&gt; R
+  R --&gt; U
+  S -.-&gt;|超时 / 空返回 / 429| F
+  D -.-&gt;|额度不足 / 不可达| F
+</code></pre>
+<hr />
+<h2>3. 三条真实路径的差异</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>经过哪些层</th>
+<th>模型调用</th>
+<th>耗时</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急症 / 转人工</td>
+<td>①→②（规则命中，直接返回，<strong>不进 Dify</strong>）</td>
+<td>0</td>
+<td>0.3–0.4s</td>
+<td>¥0</td>
+</tr>
+<tr>
+<td>院内咨询</td>
+<td>①→②→③（1 次问答）→④</td>
+<td>1</td>
+<td>2.7–4.1s</td>
+<td>¥0.0012</td>
+</tr>
+<tr>
+<td>症状咨询</td>
+<td>①→②→③（提取 + 追问/结论）→④</td>
+<td>2</td>
+<td>3.6–24.1s</td>
+<td>¥0.0034</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这张表本身就是设计结论</strong>：把安全判断放在 Dify 之前，不只是"更稳"，是<strong>又快又免费</strong>——一天 100 次导诊里 15 次急症，就省掉 15 次调用和 15 次等待。</p>
+<hr />
+<h2>4. 两个必须说明的实现细节</h2>
+<ul>
+<li><strong>为什么模型不查库</strong>：让模型生成 SQL 会带来注入、越权、慢查询三类风险，且结果不可复现。后端查好、脱敏、限长后再注入，模型只负责表达。</li>
+<li><strong>网页演示版是另一条链路</strong>：发布环境没有 MySQL 和 Dify，<code>demo/</code> 把业务回放成内存快照（① 员工后台、② 主人端），AI 部分由 ③ 导诊、④ 问数两张卡里的运行器直接调云服务模型，<strong>规则层与解析层用的是同一份 <code>triage.js</code></strong>。所以演示站能跑出和主工程同类的判定（急症 0 调用、症状 2 调用），但它连不上院内库，图表用的是 12-02 的库内快照。<strong>这条链路的存在本身说明了边界</strong>：业务数据留在院内，能上公网的只有话术能力。</li>
+</ul>
+<hr />
+<h2>5. 为什么不是"让 Agent 自己调工具"</h2>
+<p>这是面试最常被问的一句，三条理由都是这个场景特有的：</p>
+<ol>
+<li><strong>要可复现</strong>：同一句话问两次，结论应该一样。自主规划每次路径不同，出了问题说不清是哪一步错。</li>
+<li><strong>要可审</strong>：兽医和老板要能看懂"为什么判成今天来"。固定链路 + 逐节点日志能回答这个问题，Agent 的中间态不能。</li>
+<li><strong>要够快</strong>：多一次工具调用就多 2–4 秒。用户在等一句"要不要现在来"，链路越长越像在转圈。</li>
+</ol>
+<p>所以这里是<strong>固定链路 + 模型只填三个空</strong>，不是"让模型自己规划"。反过来，如果业务是开放域调研（比如查竞品），Agent 的自主性才是优势——选型要看场景，不是看哪个更新。</p>
+<hr />
+<h2>6. 第二条链路：问数（员工端）</h2>
+<p><img alt="Dify 数据分析工作流画布" src="images/dify-analysis-canvas.png" /></p>
+<p><em>图 2｜问数链路画布实拍。与导诊的区别：导诊查<strong>知识库</strong>（话术与院内规则），问数查<strong>业务库</strong>（收入、就诊量、库存），两条链路共用同一个转发层与出口解析。</em></p>
+<p>节点顺序（左起）：</p>
+<pre><code>用户输入 → 提示词（业务口径约束）→ 问题分解
+   ↓
+SQL 查询（代码节点，只读）＋ 两路知识库检索（口径说明 / 表结构释义）
+   ↓
+LLM 汇总 → 条件分支
+   ↓            ↘            ↘
+图表回包        表格回包       文本回包
+</code></pre>
+<p><strong>三个设计点</strong></p>
+<ol>
+<li><strong>问题分解在 SQL 之前</strong>：把"这个月和上月比怎么样"拆成"本月收入 / 上月收入 / 差值"，再各自生成查询——避免一条 SQL 里塞进比较逻辑。</li>
+<li><strong>SQL 由代码节点执行，不让模型直连库</strong>：模型只产出查询意图与字段，执行与权限在代码侧，只读、限行数。</li>
+<li><strong>出口分三种形态</strong>：能画图的给图表配置，能列清的给表格，其余给一段结论。前端按 <code>chart / table / text</code> 渲染——这也是"图表显示不出来"那个 badcase 的修复点：模型输出结构与渲染器必须对齐。</li>
+</ol>
+  </main>
+  <footer>
+    五层分工、三条真实路径的耗时与成本差<br>
+    这一页是 <b>docs/04-技术链路图描述.md</b> 的站内版本，原始文件在 GitHub 仓库 <code>pet_hospital</code> 的 <code>docs/portfolio-assets/</code> 下。
+  </footer>
+</div>
+</body>
+</html>

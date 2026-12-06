@@ -123,11 +123,6 @@
   .more{font-size:12.5px;color:var(--faint);line-height:1.7;margin-top:14px}
   .more a{border-bottom:1px solid var(--line-soft)}
 
-  /* ---------- 图 ---------- */
-  figure{margin-top:24px}
-  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
-  figcaption{font-size:12px;color:var(--faint);line-height:1.7;margin-top:9px}
-
   /* ---------- 嵌入演示 ---------- */
   .stage{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;position:relative}
   .stage-bar{
@@ -206,7 +201,7 @@
     </p>
 
     <div class="tags">
-      <span class="tag"><b>Vibe Coding</b> · Cursor / Claude Code 交付可运行产品</span>
+      <span class="tag"><b>Vibe Coding</b> · Codex / WorkBuddy 交付可运行产品</span>
       <span class="tag"><b>需求定义</b> · PRD / 状态机 / 验收标准</span>
       <span class="tag"><b>边界控制</b> · AI 适用性与权限分层</span>
       <span class="tag">Dify 工作流 · 21 节点</span>
@@ -287,37 +282,37 @@
       <div class="proof">
         <div class="h">证据 <span>· 7 份材料 + 源码，点开即看</span></div>
         <div class="grid">
-          <a class="cell" href="https://pet-hospital-demo.app.workbuddy.host/dify.html?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">
-            <div class="row1"><span class="num">01</span><span class="name">在线演示</span><span class="dot"></span></div>
-            <div class="desc">两个工作流可直接跑，规则拦截实时可见</div>
+          <a class="cell" href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">01</span><span class="name">在线演示（完整站）</span><span class="dot"></span></div>
+            <div class="desc">员工端 / 主人端 / 叫号大屏 / 两个 AI 工作流</div>
           </a>
-          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/01-产品决策记录.md" target="_blank" rel="noopener">
+          <a class="cell" href="docs/decision.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">02</span><span class="name">产品决策记录</span></div>
             <div class="desc">4 个决策的备选、依据、代价与退出路径</div>
           </a>
-          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/02-精简PRD.md" target="_blank" rel="noopener">
+          <a class="cell" href="docs/prd.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">03</span><span class="name">精简 PRD</span></div>
             <div class="desc">做与不做的边界、7 段流程、21 节点对照</div>
           </a>
-          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/03-评测集与量化结果.md" target="_blank" rel="noopener">
+          <a class="cell" href="docs/eval.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">04</span><span class="name">评测集与结果</span></div>
             <div class="desc">30 条冻结用例、6 个口径、代码判定而非人工打分</div>
           </a>
-          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/04-技术链路图描述.md" target="_blank" rel="noopener">
+          <a class="cell" href="docs/stack.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">05</span><span class="name">技术链路</span></div>
             <div class="desc">五层分工、三条真实路径的耗时与成本差</div>
           </a>
-          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/05-Badcase与失败记录.md" target="_blank" rel="noopener">
+          <a class="cell" href="docs/badcase.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">06</span><span class="name">Badcase 记录</span></div>
             <div class="desc">3 个真错：意图误判、字段泄漏、过度拦截</div>
           </a>
-          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/06-成本与性能测算.md" target="_blank" rel="noopener">
+          <a class="cell" href="docs/cost.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">07</span><span class="name">成本与性能</span></div>
             <div class="desc">¥0.0034/次、96% 在输入侧、月成本 ¥86–132</div>
           </a>
           <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital" target="_blank" rel="noopener">
             <div class="row1"><span class="num">08</span><span class="name">源码</span></div>
-            <div class="desc">Express + MySQL + 原生前端，含评测脚本</div>
+            <div class="desc">Express + MySQL + 原生前端；材料已全在本页 02–07</div>
           </a>
         </div>
         <div class="more">另有 <a href="https://pet-hospital-demo.app.workbuddy.host/portfolio.html?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">12 章完整设计文档</a>：市场判断、竞品定位、指标体系与复盘。</div>
@@ -326,7 +321,7 @@
       <div class="stage" id="run">
         <div class="stage-bar">
           <div class="t">可运行 · 不是截图 · 直接在这里试</div>
-          <a href="https://pet-hospital-demo.app.workbuddy.host/dify.html?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">新窗口打开</a>
+          <a href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">打开完整演示站 →</a>
         </div>
         <div class="loading">演示加载中，约需几秒…</div>
         <iframe src="https://pet-hospital-demo.app.workbuddy.host/dify.html?sharecode=PBCV3B2QFB"
@@ -335,14 +330,12 @@
                 allow="clipboard-write"></iframe>
       </div>
       <p class="stage-note">
-        上面这块是直接嵌进来的页面。<b>切到「问数工作流」</b>可以问一句「这个月收入多少」；切回「导诊工作流」，点示例标签
-        「猫尿不出」会看到<b>规则拦截、0 次模型调用</b>，点「绝育多少钱」会看到它不追问症状而直接给价格区间。这两个标签走的是规则路径，不消耗额度，随时可验。
+        嵌在这里的是<b>两个 AI 工作流本体</b>，可运行、不是截图。员工端、主人端、叫号大屏不在这一块里——点右上
+        「打开完整演示站」看全部四个入口。<br>
+        切到<b>「问数工作流」</b>可以问一句「这个月收入多少」；切回「导诊工作流」，点「猫尿不出」会看到
+        <b>规则拦截、0 次模型调用</b>，点「绝育多少钱」会看到它不追问症状、直接给价格区间。这两个标签走规则路径，不消耗额度，随时可验。
       </p>
 
-      <figure>
-        <img src="images/dify-triage-canvas.png" alt="Dify 导诊工作流画布，21 个节点" loading="lazy">
-        <figcaption>导诊工作流画布（21 节点）。上排是主链路，下排三个分支是规则与兜底：急症话术、转人工、追问收口。看图顺序从左起——「用户输入 → 规则闸门」，命中即出，不再向右走。</figcaption>
-      </figure>
     </article>
 
     <!-- ============ 项目二 ============ -->
@@ -421,7 +414,7 @@
       <li><b>提示词工程</b>　结构化输出（三行字段交代码解析，不依赖分隔符）、约束优先级、否定词与时态处理、合规拦截</li>
       <li><b>评测与度量</b>　拆互不抵消的口径、写代码判定而非人工打分、把每个 badcase 变成永久回归用例</li>
       <li><b>需求与文档</b>　PRD、状态机、权限矩阵、验收清单、BUG 根因记录；先定验收标准再动手</li>
-      <li><b>Vibe Coding</b>　用 Cursor / Claude Code 把需求直接推成可运行产品；能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
+      <li><b>Vibe Coding</b>　用 Codex / WorkBuddy 把需求直接推成可运行产品；能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
       <li><b>成本与竞品</b>　实测 token 与延迟、算过月成本、做过 4 类玩家的定位对比</li>
     </ul>
   </section>
@@ -447,7 +440,7 @@
   <section>
     <div class="label">说明</div>
     <p class="note">
-      两个项目均为 AI 协作开发：<b>需求拆解、方案取舍、评测标准与验收由我负责</b>，代码由我主导、用 Cursor / Claude Code 生成并逐处核对。
+      两个项目均为 AI 协作开发：<b>需求拆解、方案取舍、评测标准与验收由我负责</b>，代码由我主导、用 Codex / WorkBuddy 生成并逐处核对。
       文中每个数字都能复跑：评测有逐条 JSON，测试有对照脚本，成本按单价反推。<br>
       已知欠账也写在这里：评测集是手写用例、书面语偏多，真实会话的 holdout 还没建；表格核对还没有真实用户量的数据。
     </p>

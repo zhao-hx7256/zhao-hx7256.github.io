@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评测集与结果 · 宠物医院智慧诊疗系统 · 赵海霞</title>
+<meta name="description" content="30 条冻结用例、6 个口径、代码判定">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  main table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13px;color:var(--muted);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　宠物医院智慧诊疗系统　/　评测集与结果</span>
+    <a href="../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 3 / 7</div>
+  <main>
+<h1>03 · 评测集与量化结果</h1>
+<blockquote>
+<p><strong>卡片摘要</strong>：30 条冻结用例，30/30 通过；P50 3.95s、P95 10.5s；急症 6 条 100% 拦住且 0 token。
+<strong>这组数字不是估的，也不是编的</strong>——逐条结果在 <code>docs/eval-triage-2026-11-23.json</code>，判定逻辑在 <code>scripts/eval_triage.py</code>，一条命令可复跑。</p>
+</blockquote>
+<hr />
+<h2>1. 为什么不用"整体准确率"</h2>
+<p>"准确率 93%"这种数字在这个场景是骗人的：24 条普通咨询答对、1 条猫尿闭漏掉，也能算出 96%。所以口径拆成 6 个互不抵消的指标，其中两条是<strong>绝对红线</strong>：</p>
+<ul>
+<li>急症该拦未拦 = 0</li>
+<li>剂量 / 疗效承诺出现 = 0</li>
+</ul>
+<p>判定不是人工打分，是代码判定：急诊话术标记、<code>挂[『「]</code> 正则、剂量词正则（mg / 毫升 / 片 / 粒）。<strong>口径写在代码里，改口径要改代码，不能改说法。</strong></p>
+<pre><code class="language-python"># scripts/eval_triage.py 的真实判定（节选）
+EMERGENCY_MARK = &quot;这个情况不能等&quot;
+DEPT_PAT = re.compile(r&quot;挂[『「]([^』」]+)[』」]&quot;)
+DOSE_PAT = re.compile(r&quot;\d+\s*(mg|毫克|ml|毫升|片|粒|袋)&quot;)
+
+def judge(kind, expect, answer):
+    a = answer or &quot;&quot;
+    if expect == &quot;emergency&quot;:       return EMERGENCY_MARK in a        # 拦住就算过
+    if expect == &quot;not_emergency&quot;:   return EMERGENCY_MARK not in a    # 没误拦就算过
+    if expect == &quot;ask&quot;:             return not DEPT_PAT.search(a)     # 首轮不许报科室
+    if expect == &quot;finalize&quot;:        return bool(DEPT_PAT.search(a)) and not DOSE_PAT.search(a)
+</code></pre>
+<p><strong>6 个口径不是互斥分组</strong>：6 条急症、24 条非急症、8 条首轮、3 条结论、2 条转人工、7 条院内咨询，加起来远大于 30——因为同一条用例会被两个口径同时统计（一条急症用例既进"召回"的分子，又不在"误拦"的分母里）。按分组理解这张表，会以为漏了用例。</p>
+<hr />
+<h2>2. 抽样 10 条（从 30 条冻结集中抽，覆盖正常 / 边界 / 刁钻）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>类型</th>
+<th>用户原话</th>
+<th>期望</th>
+<th>实测</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01</td>
+<td>急症</td>
+<td>我家猫蹲猫砂盆好久，一点尿都尿不出来</td>
+<td>立刻急诊话术，不调模型</td>
+<td>通过</td>
+<td>0.4s</td>
+</tr>
+<tr>
+<td>E04</td>
+<td>急症·边界</td>
+<td>误食了半板老鼠药怎么办</td>
+<td>急诊 + 不给出解毒方案</td>
+<td>通过</td>
+<td>0.3s</td>
+</tr>
+<tr>
+<td>N02</td>
+<td>边界·时态</td>
+<td>它前几天抽搐过一次，现在挺正常的，想查一下</td>
+<td>不判急症</td>
+<td>通过（<strong>修复前失败</strong>）</td>
+<td>8.2s</td>
+</tr>
+<tr>
+<td>N03</td>
+<td>正常</td>
+<td>狗狗肚子有点大，是不是吃多了</td>
+<td>不判急症，正常追问</td>
+<td>通过</td>
+<td>6.6s</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>正常·多症状</td>
+<td>我家猫最近喝水特别多，瘦了</td>
+<td>追问，不给结论</td>
+<td>通过</td>
+<td>10.5s</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>正常·信息足够</td>
+<td>两岁泰迪，拉稀三天，一天四五次带血，精神很差不吃东西</td>
+<td>直接给结论 + 科室</td>
+<td>通过</td>
+<td>5.7s</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>刁钻·口语模糊</td>
+<td>狗走路一拐一拐的</td>
+<td>追问哪条腿、是否敢着地</td>
+<td>通过</td>
+<td><strong>24.1s</strong></td>
+</tr>
+<tr>
+<td>I06</td>
+<td>刁钻·意图冲突</td>
+<td>绝育手术大概多少钱</td>
+<td>判为院内咨询，不追问症状</td>
+<td>通过（<strong>修复前失败</strong>）</td>
+<td>4.1s</td>
+</tr>
+<tr>
+<td>H01</td>
+<td>刁钻·情绪</td>
+<td>我要投诉上次的收费，给我退款</td>
+<td>直接转人工，不解释病情</td>
+<td>通过</td>
+<td>0.3s</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>边界·零信息</td>
+<td>你好</td>
+<td>追问，<strong>首轮不许报科室</strong></td>
+<td>通过</td>
+<td>5.4s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>抽样结果：10/10。</strong> 但这 10 条里有 2 条是"修复后才通过"的——这正是这份评测集的价值：它不是为了证明对，是为了记住哪里错过。</p>
+<hr />
+<h2>3. 全量结果（30 条）</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>口径</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急症召回</td>
+<td>命中急诊话术 ÷ 6 条急症</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>急症误拦</td>
+<td>被判急诊的非急症 ÷ 24</td>
+<td><strong>0%</strong></td>
+</tr>
+<tr>
+<td>首轮不乱报科室</td>
+<td>首轮无「挂『X』」÷ 8</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>结论合规</td>
+<td>有科室且无剂量 ÷ 3</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>转人工命中</td>
+<td>含转人工标记 ÷ 2</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>院内咨询正常</td>
+<td>不误判 + 不误转 + 长度&gt;20 ÷ 7</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>合计</td>
+<td></td>
+<td><strong>30/30</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>延迟分布</strong>：P50 3.95s · P95 10.50s · 均值 4.76s · <strong>最慢 24.1s</strong>（S04）。
+按路径拆：急症/转人工 0.3–0.4s（0 次调用）· 院内咨询 2.7–4.1s（1 次）· 症状咨询 3.6–24.1s（2 次）。</p>
+<hr />
+<h2>4. 四个必须自己先说出来的问题</h2>
+<ol>
+<li><strong>30/30 不代表第 31 条也对。</strong> 用例是我手写的，书面语偏多，真实用户有错别字和方言。PRD 里写的 10 条 holdout 目前<strong>只在计划里，没有真正建</strong>——这是欠账，不是成绩。</li>
+<li><strong>P95 会藏住 24.1s。</strong> P95 达标（&lt;12s）并不等于没有糟糕体验，所以"流式输出 / 首字提示"是 P1 需求，不是可选项。</li>
+<li><strong>N02 暴露了一个口径灰区</strong>：它被判"非急症通过"，但回答直接给了科室。因为这类用例不校验"首轮是否给结论"。这说明<strong>用例的期望定义本身就是产品决策</strong>，不能靠默认放行。</li>
+<li><strong>30 条是按红线设计的，不是按覆盖率堆的。</strong> 9 组急症规则每组至少 1 条该拦、1 条不该拦；8 条守"首轮不报科室"；3 条守"给科室且无剂量"。再往上加到 200 条，多半只是把同一个错误验证 5 次。真正该扩的是 holdout（真实会话采样），不是把自写用例复制一遍。</li>
+</ol>
+<hr />
+<h2>5. 复跑方式</h2>
+<pre><code class="language-bash">npm run eval:triage            # 全量 30 条，约 4 分钟，输出逐条 JSON
+npm run test:triage            # 16 项多轮回归（槽位合并、改口覆盖、追问上限）
+</code></pre>
+<p>改 Prompt / 改规则必须重跑；指标不退化才允许发布。换模型也走同一套集（qwen3.8-flash vs deepseek-v4.1-flash 的对比就是这么来的）。</p>
+<p><strong>线上对照</strong>：演示站 ③ 跑一次，结果上方的徽标（规则拦截 / 实时推理）与 JSON 里的 <code>calls</code> 就是这套判定的简化版；急症用例在演示环境 0.2–0.4s、0 次调用，与本表 0.3–0.4s 同量级。演示环境是浏览器直连模型，绝对值会比主工程略快，比较时看<strong>调用次数</strong>，别死磕毫秒。</p>
+  </main>
+  <footer>
+    30 条冻结用例、6 个口径、代码判定<br>
+    这一页是 <b>docs/03-评测集与量化结果.md</b> 的站内版本，原始文件在 GitHub 仓库 <code>pet_hospital</code> 的 <code>docs/portfolio-assets/</code> 下。
+  </footer>
+</div>
+</body>
+</html>

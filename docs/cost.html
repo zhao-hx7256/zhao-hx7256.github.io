@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成本与性能 · 宠物医院智慧诊疗系统 · 赵海霞</title>
+<meta name="description" content="¥0.0034/次、96% 在输入侧、月成本 ¥86–132">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  main table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13px;color:var(--muted);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　宠物医院智慧诊疗系统　/　成本与性能</span>
+    <a href="../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 6 / 7</div>
+  <main>
+<h1>06 · 成本与性能测算</h1>
+<blockquote>
+<p><strong>卡片摘要</strong>：单次问答 ¥0.0034、3.4s；急症路径 ¥0、0.25s；4 轮整场 ¥0.015。月成本 ¥86–132，其中 token 只占 3%–36%——<strong>真正的成本是人</strong>。</p>
+</blockquote>
+<hr />
+<h2>1. 单次成本（实测，单价反推 ¥0.87 / 百万 token）</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>输入 token</th>
+<th>输出 token</th>
+<th>耗时</th>
+<th>单次成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急症拦截</td>
+<td>0</td>
+<td>0</td>
+<td>246ms（单次实测）</td>
+<td><strong>¥0</strong></td>
+</tr>
+<tr>
+<td>院内咨询</td>
+<td>1194</td>
+<td>92</td>
+<td>3.35s</td>
+<td><strong>¥0.0012</strong></td>
+</tr>
+<tr>
+<td>普通问诊（2 次调用）</td>
+<td>3734</td>
+<td>140</td>
+<td>3.36s</td>
+<td><strong>¥0.0034</strong></td>
+</tr>
+<tr>
+<td>4 轮整场对话</td>
+<td>1.6–1.8 万</td>
+<td>—</td>
+<td>13.5s</td>
+<td><strong>¥0.014–0.015</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个结构性发现：96% 的成本在输入侧。</strong> 3874 token 里 3734 是 prompt——宠物档案 + 检索片段（top_k=5）+ 系统提示词，输出只占 140。</p>
+<blockquote>
+<p>这直接改变了优化方向：想降本，要<strong>砍注入的上下文</strong>，不是"让模型少说话"。限制字数只省 3%，砍两个检索片段能省 20%。</p>
+</blockquote>
+<p><strong>演示环境的计时口径</strong>：演示站跑一次，结果上方直接显示本次毫秒数与调用次数，可以当场核对"急症 0 次调用、症状 2 次"。但演示是浏览器直连模型、没有后端转发，通常比表里的数字快一点，也比主工程少了日志与鉴权开销——比较时看<strong>调用次数</strong>，绝对值只作量级参考。</p>
+<hr />
+<h2>2. 延迟拆解</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>模型调用次数</th>
+<th>实测区间</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急症 / 转人工</td>
+<td>0</td>
+<td>0.2–0.6s</td>
+<td>规则命中即返回，不进 Dify（246ms 为单次实测）</td>
+</tr>
+<tr>
+<td>院内咨询</td>
+<td>1</td>
+<td>2.7–4.1s</td>
+<td>单次问答</td>
+</tr>
+<tr>
+<td>症状咨询</td>
+<td>2</td>
+<td>3.6–24.1s</td>
+<td>提取 + 追问/结论，串行；24.1s 是 S04 的尾延迟</td>
+</tr>
+<tr>
+<td>规则判不准</td>
+<td>+1</td>
+<td>再 +2s</td>
+<td>多一次三分类</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分布</strong>：P50 3.95s · P95 10.50s · 均值 4.76s · <strong>最慢 24.1s</strong>。
+尾延迟的成因是两个模型调用串行 + 当次模型响应慢，不是代码问题。所以"流式输出 / 首字提示"列为 P1，而不是"体验优化"。</p>
+<p><strong>多轮不膨胀</strong>：第 2 轮 ≈4050 → 第 3 轮 ≈4100（+1%）→ 第 4 轮 ≈5550（+35%）。因为工作流把对话压成<strong>结构化槽位</strong>再重写进 prompt，没有堆原始历史；直接堆历史到第 4 轮会到 8000+。</p>
+<hr />
+<h2>3. 月成本（含非 token）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>月成本</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型调用</td>
+<td>¥2–48</td>
+<td>日均 10–200 次</td>
+</tr>
+<tr>
+<td><strong>人工抽检</strong></td>
+<td><strong>¥56</strong></td>
+<td>20 条/周 × 30 分钟 × 4 周 × ¥28/小时</td>
+</tr>
+<tr>
+<td>知识库维护</td>
+<td>¥28</td>
+<td>改价 / 排班变动，1 小时/月</td>
+</tr>
+<tr>
+<td>服务器</td>
+<td>¥0</td>
+<td>复用诊所内网机器</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>¥86–132</strong></td>
+<td>token 只占 3%–36%</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>比 token 账更重要的一条：<strong>AI 功能的隐性成本是"有人得盯着它"</strong>。如果团队里没人愿意每周花半小时抽检，这个功能不该上线——不是钱的问题，是没人负责。</p>
+</blockquote>
+<hr />
+<h2>4. 成本红线与降本顺序</h2>
+<table>
+<thead>
+<tr>
+<th>红线</th>
+<th>阈值</th>
+<th>超了怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单次会话</td>
+<td>≤ ¥0.02</td>
+<td>先降 top_k，再砍档案注入</td>
+</tr>
+<tr>
+<td>急症路径</td>
+<td>≤1s 且 0 token</td>
+<td>耗时上升说明规则没命中，查规则表</td>
+</tr>
+<tr>
+<td>月度总成本</td>
+<td>≤ ¥150</td>
+<td>先查是否有人刷接口，加频控</td>
+</tr>
+</tbody>
+</table>
+<p><strong>降本手段（按性价比排序）</strong></p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>预期</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则前置（已做）</td>
+<td>急症/转人工路径 100% 省掉</td>
+<td>规则要维护</td>
+</tr>
+<tr>
+<td>top_k 5 → 3</td>
+<td>省 15%–20% 输入</td>
+<td>需重跑评测确认召回不掉</td>
+</tr>
+<tr>
+<td>档案只注入"宠物 + 最近一次就诊"</td>
+<td>省约 10%</td>
+<td>老客户体验略降</td>
+</tr>
+<tr>
+<td>第 3 轮起不重复注入档案</td>
+<td>省约 8%</td>
+<td>依赖槽位合并够准</td>
+</tr>
+<tr>
+<td>提示词缓存</td>
+<td>系统提示词 + 分诊手册固定，可命中</td>
+<td>需供应商支持</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. 如果规模放大 10 倍（估算，非实测）</h2>
+<p>日均 10–200 次 → 2000 次，按当前单价线性外推：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>现在</th>
+<th>10 倍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型调用</td>
+<td>¥2–48</td>
+<td>¥204</td>
+</tr>
+<tr>
+<td>人工抽检（20 条/周 → 100 条/周）</td>
+<td>¥56</td>
+<td>¥280</td>
+</tr>
+<tr>
+<td>知识库维护</td>
+<td>¥28</td>
+<td>¥56</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>¥86–132</strong></td>
+<td><strong>≈ ¥540</strong></td>
+</tr>
+</tbody>
+</table>
+<p>两层结论：</p>
+<ul>
+<li>token 从"几乎不占"变成"占四成"，但绝对值仍不到 600 块——<strong>成本不构成规模化的阻碍</strong>；</li>
+<li>真正的瓶颈还是人：100 条/周意味着每周要有人花一整天看 badcase。所以我的顺序是"先建评测集与回归，再谈自动降本"，不是反过来。</li>
+</ul>
+<hr />
+<h2>6. 一句话结论</h2>
+<p><strong>这个功能的成本不在模型，在判断。</strong> ¥0.0034 一次的调用谁付得起，付不起的是"每次改 Prompt 都要重跑 30 条、每次上线都要有人盯"的工程纪律。所以我先建评测集，再谈降本。</p>
+  </main>
+  <footer>
+    ¥0.0034/次、96% 在输入侧、月成本 ¥86–132<br>
+    这一页是 <b>docs/06-成本与性能测算.md</b> 的站内版本，原始文件在 GitHub 仓库 <code>pet_hospital</code> 的 <code>docs/portfolio-assets/</code> 下。
+  </footer>
+</div>
+</body>
+</html>

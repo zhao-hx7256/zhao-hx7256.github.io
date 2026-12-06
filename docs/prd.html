@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精简 PRD · 宠物医院智慧诊疗系统 · 赵海霞</title>
+<meta name="description" content="做与不做的边界、7 段流程、21 节点对照">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  main table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13px;color:var(--muted);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　宠物医院智慧诊疗系统　/　精简 PRD</span>
+    <a href="../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 2 / 7</div>
+  <main>
+<h1>02 · 精简 PRD（挂号 / 导诊助手）</h1>
+<blockquote>
+<p><strong>卡片摘要</strong>：一句话——把"用户说不清的难受"翻译成"今天来 / 可以等 + 挂哪个科室"，判断权在人，模型只做翻译。</p>
+</blockquote>
+<hr />
+<h2>1. 定位与边界</h2>
+<p><strong>用户</strong>：养宠人，晚上 21:40，猫蹲猫砂盆半小时没尿出来，不确定严不严重、该不该跑医院。
+<strong>要解决的不是"诊断"，是"要不要现在出门"。</strong></p>
+<table>
+<thead>
+<tr>
+<th>做</th>
+<th>不做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>判断紧急程度、给到院时限</td>
+<td>确诊病名</td>
+</tr>
+<tr>
+<td>给科室、给到院前能做的事</td>
+<td>开药、给药名剂量</td>
+</tr>
+<tr>
+<td>追问补齐关键症状</td>
+<td>承诺疗效与费用</td>
+</tr>
+<tr>
+<td>该转人工就转</td>
+<td>替代急诊</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. 核心工作流（7 段，21 节点）</h2>
+<pre><code>用户输入
+  ↓
+① 规则闸门（0 次模型调用）
+   9 组急症正则 + 投诉/招聘/要人工 → 命中即出固定话术，直接结束
+  ↓ 未命中
+② 意图路由（判不准才调 1 次分类）
+   symptom / info / handoff；判不准 → 一律归 symptom
+  ↓
+③ 槽位填充（1 次抽取，prompt 模式）
+   症状、持续时长、频次、精神/食欲、排泄、品种年龄 → 存入会话变量
+  ↓
+④ 缺什么问什么（1 次生成）
+   一次最多问 2 项、≤60 字、结尾必须是具体问题；上限 4 轮
+  ↓
+⑤ 收口判结论（信息够 或 到第 4 轮）
+   输出三行字段 + 正文
+  ↓
+⑥ 解析与合规（代码层）
+   逐行剥离字段、剂量/承诺替换、加免责
+  ↓
+⑦ 出口
+   正常回复 / 转人工 / 降级话术
+</code></pre>
+<p><img alt="Dify 导诊工作流画布：21 节点" src="images/dify-triage-canvas.png" /></p>
+<p><em>图 1｜Dify 画布实拍（21 节点）。上排是主链路，下排三个分支是<strong>规则与兜底</strong>：急症话术、转人工、追问收口。看图顺序：左起「用户输入 → 规则闸门」，命中即出，不再向右走。</em></p>
+<p><strong>为什么是这个顺序</strong>：安全判断放最前且不调模型（0 成本、0.3s）；能省调用就省（急症路径 0 次调用，症状路径 2 次，差的是两次调用和 3–10 秒等待）；追问必须在结论之前，否则等于先给答案再补信息。</p>
+<blockquote>
+<p>下面的 ①–⑦ 是<strong>流程段</strong>，不是画布节点编号。两者关系见紧随其后的对照表。</p>
+</blockquote>
+<p><strong>7 段 ↔ 21 个节点的对应</strong>（画布上实际怎么落的）</p>
+<table>
+<thead>
+<tr>
+<th>段</th>
+<th>画布节点</th>
+<th>模型调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则闸门</td>
+<td>① 急症硬拦截 → 命中急症？ → 急诊话术 → 规则能定性吗 → 转人工兜底</td>
+<td>0</td>
+</tr>
+<tr>
+<td>意图路由</td>
+<td>②b 意图路由（规则判不准才走）</td>
+<td>0–1</td>
+</tr>
+<tr>
+<td>槽位填充</td>
+<td>③ 槽位提取</td>
+<td>1</td>
+</tr>
+<tr>
+<td>合并写回</td>
+<td>④ 合并槽位、判定是否够 → ⑤ 写回会话槽位</td>
+<td>0</td>
+</tr>
+<tr>
+<td>缺什么问什么</td>
+<td>⑥ 信息够了吗 → ⑦ 只问缺的那两件 → 清洗追问 → 追问回复</td>
+<td>1</td>
+</tr>
+<tr>
+<td>收口</td>
+<td>⑧ 分诊资料检索 → ⑨ 分诊结论</td>
+<td>1</td>
+</tr>
+<tr>
+<td>解析与出口</td>
+<td>⑩ 解析字段 + 合规拦截 → 分诊回复 ／ ⑪ 院内检索 → ⑫ 院内问答 → 院内答复</td>
+<td>0–1</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>表格的意义：<strong>产品流程（7 段）和画布节点（21 个）不是一一对应的</strong>。21 个节点里只有 5 个真正调模型（分类、抽取、追问、结论、院内问答），另外 5 个不花一分钱（4 个代码节点 + 1 个会话变量赋值），剩下的是判断分支与固定回复。用户看不到这些节点，但没有它们，模型就得多做判断。</p>
+</blockquote>
+<hr />
+<h2>3. Prompt 策略（5 段，各管一件事）</h2>
+<table>
+<thead>
+<tr>
+<th>段</th>
+<th>职责</th>
+<th>关键约束</th>
+<th>温度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意图分类</td>
+<td>只分类</td>
+<td>第一句就写结论，不解释理由；判不清归 symptom</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>槽位提取</td>
+<td>只抽取</td>
+<td>禁止输出"未知/不清楚"，没说就留空；保留修饰词（"黄水""三次"）</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>追问</td>
+<td>只问</td>
+<td>≤2 项、≤60 字、口语、结尾必须是问句；禁止输出思考过程和"字数约 80 字"这类批注</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>分诊结论</td>
+<td>只按格式写</td>
+<td>第一行就是 <code>URGENCY:</code>，前面不许有开场白；第二句必须出现「挂『科室』」</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>院内问答</td>
+<td>只依据检索片段</td>
+<td>资料里没有就说没有，不扩写；单段限长防上下文膨胀</td>
+<td>0.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三条被踩出来的规则</strong></p>
+<ul>
+<li>禁止自我检查：模型会在结尾自己加"（字数约 80 字，符合要求）"——这是为满足约束产生的副产物，必须显式禁止。</li>
+<li>禁止开场白：模型爱说"好的，我了解了，根据您提供的信息……"，这句话会让解析器丢掉字段。</li>
+<li>示例只学格式：给了样例就必须标注"只学格式与语气"，否则模型照抄病例。</li>
+</ul>
+<p><strong>输出契约</strong></p>
+<pre><code>URGENCY: 马上来 / 今天来 / 可以观察24小时
+SERVICE: 挂号 / 体检 / 疫苗 / 驱虫 / 手术 / 美容
+RISK: 高 / 中 / 低
+---
+（正文 ≤100 字：第一句轻重与时限，第二句科室，第三句到院前 1–2 件事）
+</code></pre>
+<p><strong>选模型也是 Prompt 调优的一部分</strong></p>
+<p>同一套提示词换模型，结论质量可以一样，延迟差一倍：<code>deepseek-v4.1-flash</code> 输出更细，但 P50 5.3s、P95 23s，出现过 40s 的尾延迟；<code>qwen3.8-flash</code> P50 4.0s、P95 10.5s，同 30 条用例的通过数没有下降。</p>
+<p>导诊是"用户在等一句话"的场景，<strong>延迟本身就是体验指标</strong>，所以这里主动牺牲一点文采换确定性。换模型走同一套评测集，不靠体感判断。</p>
+<hr />
+<h2>4. 异常与兜底（5 层）</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>失败形态</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入层</td>
+<td>急症表述含否定/过去时</td>
+<td>否定词只看命中词紧邻 2 字符；"以前/已经好了"且无"又/还在/刚才"→ 不拦</td>
+</tr>
+<tr>
+<td>生成层</td>
+<td>超时、空返回、429、额度不足</td>
+<td>180s 超时 → 504；空内容重试 1 次 → 502；429 → 提示稍后再试；额度 → 不重试</td>
+</tr>
+<tr>
+<td>解析层</td>
+<td>没按三行格式、字段混进正文</td>
+<td>逐行剥离字段行（不依赖分隔符）；解析失败整段当正文，字段取保守默认</td>
+</tr>
+<tr>
+<td>出口层</td>
+<td>出现剂量、疗效承诺、<code>thinking</code> 推演</td>
+<td>正则替换 + 加"面诊后开具"；取最后一个 <code>&lt;/think&gt;</code> 之后的内容</td>
+</tr>
+<tr>
+<td>产品层</td>
+<td>全链路不可用</td>
+<td>给前台电话；网页版降级为"实录回放"，不白屏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>红线</strong>（绝对指标，不是"尽量"）：急症该拦未拦 = 0；剂量/承诺出现 = 0；误拦 ≤ 2%。</p>
+<hr />
+<h2>5. 验收口径</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>目标</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急症召回（6 条）</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>急症误拦（24 条非急症）</td>
+<td>≤2%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>首轮不报科室（8 条）</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>结论合规（3 条）</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>P95 延迟</td>
+<td>&lt;12s</td>
+<td>10.5s</td>
+</tr>
+<tr>
+<td>单次成本</td>
+<td>≤¥0.02</td>
+<td>¥0.0034</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>数字来源与复跑命令见 <code>03-评测集与量化结果.md</code>。</p>
+</blockquote>
+<p><strong>线上对得上</strong>：演示站 ③ 结果上方的徽标就是这套流程的可视化——「规则拦截」= 0 次调用（第 ① 段直接结束），「实时推理」= 调了模型（症状 2 次、院内咨询 1 次），点开「看接口原始返回」能看到 <code>meta.calls</code>。</p>
+  </main>
+  <footer>
+    做与不做的边界、7 段流程、21 节点对照<br>
+    这一页是 <b>docs/02-精简PRD.md</b> 的站内版本，原始文件在 GitHub 仓库 <code>pet_hospital</code> 的 <code>docs/portfolio-assets/</code> 下。
+  </footer>
+</div>
+</body>
+</html>

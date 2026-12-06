@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badcase 记录 · 宠物医院智慧诊疗系统 · 赵海霞</title>
+<meta name="description" content="3 个真错：意图误判、字段泄漏、过度拦截">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  main table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13px;color:var(--muted);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　宠物医院智慧诊疗系统　/　Badcase 记录</span>
+    <a href="../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 5 / 7</div>
+  <main>
+<h1>05 · Badcase 与失败记录</h1>
+<blockquote>
+<p><strong>卡片摘要</strong>：三次真实的错——把价格咨询当病情追问、把过去发作当正在急症、把字段行念给用户看。每一次都改在代码里，并留一条用例永久守着。</p>
+</blockquote>
+<hr />
+<h2>主案例：意图识别错了——"绝育多少钱"被当成症状咨询</h2>
+<p><strong>用户原话</strong>：<code>绝育手术大概多少钱</code></p>
+<p><strong>AI 的回答</strong>：<code>请问是弟弟还是妹妹？今年多大了？最近精神食欲怎么样？</code>——它把"绝育"识别成了症状，开始走追问流程。</p>
+<p><strong>为什么这是最严重的一类错</strong>：用户问的是价格，得到的是一串体检问题。他不会觉得"AI 有点笨"，他会觉得"这家医院在套我的话、想让我先挂号"。<strong>错误的不是信息，是姿态。</strong></p>
+<p><strong>根因（三层）</strong></p>
+<ol>
+<li>词表把"绝育"放在症状词里，因为它是手术、有恢复期、涉及身体状况——按语义它确实两边都像。</li>
+<li>路由优先级是"症状优先"：一句里只要命中症状词就走症状，价格词没有投票权。</li>
+<li>当时没有任何用例覆盖"价格 + 手术"这种组合，所以这个错跑了很久才被发现。</li>
+</ol>
+<p><strong>修复（按层改，不只改 Prompt）</strong></p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>词表</td>
+<td>疫苗 / 绝育 / 体检 / 芯片 / 驱虫 从症状词移入"院内服务词"</td>
+</tr>
+<tr>
+<td>路由</td>
+<td>加一条硬优先级：出现价格词（多少钱 / 费用 / 贵不贵 / 报价）→ 判院内咨询，症状词不再优先</td>
+</tr>
+<tr>
+<td>出口</td>
+<td>价格类回答只给区间与"以面诊为准"，不给确定数字</td>
+</tr>
+<tr>
+<td>回归</td>
+<td>I06 入冻结集，永久守着</td>
+</tr>
+</tbody>
+</table>
+<p><strong>修复后</strong>：I06 判为院内咨询，4.1s，给出价格区间 + 不承诺。全量 30 条里 7 条院内咨询全部正常，无误判。</p>
+<hr />
+<h2>次案例：格式失守——字段行被念给用户</h2>
+<p><strong>现象</strong>：模型没按约定输出 <code>---</code> 分隔符，用户看到的回答开头是：</p>
+<pre><code>URGENCY: 今天来
+SERVICE: 内科
+RISK: 中
+这个今天就得来看看，可能是肠胃炎……
+</code></pre>
+<p><strong>根因</strong>：解析器强依赖 <code>---</code>。模型这次省略了它，字段行就被当成正文原样渲染。<strong>Prompt 里写了"必须输出分隔符"，但"写了"不等于"会发生"。</strong></p>
+<p><strong>修复</strong>：解析不再依赖分隔符，改为<strong>逐行剥离</strong>已知字段（<code>URGENCY/SERVICE/RISK</code>），剩余部分才是正文；字段缺失时取保守默认（今天来 / 挂号 / 中），<strong>解析失败也绝不阻断回复</strong>。</p>
+<p><strong>这条改动的意义</strong>：兜底不是"让它别错"，是"错了用户也看不到"。同一份修复后来同步到了网页演示版和主工程前端。</p>
+<hr />
+<h2>第三个：过度拦截——"以前抽搐过"被当急症</h2>
+<p><strong>现象</strong>：<code>它前几天抽搐过一次，现在挺正常的，想查一下</code> → 直接弹急诊话术，把人吓一跳。</p>
+<p><strong>根因</strong>：正则只认"抽搐"，不认时间。<strong>误拦的代价被低估了</strong>：它不是"多此一举"，它会让用户对系统的所有提醒脱敏——下次真的急症，他也会以为在吓他。</p>
+<p><strong>修复</strong>：加时态窗口——出现"以前 / 前几天 / 已经好了 / 现在正常"且<strong>没有</strong>"又 / 还在 / 刚才 / 今天"时，不判急症；同时否定词只检查命中词<strong>紧邻 2 个字符</strong>，这样既拦住"没有抽搐"，又不误伤"不吃饭还抽搐"。</p>
+<p><strong>修复后</strong>：24 条非急症，误拦 0%。</p>
+<hr />
+<h2>从 badcase 到回归用例：四步</h2>
+<p>三个错不是"改完就算了"，每个都走了同一套流程：</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>做什么</th>
+<th>为什么不能省</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 复现</td>
+<td>用用户原话重跑，确认不是偶发</td>
+<td>偶发的错去改 Prompt，只会引入新错</td>
+</tr>
+<tr>
+<td>2 归因到层</td>
+<td>词表 / 路由 / 解析 / 出口，四选一</td>
+<td>归错层就会"只改 Prompt"，下次照样错</td>
+</tr>
+<tr>
+<td>3 改在那一层</td>
+<td>改动落在代码里，同时把原话写进冻结集</td>
+<td>没有用例的修复，下一次重构就会退回去</td>
+</tr>
+<tr>
+<td>4 全量重跑</td>
+<td>30 条看总量有没有退化</td>
+<td>单点修复经常在别处换出一个新错</td>
+</tr>
+</tbody>
+</table>
+<p>三个案例的归因结果：I06 → 词表 + 路由；N02 → 规则判断（时态）；字段泄漏 → 解析层。</p>
+<hr />
+<h2>兜底设计的四层（按"用户能不能看见错误"排序）</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>手段</th>
+<th>用户感知</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 不让它发生</td>
+<td>急症/转人工走规则，模型没有改写机会</td>
+<td>看到的是固定话术</td>
+</tr>
+<tr>
+<td>2. 不让它说出口</td>
+<td>剂量、疗效承诺、<code>thinking</code> 在出口层被替换/截断</td>
+<td>看不到</td>
+</tr>
+<tr>
+<td>3. 错格式也能读</td>
+<td>逐行剥离 + 保守默认，不依赖分隔符</td>
+<td>看到干净正文</td>
+</tr>
+<tr>
+<td>4. 全挂了也有出口</td>
+<td>电话、转人工、实录回放</td>
+<td>不白屏、不空等</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一条原则</strong>：宁可少说，不可乱说；宁可给电话，不可编答案。</p>
+<hr />
+<h2>这份记录本身的可信度</h2>
+<ul>
+<li>三条 badcase 都对应真实改动：<code>CASES</code> 里 N02 那行还留着注释 <code># N02 是曾经失败过的 badcase</code>。</li>
+<li>修复不是"感觉好点了"，是重跑 30 条对比指标（见 <code>03-评测集与量化结果.md</code>）。</li>
+<li><strong>必须承认的缺口</strong>：这些都是开发期自己测出来的，不是线上用户报的。目前没有埋点、没有每周抽检，所以"上线后被真实用户撞见什么错"这一栏还是空的。</li>
+<li><strong>线上可复现的两条</strong>：E01（猫尿不出）和 H01（投诉退款）都在演示站 ③ 的示例标签里，点一下就能看到同一条固定话术；它们走规则路径，不消耗模型额度，所以随时可验。</li>
+</ul>
+  </main>
+  <footer>
+    3 个真错：意图误判、字段泄漏、过度拦截<br>
+    这一页是 <b>docs/05-Badcase与失败记录.md</b> 的站内版本，原始文件在 GitHub 仓库 <code>pet_hospital</code> 的 <code>docs/portfolio-assets/</code> 下。
+  </footer>
+</div>
+</body>
+</html>
