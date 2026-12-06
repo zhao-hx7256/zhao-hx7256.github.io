@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>赵海霞 · AI 产品经理作品集</title>
-<meta name="description" content="赵海霞，数据科学与大数据技术专业，求职方向 AI 产品经理（大模型应用 / Agent）。两个项目：宠物医院智慧诊疗系统、表格核对助手。">
+<meta name="description" content="赵海霞，数据科学与大数据技术 2028 届，求职方向 AI 产品经理（大模型应用 / Agent）。两个项目：宠物医院智慧诊疗系统、表格核对助手。含可运行演示、决策记录、PRD、评测集、Badcase 与成本测算。">
 <style>
   :root{
-    --bg:#FBFAF7; --text:#1F1F1D; --muted:#6B6B66; --faint:#8C8C86;
-    --accent:#0F6E56; --accent-soft:#E8F2EE; --line:#E4E2DA; --card:#FFFFFF;
+    --bg:#FBFAF7; --text:#1F1F1D; --body:#3A3A37; --muted:#6B6B66; --faint:#8C8C86;
+    --accent:#0F6E56; --accent-soft:#E8F2EE; --line:#E4E2DA; --line-soft:#EFEDE6; --card:#FFFFFF;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -18,61 +18,141 @@
     font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:760px;margin:0 auto;padding:72px 28px 96px}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s,color .15s}
   a:hover{border-bottom-color:var(--accent)}
 
-  header{margin-bottom:64px}
-  h1{font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
-  .role{color:var(--muted);font-size:15px;margin-top:10px}
-  .lead{margin-top:22px;font-size:17px;line-height:1.8}
-
-  section{margin-bottom:64px}
-  .label{
-    font-size:12px;letter-spacing:.14em;color:var(--faint);
-    margin-bottom:24px;font-weight:500;
+  /* ---------- 头部 ---------- */
+  header{margin-bottom:56px}
+  h1{font-size:32px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  .role{color:var(--muted);font-size:14.5px;margin-top:10px;letter-spacing:.01em}
+  .positioning{
+    margin-top:26px;font-size:20px;font-weight:600;line-height:1.65;letter-spacing:-.01em;
+    max-width:640px;
   }
+  .positioning em{font-style:normal;color:var(--accent)}
+  .lead{margin-top:14px;font-size:15.5px;color:var(--body);line-height:1.85;max-width:660px}
 
-  .thesis{
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:28px 30px;
-  }
-  .thesis p{font-size:19px;font-weight:600;line-height:1.6;letter-spacing:-.01em}
-  .thesis .sub{margin-top:20px;font-size:15px;color:var(--muted);line-height:1.85}
-  .thesis .turn{margin-top:16px;font-size:15px;padding-top:16px;border-top:1px solid var(--line)}
-
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .tag{
-    font-size:12.5px;color:var(--muted);background:var(--bg);
+    font-size:12.5px;color:var(--muted);background:#fff;
     border:1px solid var(--line);border-radius:999px;padding:4px 12px;
   }
+  .tag b{color:var(--text);font-weight:600}
 
+  /* ---------- 通用 ---------- */
+  section{margin-bottom:60px}
+  .label{
+    display:flex;align-items:baseline;gap:10px;
+    font-size:12px;letter-spacing:.14em;color:var(--faint);
+    margin-bottom:22px;font-weight:500;
+  }
+  .label::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-4px)}
+
+  /* ---------- 判断条 ---------- */
+  .thesis{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+  .thesis .head{font-size:18px;font-weight:600;line-height:1.6;letter-spacing:-.01em}
+  .thesis .sub{margin-top:14px;font-size:14.5px;color:var(--muted);line-height:1.85}
+  .thesis .turn{
+    margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft);
+    font-size:14.5px;line-height:1.8;
+  }
+  .thesis .turn b{font-weight:600}
+
+  /* ---------- 项目卡 ---------- */
   .proj{
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:30px;margin-bottom:20px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:32px;margin-bottom:24px;
   }
-  .proj h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-  .meta{color:var(--faint);font-size:13px;margin-top:8px;letter-spacing:.02em}
-  .proj p{margin-top:18px;font-size:15.5px;line-height:1.85}
-  .proj p.body{margin-top:14px;color:#3A3A37}
+  .proj-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .proj h2{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+  .proj .period{font-size:12.5px;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+  .pain{
+    margin-top:14px;padding:12px 16px;background:var(--bg);border-left:2px solid var(--accent-soft);
+    border-radius:0 6px 6px 0;font-size:14.5px;line-height:1.8;color:var(--body);
+  }
+  .pain b{font-weight:600;color:var(--text)}
+  .proj .intro{margin-top:16px;font-size:15.5px;line-height:1.85;color:var(--body)}
+  .who{
+    margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.8;
+  }
+  .who b{color:var(--text);font-weight:600;margin-right:8px;letter-spacing:.02em}
 
-  .point{margin-top:18px;padding-left:16px;border-left:2px solid var(--accent-soft)}
-  .point .k{font-size:14.5px;font-weight:600}
-  .point .v{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.8}
+  .decisions{margin-top:26px;border-top:1px solid var(--line-soft);padding-top:20px}
+  .decisions > .h{
+    font-size:12px;letter-spacing:.12em;color:var(--faint);margin-bottom:16px;
+  }
+  .dec{margin-bottom:16px}
+  .dec:last-child{margin-bottom:0}
+  .dec .k{font-size:15px;font-weight:600;line-height:1.65}
+  .dec .v{font-size:14px;color:var(--muted);line-height:1.85;margin-top:4px}
+  .dec .cost{font-size:13.5px;color:var(--faint);line-height:1.75;margin-top:3px}
+  .dec .cost b{color:#8A5A2B;font-weight:600}
 
+  /* ---------- 数据 ---------- */
   .stats{
-    display:flex;flex-wrap:wrap;gap:0 28px;margin-top:22px;
-    padding-top:20px;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;
+    margin-top:24px;padding-top:20px;border-top:1px solid var(--line-soft);
   }
-  .stat{font-size:13px;color:var(--faint);line-height:1.9}
-  .stat b{color:var(--text);font-weight:600;font-size:14px;margin-right:6px}
+  .stat .n{font-size:16.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .stat .t{font-size:11.5px;color:var(--faint);line-height:1.5;margin-top:3px;letter-spacing:.01em}
 
-  .links{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14.5px}
-  .links a{border-bottom:1px solid var(--line)}
-  .links a:hover{border-bottom-color:var(--accent)}
+  /* ---------- 证据索引 ---------- */
+  .proof{margin-top:26px;border-top:1px solid var(--line-soft);padding-top:20px}
+  .proof > .h{
+    display:flex;align-items:baseline;gap:10px;font-size:12px;letter-spacing:.12em;color:var(--faint);
+    margin-bottom:6px;
+  }
+  .proof > .h span{letter-spacing:0;font-size:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .cell{
+    display:block;padding:11px 0 12px;border-bottom:1px solid var(--line-soft);
+    color:var(--text);border-bottom-color:var(--line-soft);
+  }
+  .cell:hover{color:var(--accent)}
+  .cell .row1{display:flex;align-items:baseline;gap:8px}
+  .cell .num{font-size:11px;color:#B3B1A9;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .cell .name{font-size:13.5px;font-weight:500}
+  .cell .dot{
+    width:5px;height:5px;border-radius:50%;background:var(--accent);
+    display:inline-block;margin-left:2px;transform:translateY(-2px)
+  }
+  .cell .desc{font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:2px;padding-left:28px}
+  .cell.soon{cursor:default}
+  .cell.soon .name{color:var(--faint)}
+  .cell.soon:hover{color:var(--faint)}
+  .more{font-size:12.5px;color:var(--faint);line-height:1.7;margin-top:14px}
+  .more a{border-bottom:1px solid var(--line-soft)}
 
+  /* ---------- 图 ---------- */
+  figure{margin-top:24px}
+  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+  figcaption{font-size:12px;color:var(--faint);line-height:1.7;margin-top:9px}
+
+  /* ---------- 嵌入演示 ---------- */
+  .stage{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;position:relative}
+  .stage-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:9px 14px;background:var(--bg);border-bottom:1px solid var(--line);
+    font-size:12px;color:var(--muted);letter-spacing:.02em;
+  }
+  .stage-bar .t{display:flex;align-items:center;gap:8px}
+  .stage-bar .t::before{
+    content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);
+  }
+  .stage-bar a{font-size:12px;border-bottom-color:var(--line)}
+  .stage iframe{display:block;width:100%;height:660px;border:0;position:relative;z-index:1}
+  .loading{
+    position:absolute;left:0;right:0;top:37px;height:660px;z-index:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:var(--faint);letter-spacing:.02em;
+  }
+  .stage-note{font-size:12.5px;color:var(--muted);line-height:1.75;margin-top:10px}
+  .stage-note b{color:var(--text);font-weight:600}
+
+  /* ---------- 底部能力 ---------- */
   ul.plain{list-style:none}
   ul.plain li{
-    font-size:15px;line-height:1.95;padding-left:18px;position:relative;color:#3A3A37;
+    font-size:15px;line-height:1.95;padding-left:18px;position:relative;color:var(--body);
   }
   ul.plain li::before{
     content:"";position:absolute;left:0;top:.82em;
@@ -80,22 +160,30 @@
   }
   ul.plain li b{color:var(--text);font-weight:600}
 
-  .note{font-size:14px;color:var(--muted);line-height:1.9;padding-top:4px}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:4px}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .rule .k{font-size:13.5px;font-weight:600;line-height:1.5}
+  .rule .v{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:6px}
+
+  .note{font-size:14px;color:var(--muted);line-height:1.9}
   .note b{color:var(--text);font-weight:600}
 
   footer{
-    border-top:1px solid var(--line);padding-top:28px;
-    font-size:14px;color:var(--muted);line-height:2;
+    border-top:1px solid var(--line);padding-top:26px;
+    font-size:13.5px;color:var(--muted);line-height:2;
   }
   footer a{border-bottom:1px solid var(--line)}
 
-  @media (max-width:600px){
-    .wrap{padding:48px 20px 72px}
-    h1{font-size:25px}
-    .lead{font-size:16px}
-    .proj,.thesis{padding:22px 20px}
-    .thesis p{font-size:17px}
-    section{margin-bottom:48px}
+  @media (max-width:640px){
+    .wrap{padding:44px 20px 72px}
+    h1{font-size:26px}
+    .positioning{font-size:18px}
+    .proj{padding:22px 18px}
+    .proj h2{font-size:19px}
+    .grid{grid-template-columns:1fr}
+    .stage iframe{height:560px}
+    section{margin-bottom:44px}
+    .stats{grid-template-columns:repeat(2,1fr)}
   }
 </style>
 </head>
@@ -105,102 +193,223 @@
   <header>
     <h1>赵海霞</h1>
     <div class="role">数据科学与大数据技术 · 2028 届　|　求职方向：AI 产品经理（大模型应用 / Agent）</div>
-    <p class="lead">我做过两个项目：一个放在「AI 该上场的地方」，一个放在「AI 不该上场的地方」。</p>
+
+    <div class="positioning">
+      把一个说不清的需求，拆成<em>能验收的 AI 功能</em>，<br>
+      划好它不许越过的线，然后自己写到能跑。
+    </div>
+
+    <p class="lead">
+      两个项目，一个把 AI 放在「必须马上判断」的位置，用规则托底、模型只负责说话；
+      一个把 AI 挡在「不能出错」的位置，规则能算的绝不交给模型。方向相反，用的是同一条标准：
+      <b>错一次的代价，决定这一层能不能交给模型。</b>
+    </p>
+
+    <div class="tags">
+      <span class="tag"><b>Vibe Coding</b> · Cursor / Claude Code 交付可运行产品</span>
+      <span class="tag"><b>需求定义</b> · PRD / 状态机 / 验收标准</span>
+      <span class="tag"><b>边界控制</b> · AI 适用性与权限分层</span>
+      <span class="tag">Dify 工作流 · 21 节点</span>
+      <span class="tag">Prompt 工程</span>
+      <span class="tag">评测口径与 Badcase 复盘</span>
+      <span class="tag">成本与竞品测算</span>
+    </div>
   </header>
 
   <section>
-    <div class="label">我的判断</div>
     <div class="thesis">
-      <p>判断交给代码，表达交给模型。</p>
+      <div class="head">判断交给代码，表达交给模型。</div>
       <div class="sub">
-        宠物医院导诊：急症识别是 9 组正则 + 否定词 + 时态的三重判断，不调用模型，0.2 秒出结果。模型只在我已经确定「信息够了」之后，把结论讲成人话。<br><br>
-        表格核对：核对全程没有模型参与。网页表格结构可解析时用解析器，确定性 100%；只有图片里的信息程序读不到，才交给视觉模型，并且必须带置信度，低置信度转人工。
+        宠物医院导诊：急症识别是 9 组正则 + 否定词 + 时态的三重判断，不调用模型，0.3 秒出结果、成本 ¥0；模型只在我确定「信息够了」之后，把结论讲成人话。<br>
+        表格核对：核对全程没有模型。网页表格能解析时用解析器，可复现；只有图片形式的信息程序读不到，才交给视觉模型，而且必须带置信度、低置信度转人工。
       </div>
       <div class="turn">
-        两个项目的取舍方向相反，但用的是同一条标准：<b>错一次的代价，决定这一层能不能交给模型。</b>
+        两个项目方向相反，但结论一致：<b>模型只做翻译，不做判断，更不做承诺。</b>
       </div>
-    </div>
-    <div class="tags">
-      <span class="tag">AI 适用性判断</span>
-      <span class="tag">Agent 工作流 · Dify</span>
-      <span class="tag">Prompt Engineering</span>
-      <span class="tag">RAG 知识库检索</span>
-      <span class="tag">评测与度量</span>
-      <span class="tag">Vibe Coding · Cursor</span>
-      <span class="tag">需求定义 · PRD</span>
     </div>
   </section>
 
   <section>
     <div class="label">项目</div>
 
+    <!-- ============ 项目一 ============ -->
     <article class="proj">
-      <h3>宠物医院智慧诊疗系统</h3>
-      <div class="meta">2026.09 – 2026.11　|　全栈 Web 系统 + Dify 智能导诊</div>
-
-      <p>面向中小型宠物医院的一套系统：员工后台（前台 / 医生 / 药房 / 管理员）、宠物主人自助端、候诊区叫号大屏，以及一个 21 节点的智能导诊工作流。</p>
-      <p class="body">我负责需求拆解、数据模型与状态机、权限边界、导诊工作流设计与评测标准。</p>
-
-      <div class="point">
-        <div class="k">为什么不用一个大模型 prompt 搞定导诊</div>
-        <div class="v">更省事，但同一句话跑两次会给出不同结论，急症有可能被漏掉。所以把「必须确定」的部分固定在代码里——急症拦截、意图路由、槽位合并、合规拦截；只把分类、抽槽位、组织语言交给模型。追问上限设 4 轮，依据是实测：2 轮信息不足，6 轮以上用户开始不耐烦。</div>
+      <div class="proj-top">
+        <h2>宠物医院智慧诊疗系统</h2>
+        <div class="period">2026.09 – 2026.11　全栈 Web + Dify 双工作流</div>
       </div>
-      <div class="point">
-        <div class="k">AI 答错了会怎样</div>
-        <div class="v">最坏结果是措辞不够好，而不是把急症放走。急症召回 100%、误拦 0%，这两条是红线，写死在代码里，不交给概率。</div>
+
+      <div class="pain">
+        <b>痛点：</b>晚上 21:40，猫蹲在猫砂盆里半小时没尿出来，主人不知道要不要现在跑医院；打电话问诊所，前台也说不准「该不该来」。
       </div>
-      <div class="point">
-        <div class="k">竞品查完，位置换了一个说法</div>
-        <div class="v">查了 4 类玩家：全院 HIS（贝塔猫等，用户是医生）、平台问诊（京东健康、爱宠医生，且已有免费真人问诊）、AI 自检轻工具（停在给参考、不承接交易）、国际设备厂商（路径不可复制）。结论是不做「更聪明的 AI 问诊」，做「诊所自己能控的入口」，且问完要变成一张预约单——差别在闭环，不在智能。</div>
+
+      <p class="intro">
+        一套给中小型宠物医院用的系统：员工后台（前台 / 医生 / 药房 / 管理员）、主人自助端、候诊叫号大屏，
+        外加两个 Dify 工作流——21 节点导诊（回答「要不要现在来、挂哪个科」）和问数（回答「这个月挣了多少」）。
+        要解决的不是诊断，是<b>「要不要现在出门」</b>。
+      </p>
+
+      <div class="who">
+        <b>我的角色</b>需求定义 · 数据模型与权限矩阵 · 导诊工作流设计与槽位状态机 · 评测口径与验收 · 前端与接口落地
+      </div>
+
+      <div class="decisions">
+        <div class="h">三个关键决策</div>
+
+        <div class="dec">
+          <div class="k">急症判断交给规则，不交给模型</div>
+          <div class="v">9 组急症正则写在代码里，命中直接出固定话术，不进模型：可复现、0.3 秒、成本 ¥0。模型只做意图分类、槽位抽取和表达。</div>
+          <div class="cost"><b>代价</b>　规则要人维护；超出 9 组覆盖范围的，一律降级为「症状咨询」多问一轮——这个默认值本身也是产品决策。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">能力边界写进代码，而不是写进 Prompt</div>
+          <div class="v">不做的事有五条：不确诊病名、不给药名剂量、不承诺疗效、不报价、不替代急诊。其中三条由代码强制——剂量与承诺在出口层正则替换，科室格式由解析器校验，急症话术由规则直出。</div>
+          <div class="cost"><b>代价</b>　每次放宽边界都要改代码 + 重跑 30 条用例，短期响应比「改一句提示词」慢。但没有代码强制的边界，等于没有边界。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">不用 Agent 自主规划，用固定链路 + 模型填三个空</div>
+          <div class="v">要可复现（同一句话两次结论应一致）、要可审（兽医和老板要看得懂为什么判成「今天来」）、要够快（多一次工具调用多 2–4 秒）。追问上限设 4 轮，依据是实测：2 轮信息不足，6 轮以上用户开始不耐烦。</div>
+          <div class="cost"><b>代价</b>　处理不了开放域问题。所以这条只适用于「流程确定」的场景，换到开放调研我会反过来选 Agent。</div>
+        </div>
       </div>
 
       <div class="stats">
-        <span class="stat"><b>52</b>REST 接口</span>
-        <span class="stat"><b>219</b>自动化测试</span>
-        <span class="stat"><b>30/30</b>导诊评测通过</span>
-        <span class="stat"><b>100% / 0%</b>急症召回 / 误拦</span>
-        <span class="stat"><b>0.2s</b>急症拦截（不调模型）</span>
-        <span class="stat"><b>P50 4.0s</b>导诊响应</span>
-        <span class="stat"><b>¥0.0012</b>单次导诊</span>
+        <div class="stat"><div class="n">30/30</div><div class="t">冻结评测用例通过</div></div>
+        <div class="stat"><div class="n">100% / 0%</div><div class="t">急症召回 / 误拦</div></div>
+        <div class="stat"><div class="n">0.3–0.4s</div><div class="t">急症路径 · 0 次调用</div></div>
+        <div class="stat"><div class="n">P50 3.95s</div><div class="t">导诊响应（P95 10.5s）</div></div>
+        <div class="stat"><div class="n">¥0.0034</div><div class="t">单次问诊（96% 在输入侧）</div></div>
+        <div class="stat"><div class="n">52 / 219</div><div class="t">REST 接口 · 自动化测试</div></div>
       </div>
 
-      <div class="links">
-        <a href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">在线演示</a>
-        <a href="https://pet-hospital-demo.app.workbuddy.host/portfolio.html?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">完整设计与评测（12 章）</a>
-        <a href="https://github.com/zhao-hx7256/pet_hospital" target="_blank" rel="noopener">源码</a>
+      <div class="proof">
+        <div class="h">证据 <span>· 7 份材料 + 源码，点开即看</span></div>
+        <div class="grid">
+          <a class="cell" href="https://pet-hospital-demo.app.workbuddy.host/dify.html?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">01</span><span class="name">在线演示</span><span class="dot"></span></div>
+            <div class="desc">两个工作流可直接跑，规则拦截实时可见</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/01-产品决策记录.md" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">02</span><span class="name">产品决策记录</span></div>
+            <div class="desc">4 个决策的备选、依据、代价与退出路径</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/02-精简PRD.md" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">03</span><span class="name">精简 PRD</span></div>
+            <div class="desc">做与不做的边界、7 段流程、21 节点对照</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/03-评测集与量化结果.md" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">04</span><span class="name">评测集与结果</span></div>
+            <div class="desc">30 条冻结用例、6 个口径、代码判定而非人工打分</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/04-技术链路图描述.md" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">05</span><span class="name">技术链路</span></div>
+            <div class="desc">五层分工、三条真实路径的耗时与成本差</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/05-Badcase与失败记录.md" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">06</span><span class="name">Badcase 记录</span></div>
+            <div class="desc">3 个真错：意图误判、字段泄漏、过度拦截</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital/blob/main/docs/portfolio-assets/06-成本与性能测算.md" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">07</span><span class="name">成本与性能</span></div>
+            <div class="desc">¥0.0034/次、96% 在输入侧、月成本 ¥86–132</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/pet_hospital" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">08</span><span class="name">源码</span></div>
+            <div class="desc">Express + MySQL + 原生前端，含评测脚本</div>
+          </a>
+        </div>
+        <div class="more">另有 <a href="https://pet-hospital-demo.app.workbuddy.host/portfolio.html?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">12 章完整设计文档</a>：市场判断、竞品定位、指标体系与复盘。</div>
       </div>
+
+      <div class="stage" id="run">
+        <div class="stage-bar">
+          <div class="t">可运行 · 不是截图 · 直接在这里试</div>
+          <a href="https://pet-hospital-demo.app.workbuddy.host/dify.html?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">新窗口打开</a>
+        </div>
+        <div class="loading">演示加载中，约需几秒…</div>
+        <iframe src="https://pet-hospital-demo.app.workbuddy.host/dify.html?sharecode=PBCV3B2QFB"
+                title="宠物医院：导诊与问数工作流在线演示"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                allow="clipboard-write"></iframe>
+      </div>
+      <p class="stage-note">
+        上面这块是直接嵌进来的页面。<b>切到「问数工作流」</b>可以问一句「这个月收入多少」；切回「导诊工作流」，点示例标签
+        「猫尿不出」会看到<b>规则拦截、0 次模型调用</b>，点「绝育多少钱」会看到它不追问症状而直接给价格区间。这两个标签走的是规则路径，不消耗额度，随时可验。
+      </p>
+
+      <figure>
+        <img src="images/dify-triage-canvas.png" alt="Dify 导诊工作流画布，21 个节点" loading="lazy">
+        <figcaption>导诊工作流画布（21 节点）。上排是主链路，下排三个分支是规则与兜底：急症话术、转人工、追问收口。看图顺序从左起——「用户输入 → 规则闸门」，命中即出，不再向右走。</figcaption>
+      </figure>
     </article>
 
+    <!-- ============ 项目二 ============ -->
     <article class="proj">
-      <h3>表格核对助手</h3>
-      <div class="meta">2026.11 – 至今　|　Edge 扩展 + Python 桌面版</div>
-
-      <p>给 12345 便民服务热线的志愿者做的工具：在业务系统里翻页时，自动把屏幕上的工单和 Excel 台账逐条比对，报出漏录、忘删、状态不一致。</p>
-      <p class="body">我负责差异规则定义、采集策略、确认流程设计、产品铁律与测试口径。</p>
-
-      <div class="point">
-        <div class="k">核对不用 AI</div>
-        <div class="v">表格结构可解析时，规则能做到 100% 确定；上模型只会引入无法解释的误差。只有图片形式的信息程序无解，才用视觉模型，且必须带置信度、低置信度转人工确认。拿不准的标「需复核」，任何情况下都不自动改台账。</div>
+      <div class="proj-top">
+        <h2>表格核对助手</h2>
+        <div class="period">2026.11 – 至今　Edge 扩展 + Python 桌面版</div>
       </div>
-      <div class="point">
-        <div class="k">采完不直接下结论</div>
-        <div class="v">先给一张预览让人确认识别结果，因为拿一份「少看了两页」的数据去比对，报出来的差异会让人白改一通台账。</div>
+
+      <div class="pain">
+        <b>痛点：</b>管理台账的人每天要把业务系统里翻页看到的工单，一条条抄进 Excel。忘录新单、办结忘删、号码抄错一位——而系统里到底有没有这条，只能靠人一页页翻着找。
       </div>
-      <div class="point">
-        <div class="k">工单号只差一位就是两张单</div>
-        <div class="v">曾为了「更聪明」做了模糊匹配，结果把漏录误报成 4 条忘标注。此后编辑距离不参与编号比对，只允许 0/O、1/I 形近字符层面的容错。</div>
+
+      <p class="intro">
+        给 12345 便民服务热线志愿者做的工具：在业务系统里翻页时自动采集屏幕上的工单，和 Excel 台账逐条比对，
+        报出漏录、忘删、状态不一致等 7 类差异。同一套规则内核交付两种形态——能读 DOM 的用 Edge 扩展，只能截图的走 Python 桌面版。
+      </p>
+
+      <div class="who">
+        <b>我的角色</b>差异规则定义 · 采集与确认流程 · 产品铁律 · 测试口径 · 双形态落地
+      </div>
+
+      <div class="decisions">
+        <div class="h">三个关键决策</div>
+
+        <div class="dec">
+          <div class="k">核对不交给 AI，除非程序读不出来</div>
+          <div class="v">表格结构可解析时，规则能做到完全可复现；上模型只会引入无法解释的误差。只有卡片式页面（没有冒号、每行第一格是封面图）程序无解，才用视觉模型，且必须带置信度，低置信度标「需复核」。</div>
+          <div class="cost"><b>代价</b>　形态变成两套：扩展读 DOM，桌面版走 OCR。维护成本翻倍，但按环境选方案，不按技术选方案。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">采完不直接下结论，先让人确认识别结果</div>
+          <div class="v">拿一份「少看了两页」的数据去比对，报出来的差异会让人白改一通台账。所以采集后先出预览，确认才进核对。</div>
+          <div class="cost"><b>代价</b>　多一步点击，用户会嫌烦。但错报的代价是整本台账返工，这一步不能省。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">工单号只差一位，就是两张单</div>
+          <div class="v">曾为了「更聪明」做了模糊匹配，结果 004 与 014 相似度 0.923 被判成同一条，把真正的漏录吞掉，还误报了 4 条忘标注。此后编辑距离不参与编号比对，只允许 0/O、1/I 形近字符层面的容错。</div>
+          <div class="cost"><b>代价</b>　容错率变低，人工复核量上升。但把「漏录」报成「没漏」，比多报几条严重得多。</div>
+        </div>
       </div>
 
       <div class="stats">
-        <span class="stat"><b>7</b>类差异判定</span>
-        <span class="stat"><b>6</b>条产品铁律</span>
-        <span class="stat"><b>110</b>项归一化与核对对照测试</span>
-        <span class="stat"><b>3</b>项浏览器权限</span>
+        <div class="stat"><div class="n">7 类</div><div class="t">差异判定</div></div>
+        <div class="stat"><div class="n">6 条</div><div class="t">不肯让步的产品铁律</div></div>
+        <div class="stat"><div class="n">110 项</div><div class="t">归一化与核对对照测试</div></div>
+        <div class="stat"><div class="n">3 项</div><div class="t">浏览器权限，只要必需的</div></div>
       </div>
 
-      <div class="links">
-        <a href="https://zhao-hx7256.github.io/Table-Checker/" target="_blank" rel="noopener">项目文档</a>
-        <a href="https://github.com/zhao-hx7256/Table-Checker" target="_blank" rel="noopener">源码</a>
+      <div class="proof">
+        <div class="h">证据 <span>· 材料整理中，先放已完成的</span></div>
+        <div class="grid">
+          <a class="cell" href="https://zhao-hx7256.github.io/Table-Checker/" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">01</span><span class="name">项目文档</span><span class="dot"></span></div>
+            <div class="desc">定位、痛点、六条铁律与已知限制</div>
+          </a>
+          <a class="cell" href="https://github.com/zhao-hx7256/Table-Checker" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">02</span><span class="name">源码</span></div>
+            <div class="desc">扩展 + 桌面版双形态，含对照测试</div>
+          </a>
+          <span class="cell soon">
+            <div class="row1"><span class="num">03</span><span class="name">决策记录 · 评测集 · Badcase</span></div>
+            <div class="desc">正在整理成与项目一同规格的材料</div>
+          </span>
+        </div>
       </div>
     </article>
   </section>
@@ -208,24 +417,44 @@
   <section>
     <div class="label">能做什么</div>
     <ul class="plain">
-      <li><b>Agent / 工作流设计</b>　Dify 21 节点工作流：意图路由、多轮槽位状态机、工具调用（Function Calling）、知识库检索（RAG）、兜底转人工</li>
-      <li><b>提示词工程</b>　结构化输出（三行字段交代码解析）、约束优先级、否定词与时态处理、合规拦截</li>
-      <li><b>评测与度量</b>　评测用例与断言口径、badcase 复盘、北极星指标与红线、P50/P95 延迟与召回率</li>
-      <li><b>需求与文档</b>　PRD、状态机、权限矩阵、验收清单、BUG 根因记录</li>
-      <li><b>AI 编程（Vibe Coding）</b>　用 Cursor / Claude Code 把需求直接推成可运行的产品，能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
-      <li><b>数据与竞品</b>　SQL / Excel 基础数据处理；做过 4 类竞品的定位分析</li>
+      <li><b>Agent / 工作流设计</b>　Dify 21 节点：规则闸门、意图路由、多轮槽位状态机、工具调用、知识库检索、兜底转人工</li>
+      <li><b>提示词工程</b>　结构化输出（三行字段交代码解析，不依赖分隔符）、约束优先级、否定词与时态处理、合规拦截</li>
+      <li><b>评测与度量</b>　拆互不抵消的口径、写代码判定而非人工打分、把每个 badcase 变成永久回归用例</li>
+      <li><b>需求与文档</b>　PRD、状态机、权限矩阵、验收清单、BUG 根因记录；先定验收标准再动手</li>
+      <li><b>Vibe Coding</b>　用 Cursor / Claude Code 把需求直接推成可运行产品；能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
+      <li><b>成本与竞品</b>　实测 token 与延迟、算过月成本、做过 4 类玩家的定位对比</li>
     </ul>
+  </section>
+
+  <section>
+    <div class="label">我怎么干活</div>
+    <div class="rules">
+      <div class="rule">
+        <div class="k">先划不该做的事</div>
+        <div class="v">每个 AI 功能我都先写一张「不做清单」。边界写进代码才算边界，写进提示词只是请求。</div>
+      </div>
+      <div class="rule">
+        <div class="k">先建评测集，再谈优化</div>
+        <div class="v">没有回归用例的修复，下次重构就会退回去。30 条用例是拦我自己的，不是给别人看的。</div>
+      </div>
+      <div class="rule">
+        <div class="k">每个决定都留一条代价</div>
+        <div class="v">说不出代价的选择，多半是事后合理化。所以决策记录里代价那一栏，我不留空。</div>
+      </div>
+    </div>
   </section>
 
   <section>
     <div class="label">说明</div>
     <p class="note">
-      两个项目均为 AI 协作开发：需求拆解、方案取舍、评测标准与验收由我负责。文中每个技术决定的「为什么」，我都能讲清。
+      两个项目均为 AI 协作开发：<b>需求拆解、方案取舍、评测标准与验收由我负责</b>，代码由我主导、用 Cursor / Claude Code 生成并逐处核对。
+      文中每个数字都能复跑：评测有逐条 JSON，测试有对照脚本，成本按单价反推。<br>
+      已知欠账也写在这里：评测集是手写用例、书面语偏多，真实会话的 holdout 还没建；表格核对还没有真实用户量的数据。
     </p>
   </section>
 
   <footer>
-    赵海霞　·　<a href="https://github.com/zhao-hx7256" target="_blank" rel="noopener">github.com/zhao-hx7256</a><br>
+    赵海霞　·　<a href="https://github.com/zhao-hx7256" target="_blank" rel="noopener">github.com/zhao-hx7256</a>　·　简历可另附<br>
     作品集更新于 2026 年 12 月
   </footer>
 
