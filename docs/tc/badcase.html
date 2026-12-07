@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badcase 与迭代 · 表格核对助手 · 赵海霞</title>
+<meta name="description" content="七个真实 Badcase（三个是交付后才暴露的）、版本主线、五条共性。">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px;white-space:nowrap}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  main table{width:100%;border-collapse:collapse;margin:0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7;white-space:pre}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  .pager{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+         margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px}
+  .pager .l{color:var(--muted)}
+  footer{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft);
+         font-size:12.5px;color:var(--faint);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+    .top .crumb{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　表格核对助手　/　Badcase 与迭代</span>
+    <a href="../../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 6 / 6</div>
+  <main>
+<h1>失败记录与迭代</h1>
+<blockquote>
+<p>项目一句话：一个 Edge 扩展，把网页列表和 Excel 台账逐条对一遍，只把对不上的地方交给人。</p>
+</blockquote>
+<p>七个真实 Badcase。前两个在视觉/抽取层，中间两个在规则与界面，后三个是把这个东西交到别人手上之后才暴露的——<strong>最后这一类最值得讲，因为它证明「自己用没问题」不等于「能用」</strong>。</p>
+<h2>Badcase 1（视觉）：模型把「2314人评价」逐字抄进数值列，一屏 12 处假差异</h2>
+<ul>
+<li><strong>现象</strong>：电商卡片场景，模型层端到端只有 62%，13 处错值里 12 处是同一类：页面写 <code>2314人评价</code>，模型输出 <code>2314人评价</code>，而台账那列是 <code>2314</code>。于是每一行都被判「值不一致」。</li>
+<li><strong>定位</strong>：把模型原始输出和台账并排打印，发现模型<strong>没有抄错</strong>——提示词第 2 条就要求「数字单位保持原样」。错在比对层：<code>parseNum("2314人评价")</code> 返回 <code>null</code>，<code>null</code> 与 <code>2314</code> 永不相等。</li>
+<li><strong>根因</strong>：两条要求打架。逐字照抄是为了保真、可审计；下游比对需要干净值。</li>
+<li><strong>为什么不在提示词里改</strong>（这是这个 case 的重点）：改 prompt 让它「只输出数字」确实能提分，但代价是丢掉了原文——用户无法判断 <code>3.2万</code> 到底是 <code>32000</code> 还是 <code>3.2</code> 万，出错时也无法回溯。<strong>保真和可用是两个层的事，不能在同一层解决。</strong></li>
+<li><strong>修正</strong>：在 <code>parseNum</code> 里剥计数后缀（人评价/条/次/人/收藏/浏览/销量），并保留原值供展示。</li>
+<li><strong>验证</strong>：模型层端到端 62% → 86%，格级 94.7% → 99.2%，规则层无回归（685 项单测全绿）。</li>
+<li><strong>教训</strong>：模型输出「看起来对」却被判错时，先查下游的归一化，而不是先怀疑模型。</li>
+</ul>
+<h2>Badcase 2（视觉）：卡片元信息错位——导演被读成作者</h2>
+<ul>
+<li><strong>现象</strong>：豆瓣电影卡片，<code>1994 / 美国 / 犯罪 剧情</code> 这行元信息被识别成「作者 / 出版社」，和图书卡片同形；相邻的导演、主演两列整列错位。</li>
+<li><strong>定位</strong>：对比图书与电影两类卡片的 DOM，两者元信息都是「若干斜杠分隔的短文本」，纯位置规则无法区分。</li>
+<li><strong>修正</strong>：① 认定「年份后面的第一个 <code>/</code>」为元信息起点；② 用上下文消歧——同屏出现「导演/主演」字样时按影视处理，「作者/出版社」时按图书处理。</li>
+<li><strong>验证</strong>：C 电影 6/6 全对（规则与模型均达标）。</li>
+<li><strong>教训</strong>：版式相似不等于语义相同，<strong>上下文比位置更可靠</strong>；但也别指望规则穷举所有片种——这正是「边界交给人工」的地方。</li>
+</ul>
+<h2>Badcase 3（规则）：认不出的字段被丢弃，导致整屏「什么都没采到」</h2>
+<ul>
+<li><strong>现象</strong>：房产卡片（<code>3室2厅 89.5㎡ 南北</code>）、公告卡片（发布日、店铺名）整屏采集失败。不是少一列，而是每张卡平均只剩 2 个字段，达不到「这是卡片列表」的门槛，<strong>整屏被判成没东西</strong>。</li>
+<li><strong>定位</strong>：单看抽取函数每一行都没报错——它把认不出的块静默跳过了。错误不在某一行代码，而在「跳过」这个默认动作。</li>
+<li><strong>修正</strong>：认不出的块不再丢弃，给一个 <code>字段N</code> 占位（最多 4 个，跳纯分隔符与超长文本），把「未知」变成「可见的未知」。</li>
+<li><strong>验证</strong>：E 房产、G 公告由 0 恢复到 6/6。</li>
+<li><strong>教训</strong>：抽取层的默认动作应该是「保留并标记」，不是「丢弃」。丢弃会让错误在更上游的地方放大。</li>
+</ul>
+<h2>Badcase 4（界面诚实性）：一格没比，却报了「全部对上」</h2>
+<ul>
+<li><strong>现象</strong>：统计局台账里我把 <code>8.7</code> 写成 <code>90.7</code>，工具报「全部对上」。</li>
+<li><strong>定位</strong>：网页是日期序列 <code>2026-04-01</code>，台账表头是文字「2026年4月」，归一化后一个 <code>20260401</code>、一个 <code>2026年4月</code>，整片月份列没配上 → 比对列为 0 → 引擎空转 → 界面把「没有差异」渲染成「全部对上」。</li>
+<li><strong>修正</strong>：① 两边都能读出年月、且各只有一列时按 <code>YYYY-MM</code> 一对一配对；② 引擎输出「实际参与比对的列数」，为 0 时界面必须改文案：「! 只对上了行，内容没有比」。</li>
+<li><strong>验证</strong>：该台账差异被正确报出；新增的诚实性规则进了单测。</li>
+<li><strong>教训</strong>：<strong>最危险的 bug 不是算错，是「什么都没算还告诉你没问题」。</strong> 沉默的通过比响亮的失败更贵。</li>
+</ul>
+<h2>Badcase 5（边界）：页面每页 20 条，一屏装 12 条，多报 96 条假「忘删」</h2>
+<ul>
+<li><strong>现象</strong>：把演示页从每页 10 条改成 20 条（为了少几页、好看一点），跑完 24 页后结果从「14 处差异」变成「14 处真差异 + 96 条假忘删」。</li>
+<li><strong>定位</strong>：抽取层只读视口可见行——这是有意的设计（看不见的行没法核实）。一页 20 条时屏幕只放得下 12 条，剩下的 8 条从来没进过采集结果；核对时它们对应的台账行「在页面里找不到」，于是全被判成忘删。8 × 12 页 ≈ 96。</li>
+<li><strong>根因不在引擎</strong>：引擎按设计工作。错的是被测对象的尺寸——我为了让页面「看起来宽松」，把一个关键约束破坏了：<strong>一页的条数必须落在一屏之内。</strong></li>
+<li><strong>修正</strong>：演示页改回每页 10 条，去掉表格内部滚动和 sticky 表头（内部滚动会让「可见行」变得更难界定）。引擎侧不动代码，但补了提示：检测到分页器且可见行数少于页内条数时，明说「只读到了可见的 N 行」。</li>
+<li><strong>验证</strong>：假忘删 96 → 0，结果回到 240/238/14，与答案键逐条一致。</li>
+<li><strong>教训</strong>：①「用户看到的」和「工具读到的」必须是同一批行，否则结论无从验证；② 假差异不是随机噪声，是乘性的——11 条就能把可用率打到 8%，96 条会让人直接关掉面板；③ 调演示数据时改的是被测对象，不是答案，但改被测对象也会破坏约束。</li>
+</ul>
+<h2>Badcase 6（信息架构）：翻页时把「进度」写进了「异常」，一次攒出 48 条采集异常</h2>
+<ul>
+<li><strong>现象</strong>：翻到第 3 页时，面板统计卡写着「48 条采集异常」，顶部连着三条「注意」，底部按钮写着「仍有 38 项要留意」。实际一条真异常都没有——每一项都是「已翻到第 N 页」「还差 230 条」这类进度描述。</li>
+<li><strong>定位</strong>：这些提示走的是「采集异常」通道，而每条提示的文案里都带着页码和条数，所以<strong>每一页都算一条新记录</strong>，去重永远不命中。24 页翻下来，进度就攒成了 48 条。</li>
+<li><strong>根因</strong>：通道混用。进度、页面事实、差异、错误是四类信息，生命周期完全不同：进度只有一个当前值（会被覆盖），异常可以累积（需要保留）。把它们塞进同一个列表，前者的每次变化都会冒充后者。</li>
+<li><strong>修正</strong>：① 进度单独占一个槽位（<code>pv.progress</code>），每次覆盖更新，不进异常列表；② 明细按「行数 / 总条数 / 未翻完」分项输出，同项覆盖、不同项并存；③ 重新采集时清空进度槽，不清异常。</li>
+<li><strong>验证</strong>：采集异常 48 → 2（剩下两条是真实的页面事实：一块卡片列表未参与比对、一处沿用了上一屏表头）；「仍有 38 项」消失；终态写「页面声明 240 条，已采齐；共 24 页，都翻过了」。</li>
+<li><strong>教训</strong>：<strong>同一条信息如果在不同时刻有不同值，它就不能进「异常列表」。</strong> 判断标准不是文案像不像报错，而是它会不会被覆盖。</li>
+</ul>
+<h2>Badcase 7（交互）：「返回重新采集」点了像没反应</h2>
+<ul>
+<li><strong>现象</strong>：用户点「返回重新采集」，面板闪一下、页面没变化，于是再点一次、第三次，最后认为按钮坏了。</li>
+<li><strong>定位</strong>：它其实干了活——清空了全部已采页，然后立刻重新采集当前屏。但清空是无声的，重采是秒级的，中间只有一个 2 秒的 toast。用户看到的是「什么都没发生」。更麻烦的是：清空的是<strong>所有页</strong>，不只是当前页，而界面上没有一处说这件事。</li>
+<li><strong>修正</strong>：改成二次确认——第一次点按钮变红并写「再点一次：清空 24 页的 240 条」，3 秒不点自动复位；清空后进度条由红转黄，明确表示「现在是空的」。</li>
+<li><strong>验证</strong>：三态截图对照（未点 / 已武装 / 清空后）；误触率无法量化（n=1），但用户不再重复点。</li>
+<li><strong>教训</strong>：<strong>不可逆操作要让人看见代价，而不是只让人看见按钮。</strong> 「我点了没反应」通常不是没反应，是反应看不见。</li>
+</ul>
+<h2>迭代主线</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>关键变化</th>
+<th>触发原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.18</td>
+<td>列配对改为按「同一期（年月）」，界面加诚实性开关</td>
+<td>Badcase 4</td>
+</tr>
+<tr>
+<td>v0.19</td>
+<td>抽取层按块断行、整格重复折叠</td>
+<td>巨潮公告一格三条粘成串</td>
+</tr>
+<tr>
+<td>v0.20</td>
+<td>卡片抽取扩到 30 列，未识别块给 <code>字段N</code>；薪资识别先剥单位</td>
+<td>Badcase 3、<code>8000-12000元/月</code> 认不出</td>
+</tr>
+<tr>
+<td>v0.21</td>
+<td>主键推断优先文本标签列；序号连续性检查上线</td>
+<td>主键被挑成月份数值列；分页漏读不报警</td>
+</tr>
+<tr>
+<td>v0.22</td>
+<td><code>parseNum</code> 剥计数后缀；视觉两遍互校默认开</td>
+<td>Badcase 1</td>
+</tr>
+<tr>
+<td>v0.22.0 之后（开发版，未提交商店）</td>
+<td>卡片文本块被认成字段后打「已消费」标记，不再重复占一列；采集进度改为单槽覆盖；「返回重新采集」加二次确认</td>
+<td>豆瓣案例的「字段1」脏列、Badcase 6/7</td>
+</tr>
+<tr>
+<td>演示站（独立仓库目录）</td>
+<td>4 个案例（工单 / 豆瓣 / 两段真实录屏）；脚本并发加载 + 单文件重试 + 超时兜底；引导条从底部灰字提到统计卡下方</td>
+<td>线上偶发卡在「正在加载扩展…」；首次使用者不知道下一步点哪</td>
+</tr>
+</tbody>
+</table></div>
+<p>版本号只到 v0.22.0 是因为商店里那份停在这里；后面这些改动在仓库里、有单测、演示站正在跑，但还没重新提审。这条我不想含糊：<strong>能验的是仓库版本，商店版本差一次发版。</strong></p>
+<h2>五条共性（比单个 case 更值得记）</h2>
+<ol>
+<li><strong>七个 case 里有四个的根因不在「算法」，在「默认动作」</strong>：默认丢弃、默认空转、默认通过、默认少读。默认动作错了，越努力越错。</li>
+<li><strong>症状位置和根因位置经常不在一层</strong>：模型输出看起来错，根因在比对层；界面报「全对」，根因在列配对；界面报「48 条异常」，根因在两个通道混在一起。</li>
+<li><strong>能取巧的地方要忍住</strong>：Badcase 1 改 prompt 就能提分，但那会把可审计性换掉；Badcase 5 改答案表也能「对上」，但那等于自己出题自己判卷。</li>
+<li><strong>每个修正都要有验证口径</strong>：七个 case 的修复都对应具体数字（62%→86%、0→6/6、96→0、48→2），不是「改完感觉好了」。</li>
+<li><strong>信息的通道要按生命周期分，不按文案分</strong>：会被覆盖的（进度）和需要累积的（异常）放一起，前者就会冒充后者。</li>
+</ol>
+<blockquote>
+<p>相关素材：<code>04_评测与误报漏报分析.md</code>（这些 case 的混淆矩阵算法）、<code>05_技术链路图描述.md</code>（故障发生在链路的哪一段）、<code>02_用户旅程与痛点地图.md</code>（Badcase 7 这类可用性问题是怎么被发现的）</p>
+</blockquote>
+  </main>
+
+  <nav class="pager">
+    <a class="l" href="stack.html">← 05 技术链路</a>
+    
+  </nav>
+
+  <footer>
+    七个真实 Badcase（三个是交付后才暴露的）、版本主线、五条共性。<br>
+    原始文件：GitHub 仓库 <code>Table-Checker</code> 的 <code>作品集/06_失败记录与迭代.md</code>。数字均为本机实测或标注集复算，<b>【目标】项未做用户计时，不作为实测引用</b>。
+  </footer>
+</div>
+</body>
+</html>

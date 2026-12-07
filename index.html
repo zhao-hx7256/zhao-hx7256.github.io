@@ -78,6 +78,7 @@
   }
   .pain b{font-weight:600;color:var(--text)}
   .proj .intro{margin-top:16px;font-size:15.5px;line-height:1.85;color:var(--body)}
+  .proj .intro b{color:var(--text);font-weight:600}
   .who{
     margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.8;
   }
@@ -91,6 +92,7 @@
   .dec:last-child{margin-bottom:0}
   .dec .k{font-size:15px;font-weight:600;line-height:1.65}
   .dec .v{font-size:14px;color:var(--muted);line-height:1.85;margin-top:4px}
+  .dec .v b{color:var(--text);font-weight:600}
   .dec .cost{font-size:13.5px;color:var(--faint);line-height:1.75;margin-top:3px}
   .dec .cost b{color:#8A5A2B;font-weight:600}
 
@@ -347,57 +349,85 @@
       </div>
 
       <div class="pain">
-        <b>痛点：</b>我做 12345 工单台账时，每天要把业务系统里翻页看到的工单一条条抄进 Excel。忘录新单、办结忘删、号码抄错一位——而系统里到底有没有这条，只能靠人一页页翻着找。
+        <b>痛点：</b>我做 12345 工单台账，每周要把业务系统里翻页看到的工单一条条对进 Excel。最狠的一次：统计局专网上累计增长是 <b>8.7</b>，我抄成了 <b>90.7</b>，自己核对时看了两遍都没发现——人眼对数字是模式匹配，不是逐位比对。
       </div>
 
       <p class="intro">
-        我自己做的，因为我就在这个岗位上被它折磨过：在业务系统翻页时自动采集屏幕上的工单，和 Excel 台账逐条比对，
-        报出漏录、忘删、状态不一致等 7 类差异。同一套规则内核交付两种形态——能读 DOM 的用 Edge 扩展，只能截图的走 Python 桌面版。
+        一个 Edge 扩展，把网页列表和 Excel 台账按主键逐条对一遍，只把对不上的地方交给人。
+        规则能判的一律用规则（可复现、0.2 秒、0 成本、数据不出浏览器），判不了的才调视觉模型，
+        而模型的结果照样要过规则比对。全链路不写回、不替人翻页、不替人下结论——三件事是同一个理由：
+        <b>错一次的代价不对称</b>。
       </p>
 
       <div class="who">
-        <b>我的角色</b>差异规则定义 · 采集与确认流程 · 产品铁律 · 测试口径 · 双形态落地
+        <b>我的角色</b>产品定义 · 差异规则与 L0–L3 降级阶梯 · 采集与确认流程 · 评测集与口径 · 双形态落地（扩展 + 桌面版）
       </div>
 
       <div class="decisions">
         <div class="h">三个关键决策</div>
 
         <div class="dec">
-          <div class="k">核对不交给 AI，除非程序读不出来</div>
-          <div class="v">表格结构可解析时，规则能做到完全可复现；上模型只会引入无法解释的误差。只有卡片式页面（没有冒号、每行第一格是封面图）程序无解，才用视觉模型，且必须带置信度，低置信度标「需复核」。</div>
-          <div class="cost"><b>代价</b>　形态变成两套：扩展读 DOM，桌面版走 OCR。维护成本翻倍，但按环境选方案，不按技术选方案。</div>
+          <div class="k">规则为主，模型只在「规则读不出结构」时出现</div>
+          <div class="v">同一套 50 条标注集，规则层格级准确 100%（257/257）、单屏 0.2 秒、零成本、数据不出浏览器；模型层格级 94.7%、单屏 9.3 秒、6.43k tokens。但分场景看两边几乎不重叠：无标签电商卡片规则 0/6、模型 5/6；图标计数规则 3/3、模型 0/3。所以模型挂在抽取失败的分支上，不做主链路。</div>
+          <div class="cost"><b>代价</b>　每遇到新版式要写规则，纯规则永远到不了 100%。换来的是：为 18% 的场景，不付 100% 的时间和隐私成本。</div>
         </div>
 
         <div class="dec">
-          <div class="k">采完不直接下结论，先让人确认识别结果</div>
-          <div class="v">拿一份「少看了两页」的数据去比对，报出来的差异会让人白改一通台账。所以采集后先出预览，确认才进核对。</div>
-          <div class="cost"><b>代价</b>　多一步点击，用户会嫌烦。但错报的代价是整本台账返工，这一步不能省。</div>
+          <div class="k">不做全自动：不写回台账、不替人翻页、不替人下结论</div>
+          <div class="v">错误成本不对称——漏一条是返工，误删一条是审计缺件，翻错页是「拿着不属于你的数据下结论」。最直接的一次：演示页 iframe 只渲染 8 行，工具如实只读了 8 行，于是把第 9、10 行判成漏录。<b>结论是错的，而它自己不知道。</b>所以「翻完了」必须由人确认：结论的合法性来自用户，不来自算法自信。</div>
+          <div class="cost"><b>代价</b>　工单案例要多点 23 次「下一页」。这个成本我选择显性化而不是藏起来——按钮直接写「还差 23 页，只用这 10 条核对」。</div>
         </div>
 
         <div class="dec">
-          <div class="k">工单号只差一位，就是两张单</div>
-          <div class="v">曾为了「更聪明」做了模糊匹配，结果 004 与 014 相似度 0.923 被判成同一条，把真正的漏录吞掉，还误报了 4 条忘标注。此后编辑距离不参与编号比对，只允许 0/O、1/I 形近字符层面的容错。</div>
-          <div class="cost"><b>代价</b>　容错率变低，人工复核量上升。但把「漏录」报成「没漏」，比多报几条严重得多。</div>
+          <div class="k">模型输出「看起来对」却被判错时，先查下游归一化</div>
+          <div class="v">模型把「2314人评价」逐字抄进数值列，一屏 12 处假差异，端到端掉到 62%。改提示词让它「只输出数字」能提分，但会丢掉原文、出错时无法回溯。所以修在比对层的 parseNum：先剥计数后缀再比。端到端 62% → 86%，格级 94.7% → 99.2%。</div>
+          <div class="cost"><b>代价</b>　清洗规则要跟着页面上所有计数写法走，新写法出现就会漏。保真和可用必须在两层解决，不能在同一层妥协。</div>
         </div>
       </div>
 
       <div class="stats">
-        <div class="stat"><div class="n">7 类</div><div class="t">差异判定</div></div>
-        <div class="stat"><div class="n">6 条</div><div class="t">不肯让步的产品铁律</div></div>
-        <div class="stat"><div class="n">110 项</div><div class="t">归一化与核对对照测试</div></div>
-        <div class="stat"><div class="n">3 项</div><div class="t">浏览器权限，只要必需的</div></div>
+        <div class="stat"><div class="n">12% → 82%</div><div class="t">端到端可用 · 规则层改造前后</div></div>
+        <div class="stat"><div class="n">100%</div><div class="t">格级准确 · 257/257</div></div>
+        <div class="stat"><div class="n">0 误报</div><div class="t">240 条 / 24 页案例（FP=0）</div></div>
+        <div class="stat"><div class="n">685 项</div><div class="t">离线单测，19 组全绿</div></div>
+        <div class="stat"><div class="n">0.2s / 9.3s</div><div class="t">规则层 / 模型层单屏耗时</div></div>
+        <div class="stat"><div class="n">50 条 · 9 类</div><div class="t">人工标注评测集</div></div>
       </div>
 
       <div class="proof">
-        <div class="h">证据 <span>· 2 份</span><em class="hint">点标题打开 ↗</em></div>
+        <div class="h">证据 <span>· 6 份材料 + 演示 + 源码</span><em class="hint">点标题打开 ↗</em></div>
         <div class="grid">
-          <a class="cell" href="https://zhao-hx7256.github.io/Table-Checker/" target="_blank" rel="noopener">
-            <div class="row1"><span class="num">01</span><span class="name">项目文档</span><span class="dot"></span></div>
-            <div class="desc">定位、痛点、六条铁律与已知限制</div>
+          <a class="cell" href="https://zhao-hx7256.github.io/Table-Checker/docs/demo/" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">01</span><span class="name">在线演示</span><span class="dot"></span></div>
+            <div class="desc">4 个案例：工单 240 条 / 豆瓣 55 本 / 两段真实站点录屏</div>
+          </a>
+          <a class="cell" href="docs/tc/decision.html" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">02</span><span class="name">产品决策记录</span></div>
+            <div class="desc">4 条 ADR：规则为主、不做全自动、选免费 GLM、不替人翻页</div>
+          </a>
+          <a class="cell" href="docs/tc/journey.html" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">03</span><span class="name">用户旅程与痛点</span></div>
+            <div class="desc">四阶段旅程表、情绪最低点、交付后才暴露的可用性坑</div>
+          </a>
+          <a class="cell" href="docs/tc/prd.html" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">04</span><span class="name">精简 PRD</span></div>
+            <div class="desc">非目标清单、3 个功能、视口边界、L0–L3 降级阶梯</div>
+          </a>
+          <a class="cell" href="docs/tc/eval.html" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">05</span><span class="name">评测与误报漏报</span></div>
+            <div class="desc">4 个混淆矩阵算例、9 类场景、三个方法学短板</div>
+          </a>
+          <a class="cell" href="docs/tc/stack.html" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">06</span><span class="name">技术链路</span></div>
+            <div class="desc">六段链路 + mermaid 源码 + 逐段失败点</div>
+          </a>
+          <a class="cell" href="docs/tc/badcase.html" target="_blank" rel="noopener">
+            <div class="row1"><span class="num">07</span><span class="name">Badcase 与迭代</span></div>
+            <div class="desc">7 个真错（3 个交付后才暴露）、v0.18→v0.22 主线</div>
           </a>
           <a class="cell" href="https://github.com/zhao-hx7256/Table-Checker" target="_blank" rel="noopener">
-            <div class="row1"><span class="num">02</span><span class="name">源码</span></div>
-            <div class="desc">扩展 + 桌面版双形态，含对照测试</div>
+            <div class="row1"><span class="num">08</span><span class="name">源码</span></div>
+            <div class="desc">18159 行 / 35 个 JS 文件；扩展 + 桌面版双形态</div>
           </a>
         </div>
       </div>
@@ -409,11 +439,30 @@
     <ul class="plain">
       <li><b>Agent / 工作流设计</b>　Dify 21 节点：规则闸门、意图路由、多轮槽位状态机、工具调用、知识库检索、兜底转人工</li>
       <li><b>提示词工程</b>　结构化输出（三行字段交代码解析，不依赖分隔符）、约束优先级、否定词与时态处理、合规拦截</li>
-      <li><b>评测与度量</b>　拆互不抵消的口径、写代码判定而非人工打分、把每个 badcase 变成永久回归用例</li>
+      <li><b>解析与规则</b>　表格 / 卡片抽取、主键推断、值归一化（<code>2314人评价</code> → 2314）、状态别名表与容差；能说清哪一层该用规则、哪一层必须上模型</li>
+      <li><b>评测与度量</b>　拆互不抵消的口径、写代码判定而非人工打分、把每个 badcase 变成永久回归用例；30 条冻结用例 / 50 条标注集 / 685 项单测都是这么来的</li>
       <li><b>需求与文档</b>　PRD、状态机、权限矩阵、验收清单、BUG 根因记录；先定验收标准再动手</li>
       <li><b>Vibe Coding</b>　用 Codex / WorkBuddy 把需求直接推成可运行产品；能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
       <li><b>成本与竞品</b>　实测 token 与延迟、算过月成本、做过 4 类玩家的定位对比</li>
     </ul>
+  </section>
+
+  <section>
+    <div class="label">两个项目，同一套标准</div>
+    <div class="rules">
+      <div class="rule">
+        <div class="k">错了谁负责，决定谁来做判断</div>
+        <div class="v">宠物医院把急症判断钉在规则里（9 组正则，命中直接出话术，0 次模型调用、0.3 秒、成本 0）；表格核对把核对钉在解析器里（单屏 0.2 秒、0 成本、数据不出浏览器）。两处都没有「先让模型试试」。</div>
+      </div>
+      <div class="rule">
+        <div class="k">先定分母，再谈分数</div>
+        <div class="v">导诊拆成急症召回 6/6、误拦 0/24、P50 3.95 秒、单次 ¥0.0034；核对拆成漏报率、误报率、端到端可用。同一个结果里，漏 1 条和误报 1 条的后果不同，所以我不合成一个「准确率」。</div>
+      </div>
+      <div class="rule">
+        <div class="k">每个 bug 都换一条会拦人的规则</div>
+        <div class="v">导诊 3 个 badcase、核对 7 个 badcase，全部转成回归用例。核对侧 685 项单测里有一部分就是它们变的；改完必须全绿才发版，不靠「改完感觉好了」。</div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -439,7 +488,8 @@
     <p class="note">
       两个项目均为 AI 协作开发：<b>需求拆解、方案取舍、评测标准与验收由我负责</b>，代码由我主导、用 Codex / WorkBuddy 生成并逐处核对。
       文中每个数字都能复跑：评测有逐条 JSON，测试有对照脚本，成本按单价反推。<br>
-      已知欠账也写在这里：评测集是手写用例、书面语偏多，真实会话的 holdout 还没建；表格核对还没有真实用户量的数据。
+      口径也说清楚：表格核对的材料是 <b>v0.22.0</b> 版本；v0.22.0 之后还有几处改动（在仓库里、有单测、演示站正在跑），但商店里那份停在这个版本，<b>差一次发版</b>。<br>
+      已知欠账也写在这里：评测集是手写用例、书面语偏多，真实会话的 holdout 还没建；表格核对没有线上埋点，也还没有真实用户量的数据；「20–30 分钟压到 5 分钟」是目标值，没做用户计时。
     </p>
   </section>
 

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品决策记录 · 表格核对助手 · 赵海霞</title>
+<meta name="description" content="四条 ADR：规则为主模型为辅、不做全自动、视觉层选免费 GLM、不替人翻页。每条带实测依据、代价与推翻条件。">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px;white-space:nowrap}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  main table{width:100%;border-collapse:collapse;margin:0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7;white-space:pre}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  .pager{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+         margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px}
+  .pager .l{color:var(--muted)}
+  footer{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft);
+         font-size:12.5px;color:var(--faint);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+    .top .crumb{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　表格核对助手　/　产品决策记录</span>
+    <a href="../../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 1 / 6</div>
+  <main>
+<h1>产品决策记录</h1>
+<blockquote>
+<p>项目一句话：一个 Edge 扩展，把网页列表和 Excel 台账逐条对一遍，只把对不上的地方交给人。规则能判的一律用规则，判不了的才调视觉模型。</p>
+</blockquote>
+<p>四份决策记录，都用同一套结构：背景 → 候选 → 决定 → 依据（带实测数据）→ 代价 → 什么情况下推翻。写「什么情况下推翻」是有意的——只讲结论的决策记录看不出判断力，讲清反例才算。</p>
+<p>D1 决定「用什么判断」，D2 决定「做到哪一步停」，D3 决定「选哪个模型」，D4 决定「谁按下翻页」。四个问题里只有 D3 跟技术直接相关，其余三个都是产品边界问题。</p>
+<h2>D1　为什么「规则 + 正则」为主，视觉大模型为辅</h2>
+<p><strong>背景</strong>：核对这件事的本质是「两个集合求差 + 同键字段比对」。键是工单编号这类强标识，字段是数字、日期、状态枚举——都是确定性数据。</p>
+<p><strong>候选</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>做法</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 全规则</td>
+<td>DOM 抽取 + 列配对 + 归一化 + 比对</td>
+<td>可复现、可解释、零成本、不联网</td>
+</tr>
+<tr>
+<td>B 全模型</td>
+<td>页面截图交给视觉模型直接输出结构化 JSON</td>
+<td>免写规则，能吃任意版式</td>
+</tr>
+<tr>
+<td>C 规则为主 + 模型兜底</td>
+<td>规则判结构，仅在「无标签卡片/图片信息」时调模型</td>
+<td>兼顾覆盖与可控</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>决定</strong>：选 C。规则是主路径，模型是旁路，且旁路必须由条件触发。</p>
+<p><strong>依据</strong>（同一套 50 条标注集，两边跑同一批页面）</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>规则层</th>
+<th>模型层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行召回</td>
+<td>96.0%（48/50）</td>
+<td>100%（50/50）</td>
+</tr>
+<tr>
+<td>列召回</td>
+<td>89.4%（42/47）</td>
+<td>93.6%（44/47）</td>
+</tr>
+<tr>
+<td>格级准确</td>
+<td><strong>100%（257/257）</strong></td>
+<td>94.7%（清洗后 99.2%）</td>
+</tr>
+<tr>
+<td>端到端可用（全对行占比）</td>
+<td><strong>82.0%</strong></td>
+<td>62.0%（清洗后 86.0%）</td>
+</tr>
+<tr>
+<td>单屏耗时</td>
+<td>0.2 秒</td>
+<td>9.3 秒</td>
+</tr>
+<tr>
+<td>单屏成本</td>
+<td>0</td>
+<td>6.43k tokens / 3 次调用</td>
+</tr>
+<tr>
+<td>数据是否出浏览器</td>
+<td>否</td>
+<td>是（截图外发）</td>
+</tr>
+</tbody>
+</table></div>
+<p>更关键的一张表是分工，两边擅长的地方几乎不重叠：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>规则层全对</th>
+<th>模型层全对</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D 电商（无标签卡片）</td>
+<td>0/6</td>
+<td><strong>5/6</strong></td>
+<td>模型赢：认出没有表头的销量列</td>
+</tr>
+<tr>
+<td>H 图标计数（点赞/收藏）</td>
+<td><strong>3/3</strong></td>
+<td>0/3</td>
+<td>规则赢：像素里看不出哪个图标是「感兴趣」</td>
+</tr>
+<tr>
+<td>I 边界陷阱</td>
+<td>0/3</td>
+<td>0/3</td>
+<td>都不会，只能人工</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>代价</strong>：每遇到新版式要写规则，规则有覆盖天花板；纯规则永远到不了 100%。</p>
+<p><strong>什么情况下推翻</strong>：如果目标场景里无标签卡片占比超过一半（比如只做电商比价），规则成本会高于模型成本，那时应该反过来——用模型做主干，规则只做校验。</p>
+<hr />
+<h2>D2　为什么不做「全自动 AI」</h2>
+<p>这里的「全自动」指三件事：自动改台账、自动下结论、自动点业务系统。三件全不做。</p>
+<p><strong>依据一：错误成本不对称</strong></p>
+<p>漏一条真差异的代价是「上报后被打回」；误删一条台账的代价是「审计缺件、责任说不清」。前者是返工，后者是事故。在这个不对称面前，「准确率 95%」是不够的——必须让人保留最后一票。</p>
+<p><strong>依据二：采不全就会得出假结论</strong></p>
+<p>真机上撞到过：演示页 iframe 高度不够，第 1 页只渲染出 8 行，工具如实只读了 8 行，于是把第 9、10 行判成「漏录」。结论是错的，而工具自己不知道——因为它看不到屏幕外的行。所以产品里加了一道强制的确认：「都翻完了？」用户点过之后，「忘删」才有资格成立。<strong>结论的合法性来自用户确认，不来自算法自信。</strong></p>
+<p><strong>依据三：写回要接管别人的登录态</strong></p>
+<p>各业务系统的提交接口、CSRF、权限模型都不一样。扩展替用户写回，等于替用户按下他账号里的按钮——出了错无法归因，也过不了任何合规审查。</p>
+<p><strong>决定</strong>：只读 + 只建议 + 可导出。差异清单可以导出成 Excel 走原有审批流程，但「改台账」这一步永远由人完成。</p>
+<p><strong>代价</strong>：用户仍然要动手改。目标不是「零操作」，是把「扫两遍找差异」压缩成「只看差异并修改」【目标：20–30 分钟 → 5 分钟内，未做用户计时】。</p>
+<hr />
+<h2>D3　为什么视觉这一层用免费的 GLM 视觉模型</h2>
+<p><strong>约束</strong>：个人项目，没有预算；台账含姓名和手机号，不能随便往云端传。</p>
+<p><strong>候选与结论</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>候选</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自建 OCR / 版面模型</td>
+<td>个人项目不现实，且中文字段语义仍需判断</td>
+</tr>
+<tr>
+<td>通用大模型（文本）</td>
+<td>输入是页面信息，文本模型拿不到视觉线索</td>
+</tr>
+<tr>
+<td><strong>GLM 视觉模型（免费额度）</strong></td>
+<td>选它：免费额度足够个人用量；输出结构化 JSON 稳定；延迟可接受</td>
+</tr>
+<tr>
+<td>付费视觉模型</td>
+<td>效果未必更好，但会把成本直接压到个人身上</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>配套的克制</strong></p>
+<ol>
+<li><strong>只在必要时调</strong>：默认不联网；只有开关打开、且规则层认不出结构时才发一屏截图。</li>
+<li><strong>两遍互校</strong>：同一张图跑两次，不一致的字段标「待人工确认」，而不是任选其一。</li>
+<li><strong>缩图控成本</strong>：截图先缩到 1400px 宽再发，单屏 6.43k tokens。</li>
+<li><strong>Key 不落盘</strong>：只走本地配置，代码库里搜不到；公开版本里这条链路默认关闭。</li>
+</ol>
+<p><strong>代价</strong>：模型层的端到端只有 86%，且每屏多 9 秒。所以它是兜底，不是主路径——<strong>为 18% 的场景付 100% 的时间和隐私成本，是这类产品最常见的错误。</strong></p>
+<hr />
+<h2>D4　为什么不让工具自己翻页</h2>
+<p>这一条原本不在设计里，是被用户的第一个问题逼出来的：「能不能一键读完全部？」</p>
+<p><strong>背景</strong>：核对要的是全量。最直觉的做法是「自动点下一页，直到按钮变灰」——操作最少，演示效果也最好看。</p>
+<p><strong>候选</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>做法</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 全自动翻页</td>
+<td>扩展自己找分页器、自己点、读到不能点为止</td>
+<td>翻到的可能不是用户以为的那份数据</td>
+</tr>
+<tr>
+<td>B 人翻页、工具跟读</td>
+<td>只读当前屏，翻页由人点，翻完由人确认</td>
+<td>用户要多点 N 次</td>
+</tr>
+<tr>
+<td>C 折中：给一个「自动读全表」</td>
+<td>只在页面是<strong>可滚动长列表</strong>时向下滚，从不点分页器</td>
+<td>只覆盖一类页面，容易被误当成万能按钮</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>决定</strong>：B 为主路径，C 作为补充，且必须在按钮上写清「只适用可滚动长列表」。</p>
+<p><strong>依据</strong></p>
+<ol>
+<li><strong>翻页承载了人的上下文</strong>。真实系统里，「下一页」之前通常还有筛选、排序、时间区间、权限范围。用户可能刚把筛选从「未办结」改成「全部」——扩展如果自己翻，会把两个条件下的页拼成一份「全量」，而它并不知道条件已经变了。它没有能力知道。</li>
+<li><strong>自动翻会掩盖「翻过去了但没读到」</strong>。采集只读视口可见行（这是有意的，见 <code>06_失败记录与迭代.md</code> 的 Badcase 5）。人翻页时眼睛看到了内容，少读会被发现；机器翻页时少读，只会安静地把没读到的行判成「忘删」，生成一批假差异。</li>
+<li><strong>演示里的对比很直接</strong>：240 条工单分 24 页，人翻、工具跟读、翻完确认，结果稳定可复现；改成自动点，一旦某一页渲染慢半拍，就会丢整页，最后报出一堆假「漏录」。</li>
+</ol>
+<p><strong>代价</strong>：工单案例要多点 23 次「下一页」，豆瓣案例要多点 5 次。这个成本我选择<strong>显性化</strong>而不是藏起来：进度条写「已翻到第 4/24 页，请继续翻」、主按钮在没翻完时变成「还差 23 页，只用这 10 条核对」。用户随时知道自己欠几步。</p>
+<p><strong>什么情况下推翻</strong>：如果目标系统的分页是纯服务端分页、参数固定、页面上没有任何筛选态（典型是内部报表的「导出全量」），自动翻的风险就只剩「丢页」。那时可以做，但必须带两条：翻页前后校验总条数一致；翻完仍要人点一次确认。缺一条就不做。</p>
+<hr />
+<h2>四份决策的共同点</h2>
+<p>四条都指向同一个原则：<strong>能力的边界，由「谁承担出错后果」决定，不由「技术能不能做到」决定。</strong></p>
+<ul>
+<li>规则够用就不上模型（出错可追溯）</li>
+<li>不替人下结论（出错无法归因）</li>
+<li>不替人写回（出错是他账号里的操作）</li>
+<li>不替人翻页（出错时他不知道自己看的不是全量）</li>
+</ul>
+<blockquote>
+<p>相关素材：<code>02_用户旅程与痛点地图.md</code>（这些决策的来处）、<code>05_技术链路图描述.md</code>（模型在链路上的实际位置）、<code>06_失败记录与迭代.md</code>（D4 的代价是怎么被撞出来的）</p>
+</blockquote>
+  </main>
+
+  <nav class="pager">
+    
+    <a class="l" href="journey.html">02 用户旅程与痛点地图 →</a>
+  </nav>
+
+  <footer>
+    四条 ADR：规则为主模型为辅、不做全自动、视觉层选免费 GLM、不替人翻页。每条带实测依据、代价与推翻条件。<br>
+    原始文件：GitHub 仓库 <code>Table-Checker</code> 的 <code>作品集/01_产品决策记录.md</code>。数字均为本机实测或标注集复算，<b>【目标】项未做用户计时，不作为实测引用</b>。
+  </footer>
+</div>
+</body>
+</html>

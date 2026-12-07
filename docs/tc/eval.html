@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评测与误报漏报 · 表格核对助手 · 赵海霞</title>
+<meta name="description" content="口径定义、四个可复核的混淆矩阵算例、9 类场景设计、50 条实测结果与三个短板。">
+<style>
+  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
+        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .top .crumb{letter-spacing:.02em}
+  .top a{font-size:13px;white-space:nowrap}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
+  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
+  main h1 + p, main h1 + blockquote{margin-top:14px}
+  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
+          padding-top:20px;border-top:1px solid var(--line-soft)}
+  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
+  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
+  main p{margin:12px 0;color:var(--body)}
+  main strong{color:var(--text);font-weight:600}
+  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
+  main li{margin:6px 0}
+  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
+                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
+  main blockquote p{margin:4px 0}
+  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .tw{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+  main table{width:100%;border-collapse:collapse;margin:0;font-size:13.5px;line-height:1.65}
+  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
+  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
+  main tr:last-child td{border-bottom:1px solid var(--line)}
+  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
+           padding:14px 16px;overflow:auto;margin:16px 0}
+  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7;white-space:pre}
+  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
+  main em{color:var(--faint);font-style:normal;font-size:13px}
+  .pager{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+         margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px}
+  .pager .l{color:var(--muted)}
+  footer{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft);
+         font-size:12.5px;color:var(--faint);line-height:1.9}
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 60px}
+    main h1{font-size:22px} main h2{font-size:18px}
+    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+    .top .crumb{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="crumb">赵海霞 · 作品集　/　表格核对助手　/　评测与误报漏报</span>
+    <a href="../../index.html">← 返回作品集</a>
+  </div>
+  <div class="kicker">材料 4 / 6</div>
+  <main>
+<h1>评测与误报漏报分析</h1>
+<blockquote>
+<p>项目一句话：一个 Edge 扩展，把网页列表和 Excel 台账逐条对一遍，只把对不上的地方交给人。</p>
+</blockquote>
+<p>这一节回答三个问题：指标怎么定义、四个真实案例的混淆矩阵怎么算、测试场景怎么造。所有数字来自 50 条人工标注集、真实站点抽测，以及两个预埋答案的演示案例，可直接复算。</p>
+<h2>先把口径定死</h2>
+<p>不用「整体准确率」这一个数——它会掩盖高风险漏判（这是 AI 产品最常见的自欺）。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>分母为什么是它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漏报率</td>
+<td>FN ÷ (TP + FN)</td>
+<td>真差异里有多少没被找出来。分母是「真实差异条数」</td>
+</tr>
+<tr>
+<td>误报率</td>
+<td>FP ÷ (TP + FP)</td>
+<td>报出来的差异里有多少是假的。分母是「报出的差异条数」</td>
+</tr>
+<tr>
+<td>端到端可用</td>
+<td>全对行 ÷ 总行</td>
+<td>用户真正感受到的是「这一屏能不能用」</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个分母故意分开：<strong>漏报看召回，误报看信任</strong>。同一份结果里，漏 1 条和误报 1 条的后果完全不同。</p>
+<h2>混淆矩阵算例（四个真实案例，可直接照着核）</h2>
+<p><strong>案例 A：工单演示（240 条，预埋 14 处差异）</strong></p>
+<p>预埋：漏录 5、忘删 3、状态不一致 4、承办单位不一致 2。工具报出 14 条，逐条与预埋对应，没有多余条目。</p>
+<ul>
+<li>TP = 14，FP = 0，FN = 0</li>
+<li>漏报率 0%，误报率 0%；235 条配上的行里 229 条完全一致、6 条字段有错</li>
+<li>规模本身也是考点：24 页逐页跟读，累积去重后仍是 240 条，没有因为重复识别多出一行</li>
+</ul>
+<p><strong>案例 B：统计局台账（预埋 1 处，<code>90.7</code> 应为 <code>8.7</code>）</strong></p>
+<p>工具报「全部对上」，差异 0 条。</p>
+<ul>
+<li>TP = 0，FP = 0，FN = 1</li>
+<li>漏报率 = 1 ÷ (0+1) = <strong>100%</strong>（针对这一条），误报率无意义（分母为 0）</li>
+<li>根因不在数值比对：月份列整片没配上（<code>2026-04-01</code> vs <code>2026年4月</code>），一格没比，却报了「全对」。所以修了两处：年月配对、以及「比对列为 0 不许说全对」的诚实性规则。</li>
+</ul>
+<p><strong>案例 C：电商卡片（模型把 <code>2314人评价</code> 逐字抄进数值列）</strong></p>
+<p>同一屏 12 行全被判「值不一致」，实际只有 1 行真差异。</p>
+<ul>
+<li>FP = 11，端到端可用从 100% 掉到 8%（1/12）</li>
+<li>修法不在提示词，而在比对层的 <code>parseNum</code>：先剥计数后缀再比。修完模型层端到端 62% → 86%。</li>
+</ul>
+<p><strong>案例 D：豆瓣读书（55 本 / 6 页，台账 53 本）</strong></p>
+<ul>
+<li>TP = 7，FP = 0，FN = 0：漏录 3、忘删 1、字段错 3（评分 / 人数 / 价格各一）</li>
+<li>这个案例的特殊价值是<strong>没有表头</strong>：页面上一本书一张卡片，书名在链接里、作者在标题下、评分和人数挤在一行、价格单独一块。字段全靠版式认，认错了就会整列错位，而错位在混淆矩阵里表现为「一大批假差异」，很容易被发现。</li>
+<li>建这个案例时确实逮到一个同类 bug：<code>6.7分 (5,295人评价)</code> 这一块被认成「评分 + 人数」之后，又原样占了一列（列名显示「字段1」），55 行里每行都多一列空值。修法是在抽取器里给已消费的文本块打标记（见 <code>06_失败记录与迭代.md</code>）。</li>
+</ul>
+<blockquote>
+<p>四个案例放在一起看：A 说明系统能正常工作时是什么样；B 说明漏报可以来自「根本没比」，而不只是「比错了」；C 说明误报可以来自「值不可比」，而不只是「模型读错了」；D 说明落到新版式（无表头卡片）时，字段识别本身才是第一道关。<strong>归因错了，修的地方就全错。</strong></p>
+</blockquote>
+<h2>假差异不是随机噪声，是成规模的</h2>
+<p>这一点是在做演示时被撞出来的，值得单列。</p>
+<p>同一套引擎，同一个页面，只把每页条数从 10 改成 20，结果从「14 处差异、零误报」变成「多报 96 条假忘删」。原因不是算法退化，而是采集只读视口可见行：一页 20 条时屏幕只放得下 12 条，剩下的 8 条 × 12 页全被判成「台账有、页面没有」。</p>
+<p>由此得到两条判断：</p>
+<ol>
+<li><strong>误报的影响是乘性的</strong>。11 条假差异就能把可用率从 100% 打到 8%（案例 C）；96 条假差异的结果是用户直接关掉面板，去看别的东西。所以「误报率」这个指标在小样本上看着温和，在真实规模上不是。</li>
+<li><strong>评测集必须按真实页面的写法造，包括它的尺寸</strong>。如果评测页为了好读做成「一屏十条、没有分页」，那测出来的准确率在真实页面上不成立。这也是我后来把演示页改成每页 10 条、去掉内部滚动的原因——改的是被测对象让它回到真实约束，不是改答案。</li>
+</ol>
+<h2>测试场景设计（6 类必测 + 3 类陷阱）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>场景</th>
+<th>怎么造</th>
+<th>预期失败类型</th>
+<th>判定口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>错别字</td>
+<td>同音（已/以）、形近（克/救）、全半角（<code>（</code>vs<code>(</code>）、多空格</td>
+<td>键匹配不到 → 判成「漏录 + 忘删」一对假差异</td>
+<td>主键必须精确匹配；形近字属于「看着像对的错值」，人工确认</td>
+</tr>
+<tr>
+<td>2</td>
+<td>图片模糊</td>
+<td>截图缩到 400px 再放大、局部高斯模糊</td>
+<td>视觉层把 <code>8</code> 读成 <code>3</code>、<code>0</code> 读成 <code>O</code></td>
+<td>有模型参与的格子必须标「待抽查」，且两遍不一致要显式标出</td>
+</tr>
+<tr>
+<td>3</td>
+<td>无表头卡片</td>
+<td>只有数值和图标，无列名</td>
+<td>列错位（销量读成评价数）</td>
+<td>列召回率；宁可少一列，不许错位</td>
+</tr>
+<tr>
+<td>4</td>
+<td>双层表头 / 合并单元格</td>
+<td>上一行「金额」跨两列，下一行「应收/实收」</td>
+<td>列名拼错、列配对失败</td>
+<td>配不上就明说，不许硬配</td>
+</tr>
+<tr>
+<td>5</td>
+<td>数值写法</td>
+<td><code>3.2万</code>、<code>2314人评价</code>、<code>8000-12000元/月</code>、<code>1,234.50</code></td>
+<td>正则位数不够、单位混入、计数后缀当数值</td>
+<td>归一化后必须全等；容差默认 0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>多页 / 虚拟滚动</td>
+<td>300 行数据、DOM 只渲染 16 行</td>
+<td>只读首屏 → 大量假「漏录」</td>
+<td>必须以「用户确认翻完」为结论前提</td>
+</tr>
+<tr>
+<td>7</td>
+<td>序号断档</td>
+<td>第 7 页缺失、补读记录追加到末尾</td>
+<td>假断档（把补读当成乱序）</td>
+<td>断档按排序后的号判断，不按采集顺序</td>
+</tr>
+<tr>
+<td>8</td>
+<td>状态别名</td>
+<td><code>已办结 / 办结 / 已完成 / 归档</code></td>
+<td>等价状态被判不一致</td>
+<td>别名表命中即视为相同，且差异提示要多值并列</td>
+</tr>
+<tr>
+<td>9</td>
+<td>边界</td>
+<td>空单元格、<code>--</code>、<code>N/A</code>、一行里两个工单号粘连</td>
+<td>空值混进「不一致」、键被吞</td>
+<td>空值单列「缺值」类；粘连要能切开</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>造数据的原则</strong>：每个场景一个独立页面（<code>set.html?s=A</code>～<code>I</code>），按真实网站的写法写，不按「好解析的写法」写。评测集一旦按工具的口味造，分数就没有意义。</p>
+<h2>实测结果（50 条 / 9 类）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>改造前（规则）</th>
+<th>改造后（规则）</th>
+<th>模型层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行召回</td>
+<td>82.0%</td>
+<td><strong>96.0%</strong></td>
+<td>100%</td>
+</tr>
+<tr>
+<td>列召回</td>
+<td>43.5%</td>
+<td><strong>89.4%</strong></td>
+<td>93.6%</td>
+</tr>
+<tr>
+<td>格级准确</td>
+<td>—</td>
+<td><strong>100%（257/257）</strong></td>
+<td>94.7%（清洗后 99.2%）</td>
+</tr>
+<tr>
+<td>端到端可用</td>
+<td><strong>12.0%</strong></td>
+<td><strong>82.0%</strong></td>
+<td>62.0%（清洗后 86.0%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>改造前的 6 类真缺陷（按危害排序）：认不出的文本块被直接丢弃（整屏采不到）、卡片元信息错位、合并单元格拆错列、金额单位混入数值、重复渲染被计成多行、采集早停导致漏读。全部是采集层问题，不是比对算法问题——<strong>这就是为什么先用评测定位再改代码，而不是凭感觉调。</strong></p>
+<h2>这套评测的三个短板（主动说，别等被问）</h2>
+<ol>
+<li><strong>单人标注</strong>：50 条由我一个人逐条核对，存在主观偏差。</li>
+<li><strong>样本量小</strong>：每类 3–8 条，够看清失败类型，不够算置信区间。</li>
+<li><strong>无线上埋点</strong>：没有服务端，效果漂移只能靠版本对照 + 真实站点抽测。</li>
+</ol>
+<p>对应的补法：扩充到 300 条（分 5 批，优先补无标签卡片和虚拟滚动）、引入第二标注人做双盲、在扩展里加本地统计（采集条数/差异数/导出次数）作为替代埋点。</p>
+<p>还有一条更笨但有效的补法，已经在做：<strong>用预埋答案的演示案例做回归</strong>。240 条那个案例每改一版都跑一遍，只要结果不是 240/238/14 就说明动坏了。它不能替代评测集，但能挡住「修 A 崩 B」这类退化。</p>
+<blockquote>
+<p>相关素材：<code>06_失败记录与迭代.md</code>（案例 B/C/D 的完整定位过程）、<code>03_精简版PRD.md</code>（这些指标对应哪条验收标准）</p>
+</blockquote>
+  </main>
+
+  <nav class="pager">
+    <a class="l" href="prd.html">← 03 精简版 PRD</a>
+    <a class="l" href="stack.html">05 技术链路 →</a>
+  </nav>
+
+  <footer>
+    口径定义、四个可复核的混淆矩阵算例、9 类场景设计、50 条实测结果与三个短板。<br>
+    原始文件：GitHub 仓库 <code>Table-Checker</code> 的 <code>作品集/04_评测与误报漏报分析.md</code>。数字均为本机实测或标注集复算，<b>【目标】项未做用户计时，不作为实测引用</b>。
+  </footer>
+</div>
+</body>
+</html>
