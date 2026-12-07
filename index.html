@@ -128,11 +128,11 @@
   }
   .cell:hover .num{color:var(--accent)}
   .cell .name{
-    font-size:13.5px;font-weight:500;
+    font-size:13.5px;font-weight:500;color:var(--accent);
     border-bottom:1px solid rgba(15,110,86,.3);padding-bottom:1px;
-    transition:border-bottom-color .15s;
+    transition:color .15s,border-bottom-color .15s;
   }
-  .cell:hover .name{border-bottom-color:var(--accent)}
+  .cell:hover .name{color:#0B5843;border-bottom-color:var(--accent)}
   .cell .name::after{
     content:"↗";font-size:9.5px;font-weight:400;color:var(--accent);
     opacity:.6;margin-left:5px;vertical-align:1.5px;
