@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>赵海霞 · AI 产品经理作品集</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230F6E56"/><text x="16" y="22" font-size="17" font-family="sans-serif" fill="white" text-anchor="middle">赵</text></svg>'>
 <meta name="description" content="赵海霞，数据科学与大数据技术 2028 届，求职方向 AI 产品经理（大模型应用 / Agent）。两个项目：宠物医院智慧诊疗系统、表格核对助手。含可运行演示、决策记录、PRD、评测集、Badcase 与成本测算。">
+<meta property="og:title" content="赵海霞 · AI 产品经理作品集">
+<meta property="og:description" content="两个 AI 应用项目：规则优先、模型兜底的导诊系统与表格核对助手。含可运行演示、决策记录、PRD、评测集、Badcase 与成本测算。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zhao-hx7256.github.io/docs/shots/p2-home.webp">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --bg:#FBFAF7; --text:#1F1F1D; --body:#3A3A37; --muted:#6B6B66; --faint:#8C8C86;
@@ -184,6 +190,44 @@
   .fcontact{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin-bottom:14px}
   .fnote{font-size:12.5px;color:var(--faint);line-height:1.95}
 
+  /* ---------- 顶部导航 ---------- */
+  nav.topnav{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    padding:12px 0;margin-bottom:40px;
+    background:rgba(251,250,247,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav.topnav .brand{font-weight:600;font-size:14px;color:var(--text);margin-right:auto}
+  nav.topnav a{font-size:13px;color:var(--muted);border-bottom:0}
+  nav.topnav a:hover{color:var(--accent)}
+  section{scroll-margin-top:72px}
+
+  /* ---------- 项目封面 ---------- */
+  .cover{display:block;margin-top:18px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .cover img{display:block;width:100%;height:auto;transition:transform .2s}
+  .cover:hover img{transform:scale(1.015)}
+  .cover .cap{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:11.5px;color:var(--faint);background:var(--card)}
+
+  /* ---------- 成熟度 / 口径注脚 ---------- */
+  .maturity{
+    margin-top:14px;font-size:12px;color:var(--faint);line-height:1.7;
+    padding:10px 12px;background:var(--line-soft);border-radius:8px;
+  }
+  .maturity b{color:var(--muted);font-weight:600}
+  .stats-note{margin-top:10px;font-size:11.5px;color:var(--faint);line-height:1.6}
+
+  /* ---------- 联系 CTA ---------- */
+  .cta{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:28px 30px;
+  }
+  .cta h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .cta p{margin-top:10px;font-size:14.5px;color:var(--body);line-height:1.8}
+  .cta .contacts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px}
+  .cta .contacts a{color:var(--accent);border-bottom:1px solid rgba(15,110,86,.3)}
+  .cta .meta{margin-top:12px;font-size:12.5px;color:var(--faint);line-height:1.7}
+
   @media (max-width:640px){
     .wrap{padding:44px 20px 72px}
     h1{font-size:26px}
@@ -210,42 +254,27 @@
       <a href="https://github.com/zhao-hx7256" target="_blank" rel="noopener">GitHub</a>
     </div>
 
-    <div class="positioning">
-      把一个说不清的需求，拆成<em>能验收的 AI 功能</em>，<br>
-      划好它不许越过的线，然后自己写到能跑。
-    </div>
-
-    <p class="lead">
-      两个项目，一个把 AI 放在「必须马上判断」的位置，用规则托底、模型只负责说话；
-      一个把 AI 挡在「不能出错」的位置，规则能算的绝不交给模型。方向相反，用的是同一条标准：
-      <b>错一次的代价，决定这一层能不能交给模型。</b>
-    </p>
-
     <div class="tags">
       <span class="tag"><b>Vibe Coding</b> · Codex / WorkBuddy 交付可运行产品</span>
       <span class="tag"><b>需求定义</b> · PRD / 状态机 / 验收标准</span>
       <span class="tag"><b>边界控制</b> · AI 适用性与权限分层</span>
-      <span class="tag">Dify 工作流 · 21 节点</span>
+      <span class="tag">Dify 工作流</span>
       <span class="tag">Prompt 工程</span>
       <span class="tag">评测口径与 Badcase 复盘</span>
       <span class="tag">成本与竞品测算</span>
     </div>
   </header>
 
-  <section>
-    <div class="thesis">
-      <div class="head">判断交给代码，表达交给模型。</div>
-      <div class="sub">
-        宠物医院导诊：急症识别是 9 组正则 + 否定词 + 时态的三重判断，不调用模型，0.3 秒出结果、成本 ¥0；模型只在我确定「信息够了」之后，把结论讲成人话。<br>
-        表格核对：核对全程没有模型。网页表格能解析时用解析器，可复现；只有图片形式的信息程序读不到，才交给视觉模型，而且必须带置信度、低置信度转人工。
-      </div>
-      <div class="turn">
-        两个项目方向相反，但结论一致：<b>模型只做翻译，不做判断，更不做承诺。</b>
-      </div>
-    </div>
-  </section>
+  <nav class="topnav" aria-label="站内导航">
+    <span class="brand">赵海霞 · AI 产品经理</span>
+    <a href="#projects">项目</a>
+    <a href="#skills">能力</a>
+    <a href="#principles">方法</a>
+    <a href="#contact">联系</a>
+  </nav>
 
-  <section>
+  <main>
+  <section id="projects">
     <div class="label">项目</div>
 
     <!-- ============ 项目一 ============ -->
@@ -264,6 +293,11 @@
         外加两个 Dify 工作流——21 节点导诊（回答「要不要现在来、挂哪个科」）和问数（回答「这个月挣了多少」）。
         要解决的不是诊断，是<b>「要不要现在出门」</b>。
       </p>
+
+      <a class="cover" href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB" target="_blank" rel="noopener">
+        <img src="docs/shots/p2-home.webp" alt="宠物医院系统主人端首页界面" loading="lazy">
+        <span class="cap"><span>主人端首页 · 点图进在线演示</span><span>↗</span></span>
+      </a>
 
       <div class="who">
         <b>我的角色</b>需求定义 · 数据模型与权限矩阵 · 导诊工作流设计与槽位状态机 · 评测口径与验收 · 前端与接口落地
@@ -298,6 +332,11 @@
         <div class="stat"><div class="n">0.3–0.4s</div><div class="t">急症路径 · 0 次调用</div></div>
         <div class="stat"><div class="n">P50 3.95s</div><div class="t">导诊响应（P95 10.5s）</div></div>
         <div class="stat"><div class="n">¥0.0034</div><div class="t">单次问诊（96% 在输入侧）</div></div>
+      </div>
+      <div class="stats-note">口径：急症召回 / 误拦来自 6 条急症、24 条反例的冻结用例；P50/P95 为离线实测，成本按模型单价反推。</div>
+
+      <div class="maturity">
+        <b>成熟度：</b>课程实践项目，AI 协作开发——需求拆解、方案取舍、评测标准与验收由本人负责，代码在 Codex / WorkBuddy 辅助下生成并逐处核对；尚未接入真实门店与线上埋点，业务指标来自离线评测集与演示数据。
       </div>
 
       <div class="proof">
@@ -359,6 +398,11 @@
         <b>错一次的代价不对称</b>。
       </p>
 
+      <a class="cover" href="https://zhao-hx7256.github.io/Table-Checker/docs/demo/" target="_blank" rel="noopener">
+        <img src="docs/shots/tc-demo.png" alt="表格核对助手：工单台账与核对结果面板" loading="lazy">
+        <span class="cap"><span>网页工单与台账逐条核对 · 点图进在线演示</span><span>↗</span></span>
+      </a>
+
       <div class="who">
         <b>我的角色</b>产品定义 · 差异规则与 L0–L3 降级阶梯 · 采集与确认流程 · 评测集与口径 · 双形态落地（扩展 + 桌面版）
       </div>
@@ -392,6 +436,11 @@
         <div class="stat"><div class="n">685 项</div><div class="t">离线单测，19 组全绿</div></div>
         <div class="stat"><div class="n">0.2s / 9.3s</div><div class="t">规则层 / 模型层单屏耗时</div></div>
         <div class="stat"><div class="n">50 条 · 9 类</div><div class="t">人工标注评测集</div></div>
+      </div>
+      <div class="stats-note">口径：格级准确、端到端可用基于 50 条人工标注集与 240 条 / 24 页离线案例；尚未接线上埋点，无真实用户量数据。</div>
+
+      <div class="maturity">
+        <b>成熟度：</b>源于本人在 12345 工单台账岗的真实重复核对，AI 协作开发；当前材料对应 v0.22.0 版本，仓库内另有未发版改动。评测集为手写用例、书面语偏多，真实会话 holdout 尚未建立。
       </div>
 
       <div class="proof">
@@ -434,7 +483,7 @@
     </article>
   </section>
 
-  <section>
+  <section id="skills">
     <div class="label">能做什么</div>
     <ul class="plain">
       <li><b>Agent / 工作流设计</b>　Dify 21 节点：规则闸门、意图路由、多轮槽位状态机、工具调用、知识库检索、兜底转人工</li>
@@ -447,7 +496,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="principles">
     <div class="label">两个项目，同一套标准</div>
     <div class="rules">
       <div class="rule">
@@ -492,6 +541,22 @@
       已知欠账也写在这里：评测集是手写用例、书面语偏多，真实会话的 holdout 还没建；表格核对没有线上埋点，也还没有真实用户量的数据；「20–30 分钟压到 5 分钟」是目标值，没做用户计时。
     </p>
   </section>
+
+  <section id="contact">
+    <div class="cta">
+      <h2>对这个方向感兴趣，欢迎联系</h2>
+      <p>求职方向：AI 产品经理实习（大模型应用 / Agent）。可到岗时间与可实习时长可按岗位沟通；项目材料、演示与源码均在上方，简历可直接下载。</p>
+      <div class="contacts">
+        <a href="mailto:zhx_7256@163.com">zhx_7256@163.com</a>
+        <a href="tel:+8615648277610">156 4827 7610</a>
+        <a href="https://github.com/zhao-hx7256" target="_blank" rel="noopener">GitHub</a>
+        <a href="赵海霞-简历.pdf" target="_blank" rel="noopener">简历 PDF ↓</a>
+      </div>
+      <div class="meta">数据科学与大数据技术 · 2028 届 · 作品集更新于 2026 年 12 月</div>
+    </div>
+  </section>
+
+  </main>
 
   <footer>
     <div class="fcontact">
