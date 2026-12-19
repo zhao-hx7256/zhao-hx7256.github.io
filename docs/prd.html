@@ -539,7 +539,6 @@
     <a href="#s8">8. 权限与安全</a>
     <a href="#s9">9. 验收标准</a>
     <a href="#s10">10. 迭代与风险</a>
-    <a href="#s11">附录</a>
   </nav>
 
   <main class="paper">
@@ -552,10 +551,6 @@
       <span><b>文档类型</b> 产品需求文档（PRD）</span>
       <span><b>原型状态</b> 已实现，可在线演示</span>
     </div>
-    <div class="notice">
-      说明：本文档基于一个可运行的原型系统整理，重点描述两个 AI 助手及其相关流程，院内工作台作为支撑系统简要说明。文中数据来自原型实测与离线评测，用于说明设计效果，不代表商业上线数据；涉及主人姓名、手机号的地方均按脱敏口径描述。
-    </div>
-
     <!-- ================= 1 背景 ================= -->
     <h2 id="s1"><span class="num">01</span>背景与问题</h2>
 
@@ -606,7 +601,7 @@
     <table>
       <thead><tr><th class="nowrap">指标</th><th>定义 / 口径</th><th>目标</th><th>当前验证情况</th></tr></thead>
       <tbody>
-        <tr><td class="nowrap">急症召回率</td><td>评测集中标注为急症的样本，被规则识别为急症的比例</td><td>100%</td><td>30 条离线评测：召回 1.0（全部识别），见附录</td></tr>
+        <tr><td class="nowrap">急症召回率</td><td>评测集中标注为急症的样本，被规则识别为急症的比例</td><td>100%</td><td>30 条离线评测：召回 1.0（全部识别）</td></tr>
         <tr><td class="nowrap">急症误拦率</td><td>非急症样本被误判为急症的比例（含“既往已恢复”描述）</td><td>0%</td><td>离线评测：0.0，无误拦</td></tr>
         <tr><td class="nowrap">导诊评测通过率</td><td>固定 30 条用例（急症、追问、FAQ、新老客户等）整条通过的比例</td><td>≥ 90%</td><td>原型实测 30 / 30；每次改工作流或规则后回归</td></tr>
         <tr><td class="nowrap">规则路径耗时</td><td>急症、转人工、FAQ 等不调用模型的路径，从提交到返回的时间</td><td>&lt; 1 秒</td><td>原型实测约 0.3–0.4 秒</td></tr>
@@ -1174,40 +1169,6 @@
       </tbody>
     </table>
 
-    <!-- ================= 附录 ================= -->
-    <h2 id="s11"><span class="num">11</span>附录</h2>
-
-    <h3>附 1　术语表</h3>
-    <table>
-      <thead><tr><th class="nowrap">术语</th><th>解释</th></tr></thead>
-      <tbody>
-        <tr><td class="nowrap">槽位</td><td>分诊需要收集的关键信息，本系统为宠物种类/年龄、症状、持续时间、精神与食欲</td></tr>
-        <tr><td class="nowrap">急症红旗</td><td>需要立即到院的危险信号，如尿闭、车祸、抽搐、误食、呼吸困难、幼宠上吐下泻</td></tr>
-        <tr><td class="nowrap">误拦</td><td>把非急症误判为急症（例如把“以前抽搐过、现在正常”当急症）</td></tr>
-        <tr><td class="nowrap">自动处理率</td><td>咨询中无需员工介入即完成的占比</td></tr>
-        <tr><td class="nowrap">改判率</td><td>员工修改或驳回 AI 建议稿的占比</td></tr>
-        <tr><td class="nowrap">P0–P3</td><td>叫号优先级：P0 急症 / P1 优先 / P2 普通 / P3 咨询或低优先</td></tr>
-        <tr><td class="nowrap">建议稿</td><td>AI 生成但尚未发出的回复，员工确认后才对用户可见（允许自动发送的规则与 FAQ 除外）</td></tr>
-      </tbody>
-    </table>
-
-    <h3>附 2　评测与数据说明</h3>
-    <ul>
-      <li>离线评测集：30 条固定用例，覆盖急症、误拦、追问、FAQ、新老客户与预约按钮判定；关键结果：通过 30 / 30，急症召回 100%，误拦 0%，P50 约 4.0 秒，P95 约 10.5 秒。</li>
-      <li>原型中的主人、宠物、就诊与收入均为演示数据；演示站的“今日”口径以快照抓取日为准。</li>
-      <li>文档里的 0.3–0.4 秒为规则路径原型实测；模型路径耗时受网络与模型服务影响，上线后需持续监控。</li>
-    </ul>
-
-    <h3>附 3　演示与材料</h3>
-    <ul>
-      <li>在线演示（免登录，含员工端、用户端与两个 AI 助手）：<a href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB&amp;v=20261219d" target="_blank" rel="noopener">pet-hospital-demo.app.workbuddy.host</a></li>
-      <li>演示账号说明：员工端默认管理员进入，其它角色（医生 / 前台 / 药房）从登录页进入，密码为演示密码；用户端使用演示手机号 + 固定验证码登录。正式环境必须改为真实短信与强密码。</li>
-      <li>项目仓库：<a href="https://github.com/zhao-hx7256/pet_hospital" target="_blank" rel="noopener">github.com/zhao-hx7256/pet_hospital</a></li>
-    </ul>
-
-    <div class="notice" style="margin-top:22px;">
-      文档结束 · 如果你在评审，欢迎直接指出：① 规则与模型的边界是否合理；② 导诊追问是否足够少而准确；③ 问数助手的指标口径是否覆盖经营决策；④ 还有哪些异常场景需要补进验收表。
-    </div>
   </main>
 </div>
 </body>
