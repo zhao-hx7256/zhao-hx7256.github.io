@@ -181,6 +181,19 @@
   .note{font-size:14px;color:var(--muted);line-height:1.9}
   .note b{color:var(--text);font-weight:600}
 
+  .sec-lead{font-size:13.5px;color:var(--muted);line-height:1.8;margin:-8px 0 14px;max-width:620px}
+  ol.steps{list-style:none;counter-reset:step;max-width:700px}
+  ol.steps li{
+    counter-increment:step;position:relative;padding:0 0 16px 36px;
+    font-size:14.5px;line-height:1.9;color:var(--body);
+  }
+  ol.steps li:last-child{padding-bottom:0}
+  ol.steps li::before{
+    content:counter(step,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-size:12px;color:var(--accent);letter-spacing:.04em;font-variant-numeric:tabular-nums;
+  }
+  ol.steps li b{color:var(--text);font-weight:600}
+
   footer{
     border-top:1px solid var(--line);padding-top:26px;
     font-size:13.5px;color:var(--muted);line-height:2;
@@ -269,7 +282,7 @@
     <span class="brand">赵海霞 · AI 产品经理</span>
     <a href="#projects">项目</a>
     <a href="#skills">能力</a>
-    <a href="#principles">方法</a>
+    <a href="#method">方法</a>
     <a href="#contact">联系</a>
   </nav>
 
@@ -291,7 +304,7 @@
       <p class="intro">
         一套给中小型宠物医院用的院内工作台（前台 / 医生 / 药房 / 管理员）：咨询工作台、预约工单、预检单、叫号与候诊大屏、经营驾驶舱，主人端收敛为一次性预检 H5；
         外加两个 Dify 工作流——21 节点导诊（回答「要不要现在来、挂哪个科」）和问数（回答「这个月挣了多少」）。
-        要解决的不是诊断，是<b>「要不要现在出门」</b>。
+        它<b>不做诊断</b>，只解决三件事：帮医院拦掉不用人工接的咨询、让急症不被漏判、让管理者一句话就能查到经营数据。
       </p>
 
       <a class="cover" href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB&amp;v=20261219d" target="_blank" rel="noopener">
@@ -305,24 +318,31 @@
       </div>
 
       <div class="decisions">
-        <div class="h">三个关键决策</div>
+        <div class="h">我是怎么做的</div>
 
         <div class="dec">
-          <div class="k">急症判断交给规则，不交给模型</div>
-          <div class="v">9 组急症正则写在代码里，命中直接出固定话术，不进模型：可复现、0.3 秒、成本 ¥0。模型只做意图分类、槽位抽取和表达。</div>
-          <div class="cost"><b>代价</b>　规则要人维护；超出 9 组覆盖范围的，一律降级为「症状咨询」多问一轮——这个默认值本身也是产品决策。</div>
+          <div class="k">01　先把问题分成三类</div>
+          <div class="v">宠物医院前台每天要接很多电话：疫苗多少钱、几点关门、猫两天没尿要不要来。我把它们分成三类——能直接答的、必须马上判断的、要查账的，对应到三块功能：咨询工作台、导诊工作流、问数工作流。</div>
         </div>
 
         <div class="dec">
-          <div class="k">能力边界写进代码，而不是写进 Prompt</div>
-          <div class="v">不做的事有五条：不确诊病名、不给药名剂量、不承诺疗效、不报价、不替代急诊。其中三条由代码强制——剂量与承诺在出口层正则替换，科室格式由解析器校验，急症话术由规则直出。</div>
-          <div class="cost"><b>代价</b>　每次放宽边界都要改代码 + 重跑 30 条用例，短期响应比「改一句提示词」慢。但没有代码强制的边界，等于没有边界。</div>
+          <div class="k">02　先写不做清单，再设计流程</div>
+          <div class="v">不确诊病名、不给药名剂量、不承诺疗效、不报价、不替代急诊，这五条先定死。急症判断不能交给模型自由发挥，所以 9 组急症正则放在最前面：命中就直接出固定话术，0.3 秒、不调模型。</div>
         </div>
 
         <div class="dec">
-          <div class="k">不用 Agent 自主规划，用固定链路 + 模型填三个空</div>
-          <div class="v">要可复现（同一句话两次结论应一致）、要可审（兽医和老板要看得懂为什么判成「今天来」）、要够快（多一次工具调用多 2–4 秒）。追问上限设 4 轮，依据是实测：2 轮信息不足，6 轮以上用户开始不耐烦。</div>
-          <div class="cost"><b>代价</b>　处理不了开放域问题。所以这条只适用于「流程确定」的场景，换到开放调研我会反过来选 Agent。</div>
+          <div class="k">03　在 Dify 里把导诊拆成 21 个节点</div>
+          <div class="v">规则闸门 → 意图分类 → 槽位追问（最多 4 轮）→ 知识库检索 → 组织回答 → 兜底转人工。另外单独做一个问数工作流，处理「这个月挣了多少」这类查数问题。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">04　先写 30 条评测用例，再调提示词</div>
+          <div class="v">急症的、常见的、容易答岔的话各写几条，冻起来；每改一次提示词就全跑一遍。做到急症 6/6、误拦 0/24，才接上界面。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">05　用 Codex / WorkBuddy 把工作台写出来</div>
+          <div class="v">Express + MySQL + 原生前端，前台 / 医生 / 药房 / 管理员四套权限。写完自己把流程走一遍，记下 3 个 badcase，修完才挂上演示站。</div>
         </div>
       </div>
 
@@ -385,18 +405,16 @@
     <article class="proj">
       <div class="proj-top">
         <h2>表格核对助手</h2>
-        <div class="period">2026.11 – 至今　Edge 扩展 + Python 桌面版</div>
+        <div class="period">2026.11 – 至今　Edge 扩展</div>
       </div>
 
       <div class="pain">
-        <b>痛点：</b>我做 12345 工单台账，每周要把业务系统里翻页看到的工单一条条对进 Excel。最狠的一次：统计局专网上累计增长是 <b>8.7</b>，我抄成了 <b>90.7</b>，自己核对时看了两遍都没发现——人眼对数字是模式匹配，不是逐位比对。
+        <b>背景：</b>我在 12345 工单台账岗时，每周都要把业务系统里的工单一条条翻出来抄进 Excel，再和旧台账核对。一批两三百条、要翻二十多页，全靠人眼逐行比对——核对本身很花时间，看久了还容易看漏。所以我做了这个表格核对助手：一个 Edge 扩展，把网页列表和 Excel 台账按主键逐条对一遍，只把对不上的地方标出来交给人。
       </div>
 
       <p class="intro">
-        一个 Edge 扩展，把网页列表和 Excel 台账按主键逐条对一遍，只把对不上的地方交给人。
-        规则能判的一律用规则（可复现、0.2 秒、0 成本、数据不出浏览器），判不了的才调视觉模型，
-        而模型的结果照样要过规则比对。全链路不写回、不替人翻页、不替人下结论——三件事是同一个理由：
-        <b>错一次的代价不对称</b>。
+        做法很直接：规则能判的一律用规则（可复现、0.2 秒、0 成本、数据不出浏览器），判不了的才调视觉模型，
+        模型的结果还要再过一遍规则比对。全程不写回台账、不替人翻页、不替人下结论——改不改、删不删，由人自己点。
       </p>
 
       <a class="cover" href="https://zhao-hx7256.github.io/Table-Checker/docs/demo/" target="_blank" rel="noopener">
@@ -405,28 +423,35 @@
       </a>
 
       <div class="who">
-        <b>我的角色</b>产品定义 · 差异规则与 L0–L3 降级阶梯 · 采集与确认流程 · 评测集与口径 · 双形态落地（扩展 + 桌面版）
+        <b>我的角色</b>产品定义 · 差异规则与 L0–L3 降级阶梯 · 采集与确认流程 · 评测集与口径 · Edge 扩展实现
       </div>
 
       <div class="decisions">
-        <div class="h">三个关键决策</div>
+        <div class="h">我是怎么做的</div>
 
         <div class="dec">
-          <div class="k">规则为主，模型只在「规则读不出结构」时出现</div>
-          <div class="v">同一套 50 条标注集，规则层格级准确 100%（257/257）、单屏 0.2 秒、零成本、数据不出浏览器；模型层格级 94.7%、单屏 9.3 秒、6.43k tokens。但分场景看两边几乎不重叠：无标签电商卡片规则 0/6、模型 5/6；图标计数规则 3/3、模型 0/3。所以模型挂在抽取失败的分支上，不做主链路。</div>
-          <div class="cost"><b>代价</b>　每遇到新版式要写规则，纯规则永远到不了 100%。换来的是：为 18% 的场景，不付 100% 的时间和隐私成本。</div>
+          <div class="k">01　先定人机分工：哪些机器做，哪些要人点头</div>
+          <div class="v">逐条比对交给机器最快，但「这条到底改不改、删不删」得人来定。所以先定死三条：不写回台账、不替人翻页、不替人下结论。</div>
         </div>
 
         <div class="dec">
-          <div class="k">不做全自动：不写回台账、不替人翻页、不替人下结论</div>
-          <div class="v">错误成本不对称——漏一条是返工，误删一条是审计缺件，翻错页是「拿着不属于你的数据下结论」。最直接的一次：演示页 iframe 只渲染 8 行，工具如实只读了 8 行，于是把第 9、10 行判成漏录。<b>结论是错的，而它自己不知道。</b>所以「翻完了」必须由人确认：结论的合法性来自用户，不来自算法自信。</div>
-          <div class="cost"><b>代价</b>　工单案例要多点 23 次「下一页」。这个成本我选择显性化而不是藏起来——按钮直接写「还差 23 页，只用这 10 条核对」。</div>
+          <div class="k">02　能用规则就不上模型</div>
+          <div class="v">主键推断、数值归一化、状态别名、容差，都写成规则：规则读得出结构的页面，单屏 0.2 秒、零成本、数据不出浏览器；只有规则读不出结构的（无标签卡片、图标计数）才调视觉模型。</div>
         </div>
 
         <div class="dec">
-          <div class="k">模型输出「看起来对」却被判错时，先查下游归一化</div>
-          <div class="v">模型把「2314人评价」逐字抄进数值列，一屏 12 处假差异，端到端掉到 62%。改提示词让它「只输出数字」能提分，但会丢掉原文、出错时无法回溯。所以修在比对层的 parseNum：先剥计数后缀再比。端到端 62% → 86%，格级 94.7% → 99.2%。</div>
-          <div class="cost"><b>代价</b>　清洗规则要跟着页面上所有计数写法走，新写法出现就会漏。保真和可用必须在两层解决，不能在同一层妥协。</div>
+          <div class="k">03　拿真实页面建评测集</div>
+          <div class="v">找 9 类页面，标了 50 条样本，加上 240 条 / 24 页案例当尺子；每改一次代码就重跑一遍，不靠感觉。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">04　按 badcase 一版一版改</div>
+          <div class="v">从 v0.18 到 v0.22 修了 7 个错。印象最深的一个：模型把「2314人评价」整句抄进数值列，一屏多出 12 处假差异——最后在比对层做数值归一化才解决，端到端从 62% 提到 86%。</div>
+        </div>
+
+        <div class="dec">
+          <div class="k">05　打包成 Edge 扩展，自己装上用</div>
+          <div class="v">装在浏览器里，拿工单台账跑了几遍；哪里不顺手就记下来，改完再跑。</div>
         </div>
       </div>
 
@@ -477,7 +502,7 @@
           </a>
           <a class="cell" href="https://github.com/zhao-hx7256/Table-Checker" target="_blank" rel="noopener">
             <div class="row1"><span class="num">08</span><span class="name">源码</span></div>
-            <div class="desc">18159 行 / 35 个 JS 文件；扩展 + 桌面版双形态</div>
+            <div class="desc">18159 行 / 35 个 JS 文件；Edge 扩展</div>
           </a>
         </div>
       </div>
@@ -485,7 +510,8 @@
   </section>
 
   <section id="skills">
-    <div class="label">能做什么</div>
+    <div class="label">能力</div>
+    <p class="sec-lead">下面每一条，都能在上面两个项目里找到出处。</p>
     <ul class="plain">
       <li><b>Agent / 工作流设计</b>　Dify 21 节点：规则闸门、意图路由、多轮槽位状态机、工具调用、知识库检索、兜底转人工</li>
       <li><b>提示词工程</b>　结构化输出（三行字段交代码解析，不依赖分隔符）、约束优先级、否定词与时态处理、合规拦截</li>
@@ -497,56 +523,33 @@
     </ul>
   </section>
 
-  <section id="principles">
-    <div class="label">两个项目，同一套标准</div>
-    <div class="rules">
-      <div class="rule">
-        <div class="k">错了谁负责，决定谁来做判断</div>
-        <div class="v">宠物医院把急症判断钉在规则里（9 组正则，命中直接出话术，0 次模型调用、0.3 秒、成本 0）；表格核对把核对钉在解析器里（单屏 0.2 秒、0 成本、数据不出浏览器）。两处都没有「先让模型试试」。</div>
-      </div>
-      <div class="rule">
-        <div class="k">先定分母，再谈分数</div>
-        <div class="v">导诊拆成急症召回 6/6、误拦 0/24、P50 3.95 秒、单次 ¥0.0034；核对拆成漏报率、误报率、端到端可用。同一个结果里，漏 1 条和误报 1 条的后果不同，所以我不合成一个「准确率」。</div>
-      </div>
-      <div class="rule">
-        <div class="k">每个 bug 都换一条会拦人的规则</div>
-        <div class="v">导诊 3 个 badcase、核对 7 个 badcase，全部转成回归用例。核对侧 685 项单测里有一部分就是它们变的；改完必须全绿才发版，不靠「改完感觉好了」。</div>
-      </div>
-    </div>
+  <section id="method">
+    <div class="label">我干活的顺序</div>
+    <p class="sec-lead">拿到一个需求，我一般按这四步走。</p>
+    <ol class="steps">
+      <li><b>先问：这一步错了，谁担着。</b>后果大的（急症、账目），能不交给模型就不交给模型，能写成规则就写成规则。</li>
+      <li><b>先写不做清单。</b>把不做什么写清楚，比列一堆「我要做」更能定住范围。</li>
+      <li><b>先定怎么算对，再准备用例。</b>口径写下来，几十条例子冻起来，改一次跑一次。</li>
+      <li><b>再动手做，做完自己先用。</b>页面和接口用 Codex / WorkBuddy 先写出来，接口和数据模型我自己定、自己核；踩到的坑记成 badcase，修完再上。</li>
+    </ol>
   </section>
 
   <section>
-    <div class="label">我怎么干活</div>
-    <div class="rules">
-      <div class="rule">
-        <div class="k">先划不该做的事</div>
-        <div class="v">每个 AI 功能我都先写一张「不做清单」。边界写进代码才算边界，写进提示词只是请求。</div>
-      </div>
-      <div class="rule">
-        <div class="k">先建评测集，再谈优化</div>
-        <div class="v">没有回归用例的修复，下次重构就会退回去。30 条用例是拦我自己的，不是给别人看的。</div>
-      </div>
-      <div class="rule">
-        <div class="k">每个决定都留一条代价</div>
-        <div class="v">说不出代价的选择，多半是事后合理化。所以决策记录里代价那一栏，我不留空。</div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="label">说明</div>
+    <div class="label">关于这些材料</div>
     <p class="note">
-      两个项目均为 AI 协作开发：<b>需求拆解、方案取舍、评测标准与验收由我负责</b>，代码由我主导、用 Codex / WorkBuddy 生成并逐处核对。
-      文中每个数字都能复跑：评测有逐条 JSON，测试有对照脚本，成本按单价反推。<br>
-      口径也说清楚：表格核对的材料是 <b>v0.22.0</b> 版本；v0.22.0 之后还有几处改动（在仓库里、有单测、演示站正在跑），但商店里那份停在这个版本，<b>差一次发版</b>。<br>
-      已知欠账也写在这里：评测集是手写用例、书面语偏多，真实会话的 holdout 还没建；表格核对没有线上埋点，也还没有真实用户量的数据；「20–30 分钟压到 5 分钟」是目标值，没做用户计时。
+      两个项目都是 AI 协作开发的：<b>需求、方案取舍、评测口径和验收由我定</b>，代码用 Codex / WorkBuddy 生成、我逐处核对过。
+      文中数字都能复跑：评测有逐条记录，测试有对照脚本，成本按模型单价算。
+    </p>
+    <p class="note" style="margin-top:10px">
+      还没做到的地方也写在这里：两个项目都还没有线上埋点，也没有真实用户数据；评测集是我手写的、书面语偏多，真实咨询的样本还没收集；
+      「20–30 分钟压到 5 分钟」是目标值，没做过用户计时。
     </p>
   </section>
 
   <section id="contact">
     <div class="cta">
       <h2>对这个方向感兴趣，欢迎联系</h2>
-      <p>求职方向：AI 产品经理实习（大模型应用 / Agent）。可到岗时间与可实习时长可按岗位沟通；项目材料、演示与源码均在上方，简历可直接下载。</p>
+      <p>求职方向：AI 产品经理实习（大模型应用 / Agent）。到岗时间、可实习时长都可以按岗位沟通；想先看东西的话，上面每个项目都能点开演示和文档，简历也可以直接下。</p>
       <div class="contacts">
         <a href="mailto:zhx_7256@163.com">zhx_7256@163.com</a>
         <a href="tel:+8615648277610">156 4827 7610</a>
@@ -560,14 +563,8 @@
   </main>
 
   <footer>
-    <div class="fcontact">
-      <a href="mailto:zhx_7256@163.com">zhx_7256@163.com</a>
-      <a href="tel:+8615648277610">156 4827 7610</a>
-      <a href="赵海霞-简历.pdf" target="_blank" rel="noopener">简历 PDF ↓</a>
-      <a href="https://github.com/zhao-hx7256" target="_blank" rel="noopener">github.com/zhao-hx7256</a>
-    </div>
     <div class="fnote">赵海霞 · 数据科学与大数据技术 2028 届 · 求职方向 AI 产品经理（大模型应用 / Agent）<br>
-    作品集更新于 2026 年 12 月 · 文中每个数字都可复跑：评测有逐条 JSON，测试有对照脚本，成本按单价反推</div>
+    作品集更新于 2026 年 12 月</div>
   </footer>
 
 </div>
