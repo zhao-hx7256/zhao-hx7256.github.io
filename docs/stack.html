@@ -78,7 +78,7 @@
 <li>组装请求，带 <code>conversation_id</code> 调 Dify OpenAPI（<code>POST /v1/workflows/run</code>），模型 Key 只在服务端环境变量里</li>
 <li>拿回 <code>answer</code> 后交解析层，再统一包成 <code>{ answer, source, needBooking, meta }</code> 返回</li>
 </ol>
-<p><strong>③ Dify 工作流（21 节点）</strong>
+<p><strong>③ Dify 工作流</strong>
 只做"语言活"：意图分类、槽位提取、追问生成、分诊结论、院内问答。安全判断、路由兜底、格式校验<strong>不在这一层</strong>——它们要么在入口规则里，要么在出口代码里。工作流内部持有会话变量（槽位、轮次），所以多轮不靠模型记忆。</p>
 <p><strong>④ 解析与合规层（代码）</strong>
 按行剥离 <code>URGENCY / SERVICE / RISK</code>；剥离 <code>thinking</code> 与 8 类中间态文字；剂量与疗效承诺正则替换；科室格式校验（必须能匹配 <code>挂『X』</code>）；解析失败则整段当正文 + 字段取保守默认。</p>
@@ -89,7 +89,7 @@
 <pre><code class="language-mermaid">flowchart LR
   U[用户&lt;br/&gt;主人端 / 员工端] --&gt;|POST /api/ai/*| S[服务端转发层&lt;br/&gt;鉴权 · 限流]
   S --&gt;|取档案 / 最近就诊 / 检索片段| DB[(MySQL&lt;br/&gt;业务库)]
-  S --&gt;|prompt 注入 top_k=5| D[Dify 工作流&lt;br/&gt;21 节点]
+  S --&gt;|prompt 注入 top_k=5| D[Dify 工作流]
   D --&gt;|answer + usage| P[解析与合规层&lt;br/&gt;剥字段 · 去 think · 换剂量]
   P --&gt; G{判定}
   G --&gt;|正常| R[返回结构化结果&lt;br/&gt;answer + source]

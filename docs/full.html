@@ -168,7 +168,7 @@
 
         <h1>把一家宠物医院的<br><span>分诊、就诊、收费</span><br>真正跑通</h1>
         <div class="sub">
-            一个可运行的全栈系统：4 类角色、52 个接口、21 节点 AI 导诊工作流。<br>
+            一个可运行的全栈系统：4 类角色、52 个接口、AI 导诊工作流。<br>
             重点不在页面数量，而在 AI 出错时系统怎么兜住。
         </div>
 
@@ -406,7 +406,7 @@
             </div>
             <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3mm">
                 <div style="border:1px solid var(--line);border-radius:2mm;padding:3mm;text-align:center"><b>MySQL 8</b><br><span style="color:var(--mut);font-size:8pt">9 张核心表 · 参数化查询</span></div>
-                <div style="border:1px solid var(--line);border-radius:2mm;padding:3mm;text-align:center"><b>Dify 工作流</b><br><span style="color:var(--mut);font-size:8pt">导诊 21 节点 / 分析</span></div>
+                <div style="border:1px solid var(--line);border-radius:2mm;padding:3mm;text-align:center"><b>Dify 工作流</b><br><span style="color:var(--mut);font-size:8pt">导诊工作流 / 分析</span></div>
                 <div style="border:1px solid var(--line);border-radius:2mm;padding:3mm;text-align:center"><b>本地知识库</b><br><span style="color:var(--mut);font-size:8pt">院内指南 / 科室 / 药品 / 分诊</span></div>
             </div>
         </div>
@@ -489,7 +489,7 @@
 <!-- ================= 05 AI 设计 ================= -->
 <section class="page">
     <div class="kicker">06 / AI 设计</div>
-    <h2>把导诊拆成 21 个节点，是为了让它可控</h2>
+    <h2>把导诊拆成固定节点，是为了让它可控</h2>
     <p class="lead">
         直接给模型一段 prompt 也能跑出像样的回答，但跑十次会有三种不同结论，而且急症可能被漏掉。
         工作流的价值是把"必须确定"的部分固定在代码里，只把"组织语言"交给模型。
@@ -618,7 +618,7 @@
     <div class="dark-plate">
         <img src="shots/d1-workflow-export.webp" alt="Dify 导诊工作流全图">
     </div>
-    <div class="shot-cap"><b>图 1</b>　21 节点导诊工作流。左侧为入口与急症短路，中部为槽位与追问，右侧为分诊结论与合规拦截。</div>
+    <div class="shot-cap"><b>图 1</b>　导诊工作流。左侧为入口与急症短路，中部为槽位与追问，右侧为分诊结论与合规拦截。</div>
 
     <div class="cols">
         <div>

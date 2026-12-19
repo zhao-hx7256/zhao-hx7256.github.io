@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>精简 PRD · 宠物医院智慧诊疗系统 · 赵海霞</title>
-<meta name="description" content="做与不做的边界、7 段流程、21 节点对照">
+<meta name="description" content="做与不做的边界、7 段流程、流程节点对照">
 <style>
   :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
         --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
@@ -97,7 +97,7 @@
 </tbody>
 </table>
 <hr />
-<h2>2. 核心工作流（7 段，21 节点）</h2>
+<h2>2. 核心工作流（7 段）</h2>
 <pre><code>用户输入
   ↓
 ① 规则闸门（0 次模型调用）
@@ -121,13 +121,13 @@
 ⑦ 出口
    正常回复 / 转人工 / 降级话术
 </code></pre>
-<p><img alt="Dify 导诊工作流画布：21 节点" src="images/dify-triage-canvas.png" /></p>
-<p><em>图 1｜Dify 画布实拍（21 节点）。上排是主链路，下排三个分支是<strong>规则与兜底</strong>：急症话术、转人工、追问收口。看图顺序：左起「用户输入 → 规则闸门」，命中即出，不再向右走。</em></p>
+<p><img alt="Dify 导诊工作流画布" src="images/dify-triage-canvas.png" /></p>
+<p><em>图 1｜Dify 画布实拍。上排是主链路，下排三个分支是<strong>规则与兜底</strong>：急症话术、转人工、追问收口。看图顺序：左起「用户输入 → 规则闸门」，命中即出，不再向右走。</em></p>
 <p><strong>为什么是这个顺序</strong>：安全判断放最前且不调模型（0 成本、0.3s）；能省调用就省（急症路径 0 次调用，症状路径 2 次，差的是两次调用和 3–10 秒等待）；追问必须在结论之前，否则等于先给答案再补信息。</p>
 <blockquote>
 <p>下面的 ①–⑦ 是<strong>流程段</strong>，不是画布节点编号。两者关系见紧随其后的对照表。</p>
 </blockquote>
-<p><strong>7 段 ↔ 21 个节点的对应</strong>（画布上实际怎么落的）</p>
+<p><strong>7 段 ↔ 画布节点的对应</strong>（画布上实际怎么落的）</p>
 <table>
 <thead>
 <tr>
@@ -175,7 +175,7 @@
 </tbody>
 </table>
 <blockquote>
-<p>表格的意义：<strong>产品流程（7 段）和画布节点（21 个）不是一一对应的</strong>。21 个节点里只有 5 个真正调模型（分类、抽取、追问、结论、院内问答），另外 5 个不花一分钱（4 个代码节点 + 1 个会话变量赋值），剩下的是判断分支与固定回复。用户看不到这些节点，但没有它们，模型就得多做判断。</p>
+<p>表格的意义：<strong>产品流程（7 段）和画布节点不是一一对应的</strong>。画布节点里只有 5 个真正调模型（分类、抽取、追问、结论、院内问答），另外 5 个不花一分钱（4 个代码节点 + 1 个会话变量赋值），剩下的是判断分支与固定回复。用户看不到这些节点，但没有它们，模型就得多做判断。</p>
 </blockquote>
 <hr />
 <h2>3. Prompt 策略（5 段，各管一件事）</h2>
@@ -325,7 +325,7 @@ RISK: 高 / 中 / 低
 <p><strong>线上对得上</strong>：演示站 ③ 结果上方的徽标就是这套流程的可视化——「规则拦截」= 0 次调用（第 ① 段直接结束），「实时推理」= 调了模型（症状 2 次、院内咨询 1 次），点开「看接口原始返回」能看到 <code>meta.calls</code>。</p>
   </main>
   <footer>
-    做与不做的边界、7 段流程、21 节点对照<br>
+    做与不做的边界、7 段流程、流程节点对照<br>
     这一页是 <b>docs/02-精简PRD.md</b> 的站内版本，原始文件在 GitHub 仓库 <code>pet_hospital</code> 的 <code>docs/portfolio-assets/</code> 下。
   </footer>
 </div>

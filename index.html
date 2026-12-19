@@ -268,7 +268,7 @@
     </div>
 
     <div class="tags">
-      <span class="tag"><b>Vibe Coding</b> · Codex / WorkBuddy 交付可运行产品</span>
+      <span class="tag"><b>Vibe Coding</b> · 用 AI 辅助编程交付可运行产品</span>
       <span class="tag"><b>需求定义</b> · PRD / 状态机 / 验收标准</span>
       <span class="tag"><b>边界控制</b> · AI 适用性与权限分层</span>
       <span class="tag">Dify 工作流</span>
@@ -281,8 +281,7 @@
   <nav class="topnav" aria-label="站内导航">
     <span class="brand">赵海霞 · AI 产品经理</span>
     <a href="#projects">项目</a>
-    <a href="#skills">能力</a>
-    <a href="#method">方法</a>
+    <a href="#skills">技能</a>
     <a href="#contact">联系</a>
   </nav>
 
@@ -303,7 +302,7 @@
 
       <p class="intro">
         一套给中小型宠物医院用的院内工作台（前台 / 医生 / 药房 / 管理员）：咨询工作台、预约工单、预检单、叫号与候诊大屏、经营驾驶舱，主人端收敛为一次性预检 H5；
-        外加两个 Dify 工作流——21 节点导诊（回答「要不要现在来、挂哪个科」）和问数（回答「这个月挣了多少」）。
+        外加两个 Dify 工作流——导诊（回答「要不要现在来、挂哪个科」）和问数（回答「这个月挣了多少」）。
         它<b>不做诊断</b>，只解决三件事：帮医院拦掉不用人工接的咨询、让急症不被漏判、让管理者一句话就能查到经营数据。
       </p>
 
@@ -331,7 +330,7 @@
         </div>
 
         <div class="dec">
-          <div class="k">03　在 Dify 里把导诊拆成 21 个节点</div>
+          <div class="k">03　在 Dify 里把导诊流程搭出来</div>
           <div class="v">规则闸门 → 意图分类 → 槽位追问（最多 4 轮）→ 知识库检索 → 组织回答 → 兜底转人工。另外单独做一个问数工作流，处理「这个月挣了多少」这类查数问题。</div>
         </div>
 
@@ -341,7 +340,7 @@
         </div>
 
         <div class="dec">
-          <div class="k">05　用 Codex / WorkBuddy 把工作台写出来</div>
+          <div class="k">05　用 AI 辅助编程把工作台写出来</div>
           <div class="v">Express + MySQL + 原生前端，前台 / 医生 / 药房 / 管理员四套权限。写完自己把流程走一遍，记下 3 个 badcase，修完才挂上演示站。</div>
         </div>
       </div>
@@ -357,7 +356,7 @@
       <div class="stats-note">口径：急症召回 / 误拦来自 6 条急症、24 条反例的冻结用例；P50/P95 为离线实测，成本按模型单价反推。</div>
 
       <div class="maturity">
-        <b>成熟度：</b>课程实践项目，AI 协作开发——需求拆解、方案取舍、评测标准与验收由本人负责，代码在 Codex / WorkBuddy 辅助下生成并逐处核对；尚未接入真实门店与线上埋点，业务指标来自离线评测集与演示数据。
+        <b>成熟度：</b>课程实践项目，AI 协作开发——需求拆解、方案取舍、评测标准与验收由本人负责，代码在 AI 辅助下生成并逐处核对；尚未接入真实门店与线上埋点，业务指标来自离线评测集与演示数据。
       </div>
 
       <div class="proof">
@@ -373,7 +372,7 @@
           </a>
           <a class="cell" href="docs/prd.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">03</span><span class="name">精简 PRD</span></div>
-            <div class="desc">做与不做的边界、7 段流程、21 节点对照</div>
+            <div class="desc">做与不做的边界、7 段流程、流程节点对照</div>
           </a>
           <a class="cell" href="docs/eval.html" target="_blank" rel="noopener">
             <div class="row1"><span class="num">04</span><span class="name">评测集与结果</span></div>
@@ -510,34 +509,22 @@
   </section>
 
   <section id="skills">
-    <div class="label">能力</div>
-    <p class="sec-lead">下面每一条，都能在上面两个项目里找到出处。</p>
+    <div class="label">我的技能</div>
     <ul class="plain">
-      <li><b>Agent / 工作流设计</b>　Dify 21 节点：规则闸门、意图路由、多轮槽位状态机、工具调用、知识库检索、兜底转人工</li>
+      <li><b>Agent / 工作流设计</b>　Dify 工作流：规则闸门、意图路由、多轮槽位状态机、工具调用、知识库检索、兜底转人工</li>
       <li><b>提示词工程</b>　结构化输出（三行字段交代码解析，不依赖分隔符）、约束优先级、否定词与时态处理、合规拦截</li>
       <li><b>解析与规则</b>　表格 / 卡片抽取、主键推断、值归一化（<code>2314人评价</code> → 2314）、状态别名表与容差；能说清哪一层该用规则、哪一层必须上模型</li>
       <li><b>评测与度量</b>　拆互不抵消的口径、写代码判定而非人工打分、把每个 badcase 变成永久回归用例；30 条冻结用例 / 50 条标注集 / 685 项单测都是这么来的</li>
       <li><b>需求与文档</b>　PRD、状态机、权限矩阵、验收清单、BUG 根因记录；先定验收标准再动手</li>
-      <li><b>Vibe Coding</b>　用 Codex / WorkBuddy 把需求直接推成可运行产品；能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
+      <li><b>Vibe Coding</b>　用 AI 辅助编程把需求直接推成可运行产品；能读代码、能提接口需求（Express + MySQL + 原生前端）</li>
       <li><b>成本与竞品</b>　实测 token 与延迟、算过月成本、做过 4 类玩家的定位对比</li>
     </ul>
-  </section>
-
-  <section id="method">
-    <div class="label">我干活的顺序</div>
-    <p class="sec-lead">拿到一个需求，我一般按这四步走。</p>
-    <ol class="steps">
-      <li><b>先问：这一步错了，谁担着。</b>后果大的（急症、账目），能不交给模型就不交给模型，能写成规则就写成规则。</li>
-      <li><b>先写不做清单。</b>把不做什么写清楚，比列一堆「我要做」更能定住范围。</li>
-      <li><b>先定怎么算对，再准备用例。</b>口径写下来，几十条例子冻起来，改一次跑一次。</li>
-      <li><b>再动手做，做完自己先用。</b>页面和接口用 Codex / WorkBuddy 先写出来，接口和数据模型我自己定、自己核；踩到的坑记成 badcase，修完再上。</li>
-    </ol>
   </section>
 
   <section>
     <div class="label">关于这些材料</div>
     <p class="note">
-      两个项目都是 AI 协作开发的：<b>需求、方案取舍、评测口径和验收由我定</b>，代码用 Codex / WorkBuddy 生成、我逐处核对过。
+      两个项目都是 AI 协作开发的：<b>需求、方案取舍、评测口径和验收由我定</b>，代码用 AI 辅助生成、我逐处核对过。
       文中数字都能复跑：评测有逐条记录，测试有对照脚本，成本按模型单价算。
     </p>
     <p class="note" style="margin-top:10px">
@@ -548,15 +535,15 @@
 
   <section id="contact">
     <div class="cta">
-      <h2>对这个方向感兴趣，欢迎联系</h2>
-      <p>求职方向：AI 产品经理实习（大模型应用 / Agent）。到岗时间、可实习时长都可以按岗位沟通；想先看东西的话，上面每个项目都能点开演示和文档，简历也可以直接下。</p>
+      <h2>赵海霞 · 数据科学与大数据技术 2028 届</h2>
+      <p>求职方向：AI 产品经理实习（大模型应用 / Agent）。到岗时间、可实习时长都可以按岗位沟通；上面每个项目都能点开演示和文档，简历也可以直接下。</p>
       <div class="contacts">
         <a href="mailto:zhx_7256@163.com">zhx_7256@163.com</a>
         <a href="tel:+8615648277610">156 4827 7610</a>
         <a href="https://github.com/zhao-hx7256" target="_blank" rel="noopener">GitHub</a>
         <a href="赵海霞-简历.pdf" target="_blank" rel="noopener">简历 PDF ↓</a>
       </div>
-      <div class="meta">数据科学与大数据技术 · 2028 届 · 作品集更新于 2026 年 12 月</div>
+      <div class="meta">作品集更新于 2026 年 12 月</div>
     </div>
   </section>
 
