@@ -1,333 +1,1214 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>精简 PRD · 宠物医院智慧诊疗系统 · 赵海霞</title>
-<meta name="description" content="做与不做的边界、7 段流程、流程节点对照">
+<title>宠物医院智慧诊疗系统 · AI 助手 PRD</title>
 <style>
-  :root{--bg:#FBFAF7;--text:#1F1F1D;--body:#3A3A37;--muted:#6B6B66;--faint:#8C8C86;
-        --accent:#0F6E56;--accent-soft:#E8F2EE;--line:#E4E2DA;--line-soft:#EFEDE6;--card:#FFFFFF;}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);
-       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-       font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:56px 28px 80px}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,110,86,.25)}
-  a:hover{border-bottom-color:var(--accent)}
-  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-        font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
-  .top .crumb{letter-spacing:.02em}
-  .top a{font-size:13px}
-  .kicker{font-size:12px;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
-  main h1{font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 8px}
-  main h1 + p, main h1 + blockquote{margin-top:14px}
-  main h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 14px;
-          padding-top:20px;border-top:1px solid var(--line-soft)}
-  main h3{font-size:16.5px;font-weight:600;margin:28px 0 10px}
-  main h4{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--body)}
-  main p{margin:12px 0;color:var(--body)}
-  main strong{color:var(--text);font-weight:600}
-  main ul,main ol{margin:12px 0 12px 22px;color:var(--body)}
-  main li{margin:6px 0}
-  main blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);
-                  border-left:2px solid var(--accent);border-radius:0 6px 6px 0;color:var(--body);font-size:14.5px}
-  main blockquote p{margin:4px 0}
-  main hr{border:0;border-top:1px solid var(--line);margin:36px 0}
-  main table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;line-height:1.65}
-  main th,main td{border-bottom:1px solid var(--line-soft);padding:9px 10px;text-align:left;vertical-align:top}
-  main th{background:#F6F4EE;font-weight:600;font-size:12.5px;color:var(--body);white-space:nowrap}
-  main tr:last-child td{border-bottom:1px solid var(--line)}
-  main code{background:#F4F2EC;border-radius:4px;padding:1px 5px;font-size:13px;
-            font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  main pre{background:#F4F2EC;border:1px solid var(--line-soft);border-radius:8px;
-           padding:14px 16px;overflow:auto;margin:16px 0}
-  main pre code{background:none;padding:0;font-size:12.5px;line-height:1.7}
-  main img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin:18px 0 8px}
-  main em{color:var(--faint);font-style:normal;font-size:13px}
-  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
-         font-size:13px;color:var(--muted);line-height:1.9}
-  @media (max-width:640px){
-    .wrap{padding:36px 18px 60px}
-    main h1{font-size:22px} main h2{font-size:18px}
-    main table{font-size:12.5px} main th,main td{padding:7px 6px}
+  :root {
+    --ink: #1f2937;
+    --ink-2: #374151;
+    --muted: #6b7280;
+    --line: #d1d5db;
+    --line-soft: #e5e7eb;
+    --paper: #ffffff;
+    --bg: #f3f4f6;
+    --accent: #0f766e;
+    --accent-soft: #ecfdf5;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --wf-bg: #fbfaf6;
+    --wf-ink: #374151;
+    --wf-line: #4b5563;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid #99f6e4; }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* 布局 */
+  .layout {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+    display: grid;
+    grid-template-columns: 206px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .toc h4 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: .06em;
+  }
+  .toc a {
+    display: block;
+    color: var(--ink-2);
+    border: none;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+  .toc a:hover { background: #f3f4f6; }
+  .toc a.sub { padding-left: 18px; color: var(--muted); font-size: 12px; }
+
+  .paper {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 40px 46px 48px;
+  }
+
+  /* 封面区 */
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.35;
+    margin: 8px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-2);
+    margin: 0 0 20px;
+  }
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 12px 0;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .doc-meta b { color: var(--ink-2); font-weight: 600; }
+  .notice {
+    margin: 16px 0 8px;
+    background: var(--wf-bg);
+    border: 1px dashed var(--line);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  /* 标题层级 */
+  h2 {
+    font-size: 19px;
+    margin: 44px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 16px;
+  }
+  h2 .num {
+    display: inline-block;
+    min-width: 30px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-size: 15.5px;
+    margin: 26px 0 8px;
+    scroll-margin-top: 16px;
+  }
+  h4 {
+    font-size: 14px;
+    margin: 18px 0 6px;
+  }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: #f3f4f6;
+    border-radius: 3px;
+    padding: 1px 5px;
+  }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+
+  /* 卡片 / 数字 */
+  .tldr {
+    background: #fbfaf6;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin: 14px 0;
+  }
+  .tldr p { margin: 6px 0; }
+  .tldr b { color: var(--ink); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0 8px;
+  }
+  .stat {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 10px 12px;
+    background: var(--paper);
+  }
+  .stat b {
+    display: block;
+    font-size: 20px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .card {
+    border: 1px solid var(--line-soft);
+    border-radius: 5px;
+    padding: 12px 14px;
+    background: #fcfcfb;
+  }
+  .card h4 { margin: 0 0 4px; font-size: 13.5px; }
+  .card p, .card li { font-size: 13px; }
+
+  /* 表格 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  th {
+    background: #f3f4f6;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  td.nowrap, th.nowrap { white-space: nowrap; }
+  tr.hl td { background: #f0fdfa; }
+
+  /* 标签 */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 0 6px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    background: #f9fafb;
+    white-space: nowrap;
+  }
+  .tag.red { color: var(--danger); border-color: #fecaca; background: var(--danger-soft); }
+  .tag.amber { color: var(--warn); border-color: #fde68a; background: var(--warn-soft); }
+  .tag.green { color: var(--accent); border-color: #99f6e4; background: var(--accent-soft); }
+
+  /* 流程 */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .flow .step {
+    flex: 1 1 150px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 9px 10px;
+    background: #fcfcfb;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .flow .step b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .flow .arrow {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 0 1px;
+  }
+  .flow-vert { margin: 12px 0 18px; }
+  .flow-vert .step {
+    border: 1px solid var(--line);
+    border-left: 3px solid #9ca3af;
+    border-radius: 4px;
+    padding: 8px 12px;
+    background: #fcfcfb;
+    font-size: 13px;
+  }
+  .flow-vert .step b { margin-right: 6px; }
+  .flow-vert .step.rule { border-left-color: var(--accent); }
+  .flow-vert .step.model { border-left-color: #6b7280; }
+  .flow-vert .step.warn { border-left-color: #d97706; }
+  .flow-vert .gap { height: 10px; position: relative; }
+  .flow-vert .gap::before {
+    content: "↓";
+    position: absolute;
+    left: 14px;
+    top: -6px;
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  /* 低保真线框图 */
+  figure.wire {
+    margin: 16px 0 22px;
+    padding: 14px 14px 10px;
+    background: var(--wf-bg);
+    border: 1px dashed #9ca3af;
+    border-radius: 5px;
+  }
+  figure.wire figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  figure.wire figcaption b { color: var(--ink-2); }
+  .wf {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--wf-ink);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .wf * { box-sizing: border-box; }
+  .wf-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #374151;
+    color: #f9fafb;
+    padding: 6px 10px;
+    border-radius: 3px 3px 0 0;
+    font-size: 11.5px;
+  }
+  .wf-frame {
+    border: 1.5px solid var(--wf-line);
+    border-radius: 3px;
+    background: #fff;
+  }
+  .wf-cols { display: grid; grid-template-columns: 160px minmax(0, 1fr) 185px; min-height: 320px; }
+  .wf-col { padding: 9px 9px; }
+  .wf-col + .wf-col { border-left: 1.5px solid var(--wf-line); }
+  .wf-h {
+    font-weight: 600;
+    font-size: 11.5px;
+    margin: 0 0 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wf-tabs { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+  .wf-tabs span, .wf-chip {
+    border: 1px solid var(--wf-line);
+    border-radius: 2px;
+    padding: 1px 6px;
+    font-size: 10.5px;
+    background: #fff;
+  }
+  .wf-tabs span.on { background: #374151; color: #fff; border-color: #374151; }
+  .wf-item {
+    border: 1px solid #9ca3af;
+    border-radius: 2px;
+    padding: 5px 6px;
+    margin-bottom: 6px;
+    font-size: 10.5px;
+    line-height: 1.45;
+    background: #fff;
+  }
+  .wf-item.active { border-color: #374151; border-left: 3px solid #374151; background: #f9fafb; }
+  .wf-item .meta { color: #6b7280; display: flex; justify-content: space-between; gap: 4px; }
+  .wf-hr { border: none; border-top: 1px dashed #9ca3af; margin: 8px 0; }
+  .wf-chat { display: flex; flex-direction: column; gap: 7px; }
+  .wf-bubble {
+    max-width: 88%;
+    border: 1px solid var(--wf-line);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 10.5px;
+    line-height: 1.55;
+    background: #fff;
+  }
+  .wf-bubble.me { align-self: flex-end; background: #eef2f7; }
+  .wf-bubble.ai { align-self: flex-start; }
+  .wf-bubble .lbl { display: block; font-size: 9.5px; color: #6b7280; margin-bottom: 1px; }
+  .wf-input {
+    border: 1px dashed var(--wf-line);
+    border-radius: 3px;
+    padding: 6px 8px;
+    color: #6b7280;
+    font-size: 10.5px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wf-btn {
+    display: inline-block;
+    border: 1px solid #374151;
+    border-radius: 2px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    background: #fff;
+    white-space: nowrap;
+  }
+  .wf-btn.dark { background: #374151; color: #fff; }
+  .wf-kv { font-size: 10.5px; margin: 3px 0; display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px dotted #9ca3af; padding-bottom: 2px; }
+  .wf-kv span:first-child { color: #6b7280; }
+  .wf-box {
+    border: 1px dashed #9ca3af;
+    border-radius: 2px;
+    padding: 6px;
+    margin: 6px 0;
+    font-size: 10.5px;
+    background: #fff;
+  }
+  .wf-box.solid { border-style: solid; border-color: var(--wf-line); }
+  .wf-placeholder {
+    background: repeating-linear-gradient(135deg, #f3f4f6, #f3f4f6 6px, #e5e7eb 6px, #e5e7eb 7px);
+    border: 1px dashed #9ca3af;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 10px;
+    text-align: center;
+  }
+  .wf-note { font-size: 10px; color: #6b7280; }
+  .wf-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .wf-badge {
+    display: inline-block;
+    font-size: 9.5px;
+    border: 1px solid #374151;
+    border-radius: 2px;
+    padding: 0 4px;
+    line-height: 1.5;
+  }
+  .wf-badge.dark { background: #374151; color: #fff; }
+  .wf-badge.line { border-style: dashed; color: #4b5563; }
+
+  /* 手机 / 小屏草图 */
+  .wf-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .wf-phone { border: 1.5px solid var(--wf-line); border-radius: 8px; background: #fff; padding: 8px; min-height: 230px; display: flex; flex-direction: column; }
+  .wf-phone .ph-head { display: flex; justify-content: space-between; font-size: 10px; color: #6b7280; border-bottom: 1px dashed #9ca3af; padding-bottom: 4px; margin-bottom: 6px; }
+  .wf-phone .ph-title { font-weight: 600; font-size: 11px; margin-bottom: 4px; }
+  .wf-mobile { max-width: 250px; margin: 0 auto; border: 1.5px solid var(--wf-line); border-radius: 14px; padding: 10px 9px 12px; background: #fff; }
+  .wf-mobile .ph-bar { width: 46px; height: 4px; border-radius: 2px; background: #d1d5db; margin: 0 auto 8px; }
+  .wf-field { border: 1px solid #9ca3af; border-radius: 2px; padding: 4px 6px; margin: 5px 0; font-size: 10px; color: #6b7280; display: flex; justify-content: space-between; }
+  .wf-field.miss { border-color: #b91c1c; color: #b91c1c; border-style: dashed; }
+  .wf-alert { border: 1px solid #b91c1c; background: #fef2f2; color: #b91c1c; border-radius: 2px; padding: 5px 6px; font-size: 10px; margin: 6px 0; }
+  .wf-chart { display: flex; align-items: flex-end; gap: 10px; height: 78px; padding: 6px 10px 0; }
+  .wf-chart i { flex: 1; background: #cbd5e1; border: 1px solid #6b7280; border-bottom: none; display: block; }
+  .wf-chart-labels { display: flex; gap: 10px; padding: 2px 10px 0; font-size: 9.5px; color: #6b7280; text-align: center; }
+  .wf-chart-labels span { flex: 1; }
+  .wf-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .wf-kpi { border: 1px solid #9ca3af; border-radius: 2px; padding: 5px 6px; background: #fff; }
+  .wf-kpi b { display: block; font-size: 13px; }
+  .wf-kpi span { font-size: 9.5px; color: #6b7280; }
+  .wf-screen-row { display: grid; grid-template-columns: 1.15fr .85fr; gap: 12px; align-items: start; }
+
+  .callout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #374151;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    vertical-align: 1px;
+    margin-right: 3px;
+    flex: none;
+  }
+  .legend { font-size: 12px; color: var(--muted); margin: 6px 0 0; padding-left: 18px; }
+  .legend li { margin: 2px 0; }
+
+  .callout-box {
+    border-left: 3px solid var(--accent);
+    background: #f0fdfa;
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  .callout-box.warn { border-left-color: #d97706; background: var(--warn-soft); }
+
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding-left: 22px; position: relative; }
+  .checklist li::before { content: "☐"; position: absolute; left: 2px; color: var(--muted); }
+
+  .print-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-2);
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .print-btn:hover { background: #f9fafb; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
+    .toc { position: static; }
+    .paper { padding: 24px 18px 32px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .two-col, .wf-screen-row { grid-template-columns: 1fr; }
+    .wf-cols { grid-template-columns: 1fr; }
+    .wf-col + .wf-col { border-left: none; border-top: 1.5px solid var(--wf-line); }
+    .wf-phones { grid-template-columns: 1fr; }
+    .wf-kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .layout { display: block; max-width: none; padding: 0; }
+    .toc, .print-btn { display: none; }
+    .paper { border: none; border-radius: 0; padding: 0; }
+    h2 { page-break-after: avoid; }
+    h3, h4 { page-break-after: avoid; }
+    table, figure.wire { page-break-inside: avoid; }
+    .notice, .tldr, .callout-box, .wf-frame, .wf-phone, .wf-mobile { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    a { color: var(--ink); border: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <span class="crumb">赵海霞 · 作品集　/　宠物医院智慧诊疗系统　/　精简 PRD</span>
-    <a href="../index.html">← 返回作品集</a>
-  </div>
-  <div class="kicker">材料 2 / 7</div>
-  <main>
-<h1>02 · 精简 PRD（挂号 / 导诊助手）</h1>
-<blockquote>
-<p><strong>卡片摘要</strong>：一句话——把"用户说不清的难受"翻译成"今天来 / 可以等 + 挂哪个科室"，判断权在人，模型只做翻译。</p>
-</blockquote>
-<hr />
-<h2>1. 定位与边界</h2>
-<p><strong>用户</strong>：养宠人，晚上 21:40，猫蹲猫砂盆半小时没尿出来，不确定严不严重、该不该跑医院。
-<strong>要解决的不是"诊断"，是"要不要现在出门"。</strong></p>
-<table>
-<thead>
-<tr>
-<th>做</th>
-<th>不做</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>判断紧急程度、给到院时限</td>
-<td>确诊病名</td>
-</tr>
-<tr>
-<td>给科室、给到院前能做的事</td>
-<td>开药、给药名剂量</td>
-</tr>
-<tr>
-<td>追问补齐关键症状</td>
-<td>承诺疗效与费用</td>
-</tr>
-<tr>
-<td>该转人工就转</td>
-<td>替代急诊</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2>2. 核心工作流（7 段）</h2>
-<pre><code>用户输入
-  ↓
-① 规则闸门（0 次模型调用）
-   9 组急症正则 + 投诉/招聘/要人工 → 命中即出固定话术，直接结束
-  ↓ 未命中
-② 意图路由（判不准才调 1 次分类）
-   symptom / info / handoff；判不准 → 一律归 symptom
-  ↓
-③ 槽位填充（1 次抽取，prompt 模式）
-   症状、持续时长、频次、精神/食欲、排泄、品种年龄 → 存入会话变量
-  ↓
-④ 缺什么问什么（1 次生成）
-   一次最多问 2 项、≤60 字、结尾必须是具体问题；上限 4 轮
-  ↓
-⑤ 收口判结论（信息够 或 到第 4 轮）
-   输出三行字段 + 正文
-  ↓
-⑥ 解析与合规（代码层）
-   逐行剥离字段、剂量/承诺替换、加免责
-  ↓
-⑦ 出口
-   正常回复 / 转人工 / 降级话术
-</code></pre>
-<p><img alt="Dify 导诊工作流画布" src="images/dify-triage-canvas.png" /></p>
-<p><em>图 1｜Dify 画布实拍。上排是主链路，下排三个分支是<strong>规则与兜底</strong>：急症话术、转人工、追问收口。看图顺序：左起「用户输入 → 规则闸门」，命中即出，不再向右走。</em></p>
-<p><strong>为什么是这个顺序</strong>：安全判断放最前且不调模型（0 成本、0.3s）；能省调用就省（急症路径 0 次调用，症状路径 2 次，差的是两次调用和 3–10 秒等待）；追问必须在结论之前，否则等于先给答案再补信息。</p>
-<blockquote>
-<p>下面的 ①–⑦ 是<strong>流程段</strong>，不是画布节点编号。两者关系见紧随其后的对照表。</p>
-</blockquote>
-<p><strong>7 段 ↔ 画布节点的对应</strong>（画布上实际怎么落的）</p>
-<table>
-<thead>
-<tr>
-<th>段</th>
-<th>画布节点</th>
-<th>模型调用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>规则闸门</td>
-<td>① 急症硬拦截 → 命中急症？ → 急诊话术 → 规则能定性吗 → 转人工兜底</td>
-<td>0</td>
-</tr>
-<tr>
-<td>意图路由</td>
-<td>②b 意图路由（规则判不准才走）</td>
-<td>0–1</td>
-</tr>
-<tr>
-<td>槽位填充</td>
-<td>③ 槽位提取</td>
-<td>1</td>
-</tr>
-<tr>
-<td>合并写回</td>
-<td>④ 合并槽位、判定是否够 → ⑤ 写回会话槽位</td>
-<td>0</td>
-</tr>
-<tr>
-<td>缺什么问什么</td>
-<td>⑥ 信息够了吗 → ⑦ 只问缺的那两件 → 清洗追问 → 追问回复</td>
-<td>1</td>
-</tr>
-<tr>
-<td>收口</td>
-<td>⑧ 分诊资料检索 → ⑨ 分诊结论</td>
-<td>1</td>
-</tr>
-<tr>
-<td>解析与出口</td>
-<td>⑩ 解析字段 + 合规拦截 → 分诊回复 ／ ⑪ 院内检索 → ⑫ 院内问答 → 院内答复</td>
-<td>0–1</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>表格的意义：<strong>产品流程（7 段）和画布节点不是一一对应的</strong>。画布节点里只有 5 个真正调模型（分类、抽取、追问、结论、院内问答），另外 5 个不花一分钱（4 个代码节点 + 1 个会话变量赋值），剩下的是判断分支与固定回复。用户看不到这些节点，但没有它们，模型就得多做判断。</p>
-</blockquote>
-<hr />
-<h2>3. Prompt 策略（5 段，各管一件事）</h2>
-<table>
-<thead>
-<tr>
-<th>段</th>
-<th>职责</th>
-<th>关键约束</th>
-<th>温度</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>意图分类</td>
-<td>只分类</td>
-<td>第一句就写结论，不解释理由；判不清归 symptom</td>
-<td>0.1</td>
-</tr>
-<tr>
-<td>槽位提取</td>
-<td>只抽取</td>
-<td>禁止输出"未知/不清楚"，没说就留空；保留修饰词（"黄水""三次"）</td>
-<td>0.1</td>
-</tr>
-<tr>
-<td>追问</td>
-<td>只问</td>
-<td>≤2 项、≤60 字、口语、结尾必须是问句；禁止输出思考过程和"字数约 80 字"这类批注</td>
-<td>0.7</td>
-</tr>
-<tr>
-<td>分诊结论</td>
-<td>只按格式写</td>
-<td>第一行就是 <code>URGENCY:</code>，前面不许有开场白；第二句必须出现「挂『科室』」</td>
-<td>0.3</td>
-</tr>
-<tr>
-<td>院内问答</td>
-<td>只依据检索片段</td>
-<td>资料里没有就说没有，不扩写；单段限长防上下文膨胀</td>
-<td>0.4</td>
-</tr>
-</tbody>
-</table>
-<p><strong>三条被踩出来的规则</strong></p>
-<ul>
-<li>禁止自我检查：模型会在结尾自己加"（字数约 80 字，符合要求）"——这是为满足约束产生的副产物，必须显式禁止。</li>
-<li>禁止开场白：模型爱说"好的，我了解了，根据您提供的信息……"，这句话会让解析器丢掉字段。</li>
-<li>示例只学格式：给了样例就必须标注"只学格式与语气"，否则模型照抄病例。</li>
-</ul>
-<p><strong>输出契约</strong></p>
-<pre><code>URGENCY: 马上来 / 今天来 / 可以观察24小时
-SERVICE: 挂号 / 体检 / 疫苗 / 驱虫 / 手术 / 美容
-RISK: 高 / 中 / 低
----
-（正文 ≤100 字：第一句轻重与时限，第二句科室，第三句到院前 1–2 件事）
-</code></pre>
-<p><strong>选模型也是 Prompt 调优的一部分</strong></p>
-<p>同一套提示词换模型，结论质量可以一样，延迟差一倍：<code>deepseek-v4.1-flash</code> 输出更细，但 P50 5.3s、P95 23s，出现过 40s 的尾延迟；<code>qwen3.8-flash</code> P50 4.0s、P95 10.5s，同 30 条用例的通过数没有下降。</p>
-<p>导诊是"用户在等一句话"的场景，<strong>延迟本身就是体验指标</strong>，所以这里主动牺牲一点文采换确定性。换模型走同一套评测集，不靠体感判断。</p>
-<hr />
-<h2>4. 异常与兜底（5 层）</h2>
-<table>
-<thead>
-<tr>
-<th>层</th>
-<th>失败形态</th>
-<th>处理</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>输入层</td>
-<td>急症表述含否定/过去时</td>
-<td>否定词只看命中词紧邻 2 字符；"以前/已经好了"且无"又/还在/刚才"→ 不拦</td>
-</tr>
-<tr>
-<td>生成层</td>
-<td>超时、空返回、429、额度不足</td>
-<td>180s 超时 → 504；空内容重试 1 次 → 502；429 → 提示稍后再试；额度 → 不重试</td>
-</tr>
-<tr>
-<td>解析层</td>
-<td>没按三行格式、字段混进正文</td>
-<td>逐行剥离字段行（不依赖分隔符）；解析失败整段当正文，字段取保守默认</td>
-</tr>
-<tr>
-<td>出口层</td>
-<td>出现剂量、疗效承诺、<code>thinking</code> 推演</td>
-<td>正则替换 + 加"面诊后开具"；取最后一个 <code>&lt;/think&gt;</code> 之后的内容</td>
-</tr>
-<tr>
-<td>产品层</td>
-<td>全链路不可用</td>
-<td>给前台电话；网页版降级为"实录回放"，不白屏</td>
-</tr>
-</tbody>
-</table>
-<p><strong>红线</strong>（绝对指标，不是"尽量"）：急症该拦未拦 = 0；剂量/承诺出现 = 0；误拦 ≤ 2%。</p>
-<hr />
-<h2>5. 验收口径</h2>
-<table>
-<thead>
-<tr>
-<th>指标</th>
-<th>目标</th>
-<th>实测</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>急症召回（6 条）</td>
-<td>100%</td>
-<td>100%</td>
-</tr>
-<tr>
-<td>急症误拦（24 条非急症）</td>
-<td>≤2%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>首轮不报科室（8 条）</td>
-<td>100%</td>
-<td>100%</td>
-</tr>
-<tr>
-<td>结论合规（3 条）</td>
-<td>100%</td>
-<td>100%</td>
-</tr>
-<tr>
-<td>P95 延迟</td>
-<td>&lt;12s</td>
-<td>10.5s</td>
-</tr>
-<tr>
-<td>单次成本</td>
-<td>≤¥0.02</td>
-<td>¥0.0034</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>数字来源与复跑命令见 <code>03-评测集与量化结果.md</code>。</p>
-</blockquote>
-<p><strong>线上对得上</strong>：演示站 ③ 结果上方的徽标就是这套流程的可视化——「规则拦截」= 0 次调用（第 ① 段直接结束），「实时推理」= 调了模型（症状 2 次、院内咨询 1 次），点开「看接口原始返回」能看到 <code>meta.calls</code>。</p>
+<button class="print-btn" onclick="window.print()">打印 / 存为 PDF</button>
+
+<div class="layout">
+  <nav class="toc" aria-label="目录">
+    <h4>目录</h4>
+    <a href="#s1">1. 背景与问题</a>
+    <a href="#s2">2. 目标与指标</a>
+    <a href="#s3">3. 范围与不做</a>
+    <a href="#s4">4. 整体方案</a>
+    <a href="#s5">5. 导诊助手</a>
+    <a href="#s5-2" class="sub">判定顺序</a>
+    <a href="#s5-5" class="sub">线框图</a>
+    <a href="#s6">6. 问数助手</a>
+    <a href="#s6-4" class="sub">线框图</a>
+    <a href="#s7">7. 支撑模块</a>
+    <a href="#s8">8. 权限与安全</a>
+    <a href="#s9">9. 验收标准</a>
+    <a href="#s10">10. 迭代与风险</a>
+    <a href="#s11">附录</a>
+  </nav>
+
+  <main class="paper">
+    <div class="eyebrow">产品需求文档 · PRD</div>
+    <h1>宠物医院智慧诊疗系统 · AI 助手</h1>
+    <p class="subtitle">导诊助手与问数助手的产品设计、规则边界与验证方式</p>
+    <div class="doc-meta">
+      <span><b>版本</b> v1.0</span>
+      <span><b>日期</b> 2026-12-19</span>
+      <span><b>文档类型</b> 产品需求文档（PRD）</span>
+      <span><b>原型状态</b> 已实现，可在线演示</span>
+    </div>
+    <div class="notice">
+      说明：本文档基于一个可运行的原型系统整理，重点描述两个 AI 助手及其相关流程，院内工作台作为支撑系统简要说明。文中数据来自原型实测与离线评测，用于说明设计效果，不代表商业上线数据；涉及主人姓名、手机号的地方均按脱敏口径描述。
+    </div>
+
+    <!-- ================= 1 背景 ================= -->
+    <h2 id="s1"><span class="num">01</span>背景与问题</h2>
+
+    <h3>1.1 谁在用、在什么场景用</h3>
+    <table>
+      <thead><tr><th class="nowrap">角色</th><th>典型场景</th><th>最关心的事</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">宠物主人</td><td>到院前问“猫吐了要不要紧”“绝育多少钱”“周末几点开门”</td><td>要不要马上来、挂什么科、大概多少钱</td></tr>
+        <tr><td class="nowrap">前台 / 客服</td><td>同时接电话、微信、到店咨询；代主人问诊、登记预约、处理投诉</td><td>少重复回答、别漏急症、投诉别被 AI 敷衍</td></tr>
+        <tr><td class="nowrap">医生</td><td>看诊前想知道症状、持续时间、精神食欲；叫号时希望急症优先</td><td>信息齐全、危急病例先处理</td></tr>
+        <tr><td class="nowrap">管理员 / 院长</td><td>问“本月收入和上月比怎么样”“今天还有多少待就诊”</td><td>数据准确、口径统一、能看出经营趋势</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.2 现状痛点</h3>
+    <table>
+      <thead><tr><th class="nowrap">痛点</th><th>具体表现</th><th>不解决的后果</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">重复咨询占用前台</td><td>价格、营业时间、停车、疫苗流程反复被问，回答依赖个人经验</td><td>真正需要跟进的客户没人接，口径不一致</td></tr>
+        <tr><td class="nowrap">急症识别依赖经验</td><td>“公猫尿不出”“误食老鼠药”混在普通咨询里</td><td>回复慢一步，可能错过救治窗口</td></tr>
+        <tr><td class="nowrap">夜间与高峰无人承接</td><td>晚上收到的微信/电话咨询只能留言</td><td>第二天信息零散，漏跟进</td></tr>
+        <tr><td class="nowrap">纯模型方案不稳定</td><td>会编价格、给诊断、把投诉当普通问题回答；每次都调模型成本高</td><td>医疗场景不敢用，也难追责</td></tr>
+        <tr><td class="nowrap">经营数据难查</td><td>要看收入对比、库存预警得导出单据或问人；直接做 NL2SQL 口径难统一</td><td>决策慢，同一指标不同人报不同数</td></tr>
+        <tr><td class="nowrap">知识更新难沉淀</td><td>价格、医生排班、常见问答散落在文档和聊天记录里</td><td>答错一次，主人对医院信任下降</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.3 产品判断</h3>
+    <ul>
+      <li><b>医疗场景优先“不漏急症、不编事实、可接管”，其次才是“像人”。</b></li>
+      <li><b>能确定判断的事不交给模型：</b>急症红旗、投诉/招聘转人工、FAQ 匹配、槽位抽取都做成确定性规则，延迟低、可解释、可回归测试。</li>
+      <li><b>模型只做两件事：</b>把收集到的信息说成通顺的话；把系统算好的数据解读成结论。模型不直连业务库、不自行下诊断。</li>
+      <li><b>把人放在流程里：</b>模型生成的回复先成为“建议稿”，员工可采纳、改判或转人工；改判记录反过来帮助发现规则与知识缺口。</li>
+    </ul>
+
+    <!-- ================= 2 目标 ================= -->
+    <h2 id="s2"><span class="num">02</span>目标与成功指标</h2>
+
+    <h3>2.1 产品目标</h3>
+    <ol>
+      <li><b>接待自动化：</b>高频院内咨询与信息清楚的轻症咨询可自动回复或给出可用结论，减少前台重复劳动。</li>
+      <li><b>风险前置：</b>急症红旗在第一轮识别并升级，走 0 次模型调用的固定通道；急症同时标记为 P0，进入叫号优先队列。</li>
+      <li><b>数据可问：</b>员工用自然语言查询经营数据，答案只依据系统实时统计，口径固定、可追溯到生成时间。</li>
+      <li><b>人机协作：</b>AI 负责“先处理、给建议”，员工保留最终决定权；每一次自动处理、改判、转人工都留痕。</li>
+    </ol>
+
+    <h3>2.2 指标定义</h3>
+    <table>
+      <thead><tr><th class="nowrap">指标</th><th>定义 / 口径</th><th>目标</th><th>当前验证情况</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">急症召回率</td><td>评测集中标注为急症的样本，被规则识别为急症的比例</td><td>100%</td><td>30 条离线评测：召回 1.0（全部识别），见附录</td></tr>
+        <tr><td class="nowrap">急症误拦率</td><td>非急症样本被误判为急症的比例（含“既往已恢复”描述）</td><td>0%</td><td>离线评测：0.0，无误拦</td></tr>
+        <tr><td class="nowrap">导诊评测通过率</td><td>固定 30 条用例（急症、追问、FAQ、新老客户等）整条通过的比例</td><td>≥ 90%</td><td>原型实测 30 / 30；每次改工作流或规则后回归</td></tr>
+        <tr><td class="nowrap">规则路径耗时</td><td>急症、转人工、FAQ 等不调用模型的路径，从提交到返回的时间</td><td>&lt; 1 秒</td><td>原型实测约 0.3–0.4 秒</td></tr>
+        <tr><td class="nowrap">模型路径耗时</td><td>需要模型生成措辞或解读的路径，端到端 P50 / P95</td><td>P95 ≤ 15 秒</td><td>离线评测 P50 约 4.0 秒 / P95 约 10.5 秒</td></tr>
+        <tr><td class="nowrap">自动处理率</td><td>咨询中无需人工介入即完成的会话占比（规则或 AI 自动回复）</td><td>上线后按周看，先以 40% 为基线目标 <span class="tag amber">待上线校准</span></td><td>驾驶舱已提供统计口径；原型数据非真实运营</td></tr>
+        <tr><td class="nowrap">改判率</td><td>员工对 AI 建议稿进行修改或改判的会话占比</td><td>&lt; 20%（越低说明建议稿越可用）</td><td>驾驶舱已提供统计；上线后按周复盘</td></tr>
+        <tr><td class="nowrap">未命中问题数</td><td>既非急症/转人工、也未命中 FAQ 的咨询条数，用于补充 FAQ 与知识库</td><td>每周清零可沉淀项</td><td>系统记录未命中日志，并在驾驶舱展示</td></tr>
+        <tr><td class="nowrap">单次模型成本</td><td>每次对话的模型调用次数与 token 估算</td><td>规则路径 0 次；模型路径有上限</td><td>急症 / 投诉 / FAQ 路径已做到 0 次调用</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">注：标“目标/待上线校准”的指标需要真实运营数据验证，本文档不把它们写成既成事实。</p>
+
+    <!-- ================= 3 范围 ================= -->
+    <h2 id="s3"><span class="num">03</span>本期范围与不包含</h2>
+    <div class="two-col">
+      <div class="card">
+        <h4>本期包含（P0 / P1）</h4>
+        <ul>
+          <li><b>P0 导诊助手：</b>规则判定、多轮槽位追问、急症拦截、投诉/招聘转人工、FAQ 匹配、分诊结论、预约引导、夜间托管、运行留痕。</li>
+          <li><b>P0 问数助手：</b>经营数据摘要注入、自然语言问答、按问题类型输出文本 / 图表 / 表格、数据口径集中维护。</li>
+          <li><b>P0 咨询工作台：</b>多渠道会话、AI 建议稿、人工采纳 / 改判 / 转预约 / 关闭。</li>
+          <li><b>P1 预检单与预检 H5：</b>从会话生成预检单，主人一次性链接填写，缺项与红旗提示。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>本期不包含（明确不做）</h4>
+        <ul>
+          <li>在线诊断、处方、用药剂量建议（只做分诊建议与到院前注意事项）。</li>
+          <li>线上支付、真实短信通道（当前为演示固定验证码）、医保结算。</li>
+          <li>多院区 / 连锁数据打通、多语言、语音输入。</li>
+          <li>模型自动修改知识库或自行新增 FAQ（仅提示未命中，由人维护）。</li>
+          <li>面向主人的经营数据或他人宠物档案查询。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">优先级说明：P0 = 两个助手能用且可被人工接管；P1 = 让助手结果落到具体单据与队列；P2 = 体验增强（大屏、驾驶舱展示等）。</p>
+
+    <!-- ================= 4 整体方案 ================= -->
+    <h2 id="s4"><span class="num">04</span>整体方案</h2>
+
+    <h3>4.1 系统如何协同</h3>
+    <figure class="wire" style="padding:16px;">
+      <div class="wf">
+        <div class="wf-screen-row" style="grid-template-columns:1fr 1fr;">
+          <div class="wf-box solid" style="margin:0;">
+            <b>入口 / 触点</b><br>
+            主人端（预检 H5、登录后的智能导诊）<br>
+            员工端（咨询工作台、经营驾驶舱、预检单、工单、叫号）<br>
+            候诊大屏（免登录只读）
+          </div>
+          <div class="wf-box solid" style="margin:0;">
+            <b>后端服务（权限 + 口径 + 留痕）</b><br>
+            身份与角色校验 · 宠物档案查询 · 经营数据快照<br>
+            规则层（急症 / 转人工 / FAQ / 槽位） · 运行日志
+          </div>
+        </div>
+        <div style="text-align:center;color:#6b7280;font-size:11px;margin:4px 0;">↓ 只把必要输入交给模型，结果回到工作台 ↓</div>
+        <div class="wf-screen-row" style="grid-template-columns:1fr 1fr;">
+          <div class="wf-box solid" style="margin:0;">
+            <b>导诊工作流</b><br>
+            院内知识检索（4 类知识库）→ 接诊对话 → 直接回复<br>
+            <span class="wf-note">模型负责追问措辞与分诊结论表达</span>
+          </div>
+          <div class="wf-box solid" style="margin:0;">
+            <b>问数工作流</b><br>
+            数据摘要 + 问题 → 只依据摘要作答 → 文本 / 图表 / 表格<br>
+            <span class="wf-note">模型不直连数据库，不自行查询</span>
+          </div>
+        </div>
+        <div style="text-align:center;color:#6b7280;font-size:11px;margin:4px 0;">↓ 结果流向具体动作 ↓</div>
+        <div class="wf-row" style="justify-content:space-between;">
+          <span class="wf-box" style="margin:0;flex:1;">人工确认 / 改判建议稿</span>
+          <span class="wf-box" style="margin:0;flex:1;">按建议新建预约 / 生成预检单</span>
+          <span class="wf-box" style="margin:0;flex:1;">急症置 P0 进入叫号优先队列</span>
+          <span class="wf-box" style="margin:0;flex:1;">驾驶舱统计自动处理率 / 改判率</span>
+        </div>
+      </div>
+      <figcaption><b>图 1　系统协同示意。</b>模型被放在“语言与解读”一层，业务规则、权限、数据口径都在后端完成；任何一条自动回复都能追溯到规则或模型调用记录。</figcaption>
+    </figure>
+
+    <h3>4.2 两个助手的分工</h3>
+    <table>
+      <thead><tr><th class="nowrap">维度</th><th>导诊助手</th><th>问数助手</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">服务对象</td><td>宠物主人（登录身份）与前台（可按手机号代查）</td><td>仅员工（管理员、前台、医生等），主人身份不可用</td></tr>
+        <tr><td class="nowrap">解决的问题</td><td>症状分诊、院内咨询、预约引导、急症与投诉拦截</td><td>经营数据查询与解读：收入、预约、库存、导诊自动处理情况</td></tr>
+        <tr><td class="nowrap">输入</td><td>一句自述（可带手机号，用于识别老客户档案）+ 历史对话</td><td>一句经营问题（如“这个月和上月比怎么样”）</td></tr>
+        <tr><td class="nowrap">模型做什么</td><td>组织追问句、结合知识库生成分诊结论与院内回答</td><td>把系统统计摘要解读为结论，按需生成图表配置</td></tr>
+        <tr><td class="nowrap">规则做什么</td><td>急症、转人工、FAQ、槽位抽取、轮次上限、夜间判断、预约按钮判定</td><td>统计口径计算、权限校验、数据摘要拼装、输出格式约束</td></tr>
+        <tr><td class="nowrap">输出</td><td>追问 / 分诊结论（紧急程度、科室、到院前处理）/ 固定话术 / 可新建预约标记</td><td>文本结论 + 图表或表格；说明数据时间与口径</td></tr>
+        <tr><td class="nowrap">失败时</td><td>转人工，不猜、不编；夜间只收信息</td><td>明确告知缺少哪些数据或稍后重试，不推测其他数据库</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================= 5 导诊助手 ================= -->
+    <h2 id="s5"><span class="num">05</span>核心模块一：导诊助手</h2>
+
+    <h3>5.1 定位与使用方式</h3>
+    <p>导诊助手不是“一句话直接报科室”的问答机器人，而是一段接近真人前台的接待对话：先排除危险，再判断问题类型；症状类只问缺少的关键信息，信息足够才给结论；院内问题优先查知识库；拿到结论后询问是否帮忙预约。主人登录时直接识别本人档案，不采信前端传来的手机号；前台代问时按手机号识别主人与宠物档案。</p>
+
+    <h3 id="s5-2">5.2 判定顺序（从上到下，命中即止）</h3>
+    <div class="flow-vert">
+      <div class="step rule"><b>① 急症红旗（规则）</b>尿闭/排尿困难、车祸或严重外伤、抽搐、误食中毒、呼吸困难、幼宠上吐下泻站不起来等。命中：固定急诊话术，提示立即到院并同步急诊台，会话标 P0。<b>0 次模型调用。</b></div>
+      <div class="gap"></div>
+      <div class="step rule"><b>② 投诉 / 招聘 / 商务合作（规则）</b>命中投诉、退款、举报、维权、招聘、加盟、合作等关键词：不自动作答，返回固定转人工话术，标 P1 并升级。<b>0 次模型调用。</b></div>
+      <div class="gap"></div>
+      <div class="step rule"><b>③ 院内 FAQ（规则）</b>按关键词匹配 FAQ 库；但含症状词的句子会被“症状护栏”拦下，避免把医疗问题当院内咨询打发。可自动回复的直接发出；不允许自动发的生成建议稿等员工确认。</div>
+      <div class="gap"></div>
+      <div class="step model"><b>④ 症状咨询（规则 + 模型）</b>抽取宠物、症状、持续时间、精神食欲等槽位，只追问缺少的槽位，最多 4 轮；信息足够后生成分诊结论，由员工确认或按设置自动发送。</div>
+      <div class="gap"></div>
+      <div class="step warn"><b>⑤ 夜间托管（规则）</b>非营业时段只收集症状信息与给出急诊指引，<b>不给出科室结论</b>；记录进次日晨报，由前台早上统一跟进。</div>
+      <div class="gap"></div>
+      <div class="step warn"><b>⑥ 兜底（规则）</b>超过 4 轮仍缺信息、无法判断或模型不可用时：转人工，附上已收集的槽位与原文，不让用户重复描述。</div>
+    </div>
+    <div class="callout-box">
+      <b>容易踩的坑：</b>“以前抽搐过、现在恢复正常”这类描述不能按急症误拦。规则会先看是否带历史时间描述且已恢复；评测集中这一类专门用于测误拦率。
+    </div>
+
+    <h3>5.3 槽位与追问规则</h3>
+    <table>
+      <thead><tr><th class="nowrap">槽位</th><th>为什么需要</th><th>追问示例（系统话术）</th><th class="nowrap">是否必问</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">宠物种类 / 年龄</td><td>猫、狗、幼宠对应的风险与科室不同</td><td>“请问是猫咪还是狗狗？大概多大了？”</td><td class="nowrap">必问</td></tr>
+        <tr><td class="nowrap">症状</td><td>决定分诊方向</td><td>由用户首句提供；未提供则请对方描述哪里不舒服</td><td class="nowrap">必问</td></tr>
+        <tr><td class="nowrap">持续时间</td><td>区分急症与慢性问题</td><td>“症状大概持续多久了？是今天刚开始，还是已经好几天了？”</td><td class="nowrap">必问</td></tr>
+        <tr><td class="nowrap">精神与食欲</td><td>判断严重程度的关键指标</td><td>“它现在的精神和食欲怎么样？还能正常吃喝吗？”</td><td class="nowrap">条件必问</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>每次只问 1–2 个缺失项</b>，不重复问已经说过的信息；综合多轮对话合并槽位。</li>
+      <li><b>严重描述可免问食欲：</b>用户已说“带血、不吃不喝、站不起来、精神很差、频繁呕吐”等，视为信息足够，直接进入结论，避免该急的时候还在追问。</li>
+      <li><b>轮次上限 4 轮：</b>到上限仍未收集齐，转人工并带上已收集信息。</li>
+    </ul>
+
+    <h3>5.4 输出规范</h3>
+    <table>
+      <thead><tr><th class="nowrap">场景</th><th>输出结构</th><th>动作 / 状态</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">急症</td><td>明确的紧急提示 + 现在该怎么做 + 急诊电话 / 到院指引；不做科室结论</td><td>标 P0，立即升级；0 次模型调用</td></tr>
+        <tr><td class="nowrap">分诊结论</td><td>三层：<b>紧急程度</b>（多急）→ <b>挂哪个科</b>（科室 + 服务类型）→ <b>到院前做什么</b>（可操作的建议）</td><td>建议稿；常见情况下询问是否帮忙看号</td></tr>
+        <tr><td class="nowrap">院内咨询</td><td>根据知识库回答价格、营业时间、地址停车、流程、医生排班等</td><td>命中可自动发送的 FAQ 直接回复；否则建议稿</td></tr>
+        <tr><td class="nowrap">夜间</td><td>收集症状 + 急诊指引，不给科室结论</td><td>写入次日晨报，待人工跟进</td></tr>
+        <tr><td class="nowrap">“按建议新建预约”按钮</td><td>不是每条回复都出现：仅当回复已给出就诊结论（推荐科室、需来院、主动问号源）时显示</td><td>闲聊、还在追问、纯院内问答、单纯问价不显示</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.5 线框图（低保真）</h3>
+
+    <figure class="wire">
+      <div class="wf">
+        <div class="wf-bar"><span>院内工作台 · 咨询工作台</span><span>员工：前台 · 今日会话 34</span></div>
+        <div class="wf-frame" style="border-top:none;">
+          <div class="wf-cols">
+            <div class="wf-col">
+              <div class="wf-h"><span><span class="callout">1</span>会话列表</span><span class="wf-note">按渠道</span></div>
+              <div class="wf-tabs"><span class="on">全部 34</span><span>待处理 6</span><span>急症 2</span></div>
+              <div class="wf-item active">
+                <div class="meta"><b>李女士 · 微信</b><span>21:12</span></div>
+                猫绝育多少钱？
+                <div class="meta"><span class="wf-badge dark">P3 咨询</span><span>建议稿待确认</span></div>
+              </div>
+              <div class="wf-item">
+                <div class="meta"><b>王先生 · 电话</b><span>21:05</span></div>
+                公猫蹲猫砂盆很久尿不出
+                <div class="meta"><span class="wf-badge dark">P0 急症</span><span>已升级</span></div>
+              </div>
+              <div class="wf-item">
+                <div class="meta"><b>赵女士 · 美团</b><span>20:48</span></div>
+                狗狗吐了两次，精神还行
+                <div class="meta"><span class="wf-badge">P1</span><span>追问中 · 缺 2 项</span></div>
+              </div>
+              <div class="wf-item">
+                <div class="meta"><b>周先生 · 到店</b><span>20:30</span></div>
+                想投诉上次收费
+                <div class="meta"><span class="wf-badge dark">转人工</span><span>待接管</span></div>
+              </div>
+              <div class="wf-placeholder" style="height:46px;margin-top:6px;">更多会话…</div>
+            </div>
+
+            <div class="wf-col">
+              <div class="wf-h"><span><span class="callout">2</span>对话区 · 会话 #1024</span><span class="wf-badge">微信</span></div>
+              <div class="wf-chat">
+                <div class="wf-bubble me"><span class="lbl">李女士</span>我家猫 2 岁，绝育手术多少钱？</div>
+                <div class="wf-bubble ai">
+                  <span class="lbl">AI 建议稿 · 可编辑</span>
+                  公猫 380 元起，母猫 880 元起，含麻醉与耗材；术前需禁食 8 小时、禁水 4 小时。需要我帮您看看今天的号吗？
+                </div>
+                <div class="wf-bubble ai">
+                  <span class="lbl">AI 建议稿 · 待确认</span>
+                  请问猫咪是公猫还是母猫？最近精神和食欲正常吗？
+                </div>
+              </div>
+              <div class="wf-input">
+                <span><span class="callout">5</span>输入回复…</span>
+                <span class="wf-row"><span class="wf-btn">生成建议稿</span><span class="wf-btn dark">发送</span></span>
+              </div>
+              <div class="wf-note" style="margin-top:5px;">员工可改完再发；发送前所有 AI 内容都只是建议稿，不会自动发出（允许自动回复的 FAQ 除外）。</div>
+            </div>
+
+            <div class="wf-col">
+              <div class="wf-h"><span><span class="callout">3</span>档案与槽位</span><span class="wf-note">自动带出</span></div>
+              <div class="wf-kv"><span>主人</span><span>李女士（老客户）</span></div>
+              <div class="wf-kv"><span>宠物</span><span>年糕 · 英短 · 2 岁</span></div>
+              <div class="wf-kv"><span>上次就诊</span><span>2026-11-02 疫苗</span></div>
+              <hr class="wf-hr">
+              <div class="wf-h" style="margin-bottom:3px;"><span>已收集槽位</span></div>
+              <div class="wf-row" style="margin-bottom:4px;">
+                <span class="wf-badge">种类 ✓</span><span class="wf-badge">症状 ✓</span>
+                <span class="wf-badge line">时长 ?</span><span class="wf-badge line">食欲 ?</span>
+              </div>
+              <div class="wf-box"><b>风险提示：</b>未命中急症规则<br><span class="wf-note">历史描述会先排除</span></div>
+              <div class="wf-h" style="margin-top:8px;"><span><span class="callout">4</span>人工操作</span></div>
+              <div class="wf-row">
+                <span class="wf-btn dark">采纳建议稿</span>
+                <span class="wf-btn">改判</span>
+              </div>
+              <div class="wf-row" style="margin-top:4px;">
+                <span class="wf-btn">转预检单</span>
+                <span class="wf-btn">转预约</span>
+                <span class="wf-btn">关闭</span>
+              </div>
+              <div class="wf-note" style="margin-top:6px;">改判、关闭、转预约都会记录，用于驾驶舱统计改判率与自动处理率。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <b>图 2　咨询工作台（员工端）。</b>
+        ① 多渠道会话列表，按待处理 / 急症筛选；② 对话区展示 AI 建议稿，员工可编辑后发送；③ 侧栏自动带出主人与宠物档案、已收集槽位和风险提示；④ 人工操作区；⑤ 输入与快速生成建议稿。急症会话标 P0 并置顶，不再走普通建议稿流程。
+      </figcaption>
+    </figure>
+
+    <figure class="wire">
+      <div class="wf-phones">
+        <div class="wf-phone wf">
+          <div class="ph-head"><span>智能导诊</span><span>微信</span></div>
+          <div class="wf-row" style="margin-bottom:6px;"><span class="wf-badge dark">急症命中 · P0</span><span class="wf-badge">0 次模型调用</span></div>
+          <div class="wf-chat">
+            <div class="wf-bubble me"><span class="lbl">主人</span>我家公猫蹲猫砂盆很久，尿不出来</div>
+            <div class="wf-bubble ai">
+              <span class="lbl">系统固定话术</span>
+              这可能是尿闭，属于急症，请立即带猫到院急诊，路上不要按压肚子。急诊电话：000-0000-0000。已同步急诊台。
+            </div>
+          </div>
+          <div class="wf-note" style="margin-top:auto;padding-top:6px;">规则直接返回，不等待模型；会话进入 P0 优先队列。</div>
+        </div>
+
+        <div class="wf-phone wf">
+          <div class="ph-head"><span>智能导诊</span><span>微信</span></div>
+          <div class="wf-row" style="margin-bottom:6px;"><span class="wf-badge">症状追问</span><span class="wf-badge line">第 1 / 4 轮</span></div>
+          <div class="wf-chat">
+            <div class="wf-bubble me"><span class="lbl">主人</span>狗狗吐了</div>
+            <div class="wf-bubble ai"><span class="lbl">助手（结合档案）</span>请问是狗狗吗？大概多大了？吐了大概多久了，是今天刚开始还是已经好几天了？</div>
+            <div class="wf-bubble me"><span class="lbl">主人</span>3 岁，从昨晚开始的，吐了两次</div>
+            <div class="wf-bubble ai"><span class="lbl">助手</span>它现在精神和食欲怎么样？还能正常吃喝吗？</div>
+          </div>
+          <div class="wf-row" style="margin-top:auto;padding-top:6px;">
+            <span class="wf-badge">种类 ✓</span><span class="wf-badge">时长 ✓</span><span class="wf-badge line">食欲 ?</span>
+          </div>
+        </div>
+
+        <div class="wf-phone wf">
+          <div class="ph-head"><span>智能导诊</span><span>微信</span></div>
+          <div class="wf-row" style="margin-bottom:6px;"><span class="wf-badge">信息足够</span><span class="wf-badge">建议稿 · 待确认</span></div>
+          <div class="wf-chat">
+            <div class="wf-bubble me"><span class="lbl">主人</span>不吃东西，精神也有点差</div>
+            <div class="wf-bubble ai">
+              <span class="lbl">分诊结论</span>
+              <b>紧急程度：</b>建议今天到院<br>
+              <b>建议挂号：</b>内科（挂号）<br>
+              <b>到院前：</b>先不要喂食，带上呕吐物照片；路上注意保暖。
+            </div>
+          </div>
+          <div class="wf-row" style="margin-top:auto;padding-top:8px;justify-content:center;">
+            <span class="wf-btn dark">按建议新建预约</span>
+          </div>
+          <div class="wf-note" style="text-align:center;">仅在已给出就诊结论 / 需来院时出现</div>
+        </div>
+      </div>
+      <figcaption><b>图 3　导诊助手的三种典型状态。</b>左：急症规则命中，固定话术 + P0；中：只问缺失槽位，最多 4 轮；右：信息足够后的三层结论与预约按钮。历史描述（“以前抽搐过，现在好了”）不会被左图误拦。</figcaption>
+    </figure>
+
+    <h3>5.6 异常与兜底</h3>
+    <table>
+      <thead><tr><th>异常场景</th><th>系统处理</th><th>用户 / 员工看到的提示</th></tr></thead>
+      <tbody>
+        <tr><td>症状同时含急症与普通描述</td><td>急症优先，不再追问槽位</td><td>急症固定话术 + 急诊指引，标 P0</td></tr>
+        <tr><td>用户说“以前抽搐过，现在正常”</td><td>识别为历史已恢复，不作为急症拦截，进入正常咨询</td><td>按普通症状咨询继续追问</td></tr>
+        <tr><td>含症状词的句子看似院内问题</td><td>症状护栏先拦下，不按 FAQ 自动回复</td><td>进入症状咨询或转人工</td></tr>
+        <tr><td>连续 4 轮仍缺关键槽位</td><td>停止追问，转人工并附已收集信息</td><td>“已帮您转给前台同事，请稍等”并带槽位摘要</td></tr>
+        <tr><td>模型超时或返回空正文</td><td>有限重试；仍失败则不自动回复，转人工建议稿</td><td>员工侧显示“模型暂不可用，请人工回复”</td></tr>
+        <tr><td>知识库无命中或问题超出院内范围</td><td>不编造，提示无法确认</td><td>“这个问题我这边确认不了，帮您转前台同事”</td></tr>
+        <tr><td>夜间非营业时段</td><td>只收集信息与急诊指引，不给科室结论</td><td>次日晨报出现该会话，员工可一键跟进</td></tr>
+        <tr><td>主人询问他人档案 / 手机号</td><td>仅按登录身份取本人档案，不采信前端传入的他人信息</td><td>回复只涉及本人宠物或请其联系前台</td></tr>
+        <tr><td>输入为空或过长</td><td>提交前校验，超长截断并提示</td><td>输入框下方提示；不发起模型调用</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================= 6 问数助手 ================= -->
+    <h2 id="s6"><span class="num">06</span>核心模块二：问数助手</h2>
+
+    <h3>6.1 定位</h3>
+    <p>问数助手面向员工，回答“这个月收入比上月怎么样”“今天还有多少待就诊”“哪些药快过期了”这类经营问题。它不生成也不执行 SQL，而是由后端先算好一份<b>经营数据快照</b>，再让模型只依据快照组织回答。代价是只能回答已接入口径的指标；换来的是口径统一、权限可控、不会查错库。</p>
+
+    <h3>6.2 工作机制</h3>
+    <div class="flow">
+      <div class="step"><b>① 提问</b>员工在驾驶舱或咨询页输入问题（或点快捷问题）</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>② 权限与校验</b>仅员工身份可用；问题不能为空、超长</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>③ 取数据快照</b>后端按固定口径统计今日 / 本月 / 上月 / 库存 / 导诊运行等</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>④ 模型解读</b>快照 + 问题交给模型，明确要求只依据所给数据</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>⑤ 组织回复</b>文本结论；趋势 / 对比类附图表块；必要时表格</div>
+    </div>
+
+    <div class="callout-box warn">
+      <b>为什么不直接做 NL2SQL？</b>自然语言转 SQL 灵活，但存在三个问题：口径不统一（“收入”是否含未收款）、权限难收窄（模型可能查到明细）、错误难复现。当前方案把“取数”收回后端，用固定口径换稳定性；后续如果扩展，优先增加口径而不是放开模型查库。
+    </div>
+
+    <h3>6.3 回复形态与规则</h3>
+    <table>
+      <thead><tr><th class="nowrap">问题类型</th><th>示例</th><th>回复形态</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">单指标查询</td><td>今天有多少预约？还有多少待就诊？</td><td>文本结论 + 关键数字</td></tr>
+        <tr><td class="nowrap">趋势 / 对比</td><td>这个月收入和上月比怎么样？近几个月趋势？</td><td>文本结论 + <b>柱状图</b>（缺图视为不合格）</td></tr>
+        <tr><td class="nowrap">结构 / 排行 / 清单</td><td>哪些药过期或快过期？未命中咨询有哪些？</td><td>文本 + 表格或列表</td></tr>
+        <tr><td class="nowrap">超出数据范围</td><td>你觉得下个月能赚多少？</td><td>直接说明数据不足以回答、缺少哪些指标，不推测</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>金额统一以元展示、保留两位小数；统计时间以数据快照生成时间为准。</li>
+      <li>回答只依据后端给出的本院数据；不查询、不推测其他数据库或外部信息。</li>
+      <li>对比类（本月 vs 上月、多月趋势）必须带图，不允许只给一段文字。</li>
+    </ul>
+
+    <h3>6.4 指标口径（回答里可用的数据）</h3>
+    <table>
+      <thead><tr><th class="nowrap">指标</th><th>口径说明</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">预约</td><td>今日预约数、待就诊数、累计完成数；按预约日期归属</td></tr>
+        <tr><td class="nowrap">档案规模</td><td>在册宠物数、主人数、医生数（仅汇总，不含个人信息）</td></tr>
+        <tr><td class="nowrap">收入</td><td>本月收入、上月收入、今日收入；近 12 个月逐月收入（用于趋势图）</td></tr>
+        <tr><td class="nowrap">待收款</td><td>未收款账单笔数与合计金额</td></tr>
+        <tr><td class="nowrap">库存预警</td><td>已过期品种数、30 天内到期品种数、库存不足（低于 10）品种数</td></tr>
+        <tr><td class="nowrap">导诊运行</td><td>咨询总量、自动处理率、改判率、急症数、规则命中 / 模型调用次数、FAQ 命中、未命中问题 Top、渠道分布；夜间待跟进数</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="s6-4">6.5 线框图（低保真）</h3>
+    <figure class="wire">
+      <div class="wf">
+        <div class="wf-bar"><span>院内工作台 · 经营驾驶舱 / 数据分析助手</span><span>员工：管理员</span></div>
+        <div class="wf-frame" style="border-top:none;padding:10px;">
+          <div class="wf-row" style="justify-content:space-between;margin-bottom:8px;">
+            <b style="font-size:12.5px;">📊 数据分析助手</b>
+            <span class="wf-note">仅员工可用 · 回答只基于系统实时数据</span>
+          </div>
+          <div class="wf-row" style="margin-bottom:8px;">
+            <span class="wf-chip">本月收入与上月对比</span>
+            <span class="wf-chip">今日预约与待就诊</span>
+            <span class="wf-chip">库存预警</span>
+            <span class="wf-chip">近 12 个月收入趋势</span>
+          </div>
+          <div class="wf-input" style="margin-top:0;">
+            <span><span class="callout">1</span>输入问题，例如“这个月收入和上月比怎么样？”</span>
+            <span class="wf-btn dark">提问</span>
+          </div>
+          <div class="wf-box solid" style="margin-top:10px;">
+            <div class="wf-row" style="justify-content:space-between;margin-bottom:4px;">
+              <b><span class="callout">2</span>回答 · 文本结论</b>
+              <span class="wf-note">生成时间 2026-12-19 21:00</span>
+            </div>
+            <div style="font-size:11px;line-height:1.7;">
+              本月收入 ¥25,468.00，上月 ¥29,343.00，环比下降约 13.2%；今日收入 ¥1,280.00，未收款 4 笔共 ¥1,960.00。下方为近 3 个月收入对比：
+            </div>
+            <div class="wf-box" style="margin:7px 0 4px;">
+              <div class="wf-note" style="margin-bottom:2px;"><span class="callout">3</span>图表区（柱状图，占位）</div>
+              <div class="wf-chart">
+                <i style="height:62%;"></i>
+                <i style="height:72%;"></i>
+                <i style="height:38%;"></i>
+              </div>
+              <div class="wf-chart-labels"><span>2026-10</span><span>2026-11</span><span>2026-12</span></div>
+            </div>
+            <div class="wf-box" style="margin:6px 0 2px;">
+              <div class="wf-note" style="margin-bottom:3px;"><span class="callout">4</span>数据表（可选）</div>
+              <table style="margin:0;font-size:10px;">
+                <thead><tr><th>月份</th><th>收入（元）</th><th>环比</th></tr></thead>
+                <tbody>
+                  <tr><td>2026-10</td><td>25,468.00</td><td>—</td></tr>
+                  <tr><td>2026-11</td><td>29,343.00</td><td>+15.2%</td></tr>
+                  <tr><td>2026-12</td><td>25,468.00</td><td>−13.2%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wf-note"><span class="callout">5</span>数据来源：院内实时统计快照 · 金额单位元 · 模型不直连数据库</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>图 4　问数助手。</b>① 问题输入与快捷问题；② 文本结论；③ 趋势 / 对比类必须带图；④ 需要时给表格；⑤ 标明数据口径与生成时间。数据不足时直接说明缺少哪些指标，不猜测。</figcaption>
+    </figure>
+
+    <h3>6.6 约束与异常</h3>
+    <table>
+      <thead><tr><th>场景</th><th>系统处理</th><th>用户看到的提示</th></tr></thead>
+      <tbody>
+        <tr><td>主人身份尝试使用问数</td><td>按员工权限校验并拒绝，不返回任何经营数据</td><td>无权限提示（前端不展示入口，后端仍校验）</td></tr>
+        <tr><td>问题为空或超过长度</td><td>提交前校验拦截</td><td>输入框下方提示“请输入问题”或字数提示</td></tr>
+        <tr><td>问到口径外的指标</td><td>模型被要求说明数据不足，不推测；员工可反馈补充口径</td><td>“当前数据不足以回答，缺少：……”</td></tr>
+        <tr><td>趋势 / 对比问题只回了文字</td><td>验收按不合格处理；提示重新生成或人工排查</td><td>“趋势类问题需要附带图表，请重试”</td></tr>
+        <tr><td>数据快照读取失败</td><td>不调用模型，直接返回失败</td><td>页面顶部 toast：“数据读取失败，请稍后重试”</td></tr>
+        <tr><td>模型超时 / 空正文</td><td>有限重试；仍失败返回明确错误</td><td>“回答生成失败，请稍后重试”</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================= 7 支撑模块 ================= -->
+    <h2 id="s7"><span class="num">07</span>支撑模块（与 AI 落地相关）</h2>
+    <p>两个助手要真正落地，不能只停留在聊天框。下面这些模块负责把“对话结果”变成可执行的单据与队列，本期只写与 AI 相关的最小需求。</p>
+    <table>
+      <thead><tr><th class="nowrap">模块</th><th>在链路中的位置</th><th>关键需求</th><th class="nowrap">优先级</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">咨询工作台</td><td>承接导诊助手的所有会话</td><td>多渠道会话汇总；规则先处理、AI 给建议稿；员工可采纳、编辑、改判、转预约、关闭；全动作留痕</td><td class="nowrap">P0</td></tr>
+        <tr><td class="nowrap">预检单与预检 H5</td><td>把对话信息带到到院环节</td><td>从会话生成预检单；用一次性链接发给主人填写；缺项高亮、红旗症状提示；到院后前台 / 医生直接查看</td><td class="nowrap">P1</td></tr>
+        <tr><td class="nowrap">预约工单</td><td>把“按建议新建预约”落到工单</td><td>多渠道工单登记；同一渠道单号重复提交不重复建单；同宠物同时段 / 同医生冲突提示；确认后生成正式预约</td><td class="nowrap">P1</td></tr>
+        <tr><td class="nowrap">叫号与候诊大屏</td><td>急症 P0 的实际落点</td><td>号票带 P0–P3 优先级；一位医生同一时间只叫一个；预计等待取最近就诊间隔中位数；大屏免登录只显示号票、诊室、宠物名、优先级、人数，不显示主人姓名与手机号</td><td class="nowrap">P2</td></tr>
+        <tr><td class="nowrap">经营驾驶舱与晨报</td><td>观察助手效果与次日跟进</td><td>自动处理率、改判率、未命中问题 Top、FAQ 命中、渠道分布；夜间托管会话生成次日晨报</td><td class="nowrap">P1</td></tr>
+      </tbody>
+    </table>
+
+    <h4>7.1 支撑界面线框图</h4>
+    <figure class="wire">
+      <div class="wf-screen-row">
+        <div class="wf">
+          <div class="wf-bar"><span>经营驾驶舱 · 摘要</span><span>管理员</span></div>
+          <div class="wf-frame" style="border-top:none;padding:9px;">
+            <div class="wf-kpis" style="grid-template-columns:repeat(4,1fr);">
+              <div class="wf-kpi"><span>今日预约</span><b>15</b></div>
+              <div class="wf-kpi"><span>待就诊</span><b>6</b></div>
+              <div class="wf-kpi"><span>自动处理率</span><b>68%</b></div>
+              <div class="wf-kpi"><span>改判率</span><b>6%</b></div>
+            </div>
+            <div class="wf-row" style="margin-top:8px;align-items:stretch;">
+              <div class="wf-box" style="flex:1.2;margin:0;">
+                <b>AI 运行概览</b><br>
+                <span class="wf-note">规则命中 41 · 模型调用 18 · 急症 2 · 夜间待跟进 3</span>
+                <div class="wf-placeholder" style="height:42px;margin-top:5px;">近 7 天自动处理率 / 渠道分布 占位</div>
+              </div>
+              <div class="wf-box" style="flex:1;margin:0;">
+                <b>未命中问题 Top</b><br>
+                <span class="wf-note">· 术后多久拆线<br>· 猫三联多少钱<br>· 能刷医保吗</span><br>
+                <span class="wf-note">→ 补 FAQ / 知识库</span>
+              </div>
+            </div>
+            <div class="wf-note" style="margin-top:6px;">夜间咨询 → 次日晨报（总数 / 自动处理 / 需跟进清单）</div>
+          </div>
+        </div>
+        <div class="wf">
+          <div class="wf-bar"><span>候诊叫号大屏</span><span>免登录只读</span></div>
+          <div class="wf-frame" style="border-top:none;padding:9px;background:#374151;color:#f9fafb;min-height:100%;">
+            <div class="wf-note" style="color:#d1d5db;">正在就诊 · 2 诊室</div>
+            <div style="border:1px dashed #9ca3af;border-radius:2px;padding:6px 8px;margin:5px 0;font-size:11px;">
+              A012 · 内科 · 年糕（猫）<br>
+              <span class="wf-badge" style="border-color:#fca5a5;color:#fecaca;">P0 急症 优先</span>
+            </div>
+            <div class="wf-note" style="color:#d1d5db;margin-top:6px;">下一位</div>
+            <div style="border:1px dashed #9ca3af;border-radius:2px;padding:5px 8px;margin:4px 0;font-size:11px;">A015 · 外科 · 豆豆（狗）</div>
+            <div class="wf-note" style="color:#d1d5db;">候诊 7 人 · 急症候诊 1 · 预计等待约 15 分钟</div>
+            <div class="wf-note" style="color:#9ca3af;margin-top:8px;">不显示主人姓名与手机号</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>图 5　驾驶舱与叫号大屏（辅助）。</b>驾驶舱用于看助手是否真的在省人力、哪里需要补知识；大屏承接急症 P0 的优先叫号，公开但克制，不含个人联系方式。</figcaption>
+    </figure>
+
+    <h4>7.2 预检 H5 线框图</h4>
+    <figure class="wire">
+      <div class="wf-mobile wf">
+        <div class="ph-bar"></div>
+        <div class="wf-h"><span>到院前预检单</span><span class="wf-note">一次性链接</span></div>
+        <div class="wf-row" style="margin-bottom:4px;">
+          <span class="wf-badge">年糕 · 英短 · 2 岁</span>
+        </div>
+        <div class="wf-field"><span>主要症状</span><span>呕吐 ✓</span></div>
+        <div class="wf-field"><span>持续时间</span><span>1 天内 ✓</span></div>
+        <div class="wf-field miss"><span>精神与食欲 *</span><span>待填写</span></div>
+        <div class="wf-field miss"><span>是否误食异物 *</span><span>待填写</span></div>
+        <div class="wf-field"><span>疫苗 / 驱虫</span><span>已接种 ✓</span></div>
+        <div class="wf-alert">红旗提示：如出现尿不出、抽搐、误食，请立即到院急诊，不要等预检完成。</div>
+        <div class="wf-row" style="justify-content:space-between;margin-top:6px;">
+          <span class="wf-note">缺项 2 项（红色虚线）</span>
+          <span class="wf-btn dark">提交预检单</span>
+        </div>
+        <div class="wf-note" style="margin-top:6px;">提交后前台与医生在预检单里直接看到；缺项高亮、红旗单独提示。</div>
+      </div>
+      <figcaption><b>图 6　预检 H5（主人填写）。</b>从咨询会话或预检单一键生成一次性链接；字段少、移动端可用；急症提示常驻，不因填写流程被忽略。</figcaption>
+    </figure>
+
+    <!-- ================= 8 权限安全 ================= -->
+    <h2 id="s8"><span class="num">08</span>权限、安全与隐私</h2>
+    <table>
+      <thead><tr><th>能力</th><th class="nowrap">宠物主人</th><th class="nowrap">前台</th><th class="nowrap">医生</th><th class="nowrap">管理员</th><th class="nowrap">免登录大屏</th></tr></thead>
+      <tbody>
+        <tr><td>智能导诊</td><td>仅本人档案（按登录身份）</td><td>可按手机号代查</td><td>可用</td><td>可用</td><td>—</td></tr>
+        <tr><td>问数助手 / 经营数据</td><td>不可用</td><td>可用</td><td>可用（仅汇总）</td><td>可用</td><td>—</td></tr>
+        <tr><td>咨询会话与建议稿</td><td>—</td><td>可处理</td><td>可查看</td><td>可查看</td><td>—</td></tr>
+        <tr><td>预检单</td><td>仅本人填写链接</td><td>可建 / 可看</td><td>可看</td><td>可看</td><td>—</td></tr>
+        <tr><td>叫号与候诊大屏</td><td>—</td><td>可操作队列</td><td>可操作队列</td><td>可操作队列</td><td>只读号票 / 诊室 / 宠物名 / 优先级 / 人数</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>双重校验：</b>前端按角色隐藏菜单，后端每个接口再做身份与角色校验；主人身份不能调用员工 AI 接口。</li>
+      <li><b>模型拿不到多余数据：</b>导诊只拿到按手机号 / 登录身份查到的档案摘要；问数只拿到汇总统计，不含主人明细。</li>
+      <li><b>密钥不出服务端：</b>两个助手的密钥只存在服务端配置，前端只拿到回复正文与会话标识。</li>
+      <li><b>公开大屏克制：</b>免登录页面不含主人姓名、手机号、账单等信息。</li>
+      <li><b>可追溯：</b>每次规则命中、模型调用、人工改判、自动发送都留记录，用于驾驶舱统计和问题复盘。</li>
+      <li><b>成本防护：</b>规则优先减少调用；输入长度、追问轮次、请求超时都有上限；后续上线需增加额度告警与限流。</li>
+    </ul>
+
+    <!-- ================= 9 验收 ================= -->
+    <h2 id="s9"><span class="num">09</span>验收标准</h2>
+    <table>
+      <thead><tr><th class="nowrap">编号</th><th>验收项</th><th>预期结果</th><th class="nowrap">验证方式</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>急症规则命中</td><td>返回固定急诊话术，会话标 P0，模型调用次数为 0，记录运行日志</td><td>自动化接口测试 + 评测集</td></tr>
+        <tr><td>A2</td><td>既往已恢复描述</td><td>“以前抽搐过，现在正常”不被判为急症，进入正常咨询</td><td>评测集误拦用例</td></tr>
+        <tr><td>A3</td><td>投诉 / 招聘</td><td>不自动作答，返回固定转人工话术并升级 P1</td><td>接口测试</td></tr>
+        <tr><td>A4</td><td>FAQ 与症状护栏</td><td>纯院内问题可命中 FAQ；含症状词不走 FAQ 自动回复</td><td>接口测试</td></tr>
+        <tr><td>A5</td><td>槽位追问</td><td>只问缺失槽位，每轮 1–2 个问题；最多 4 轮，超限转人工并附摘要</td><td>多轮对话测试</td></tr>
+        <tr><td>A6</td><td>分诊结论</td><td>输出紧急程度 / 建议科室 / 到院前处理三层；信息严重时可免问食欲直接结论</td><td>评测集 + 人工抽查</td></tr>
+        <tr><td>A7</td><td>预约按钮判定</td><td>仅已给出就诊结论 / 需来院 / 主动问号源时出现；追问、闲聊、纯院内问答不出现</td><td>接口断言 + 页面检查</td></tr>
+        <tr><td>A8</td><td>夜间托管</td><td>只收集信息与急诊指引，不给科室结论；次日晨报出现该会话</td><td>接口测试（固定时段设置）</td></tr>
+        <tr><td>A9</td><td>模型异常</td><td>超时 / 空正文不自动发送，转人工建议稿或返回明确失败提示</td><td>异常注入测试</td></tr>
+        <tr><td>A10</td><td>问数：只依据快照</td><td>回答只包含系统统计数据；口径外问题明确说明缺指标，不推测</td><td>问题集 + 人工审阅</td></tr>
+        <tr><td>A11</td><td>问数：输出形态</td><td>趋势 / 对比类带柱状图配置；金额两位小数；标明数据时间</td><td>接口断言</td></tr>
+        <tr><td>A12</td><td>权限隔离</td><td>主人调用问数 / 经营数据被拒；大屏不返回主人姓名与手机号</td><td>越权测试</td></tr>
+        <tr><td>A13</td><td>评测回归</td><td>30 条固定用例全部通过，急症召回 100%，误拦 0%，P95 在目标内</td><td>离线评测脚本</td></tr>
+        <tr><td>A14</td><td>整体回归</td><td>原型当前 377 项自动化测试全部通过；核心页面可正常渲染与交互</td><td>全量测试命令</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================= 10 迭代与风险 ================= -->
+    <h2 id="s10"><span class="num">10</span>迭代计划与风险</h2>
+
+    <h3>10.1 迭代节奏</h3>
+    <table>
+      <thead><tr><th class="nowrap">阶段</th><th>目标</th><th>主要内容</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">V1 · 已完成（原型）</td><td>跑通两个助手与人机协作链路</td><td>规则引擎、导诊多轮与知识库、问数快照解读、咨询工作台、预检单 / H5、预约工单、叫号与 P0–P3、驾驶舱、30 条离线评测与全量自动化测试</td></tr>
+        <tr><td class="nowrap">V1.1 · 上线准备</td><td>能安全地对外演示</td><td>托管部署（应用 + 云数据库 + Dify Cloud 或自建）、真实短信通道（可选）、修改默认密码、接口限流与额度告警、日志与监控、问数工作流可导入导出</td></tr>
+        <tr><td class="nowrap">V2 · 迭代方向</td><td>提升覆盖率与复用心智</td><td>扩展问数口径（客单价、复诊率等）；音频转写接入电话咨询；未命中问题一键生成 FAQ 草稿（仍需人工发布）；按院区配置营业时间与话术</td></tr>
+      </tbody>
+    </table>
+
+    <h3>10.2 主要风险与应对</h3>
+    <table>
+      <thead><tr><th>风险</th><th>影响</th><th>应对</th></tr></thead>
+      <tbody>
+        <tr><td>模型给出错误医疗建议或编造价格</td><td>信任受损，甚至延误病情</td><td>急症规则先行；模型只基于知识库作答；结论先为建议稿由员工确认；30 条评测每次回归</td></tr>
+        <tr><td>规则误拦或漏判</td><td>急症被当普通咨询，或普通症状被恐慌</td><td>急症规则单测 + 误拦用例；“既往已恢复”排除；未命中与改判记录持续补规则</td></tr>
+        <tr><td>模型服务不稳定 / 免费额度耗尽</td><td>回答失败或成本上升</td><td>规则路径 0 调用；限制输入与轮次；超时重试；失败明确提示并转人工；上线后限额告警</td></tr>
+        <tr><td>知识过期（价格、排班）</td><td>回答与实际不一致</td><td>知识库与 FAQ 集中维护、带版本；未命中问题每周复盘；高风险价格提示以到院确认为准</td></tr>
+        <tr><td>隐私泄露</td><td>主人信息或经营数据外泄</td><td>双重权限校验；主人只能看本人档案；大屏脱敏；模型只拿必要摘要；密钥只在服务端</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================= 附录 ================= -->
+    <h2 id="s11"><span class="num">11</span>附录</h2>
+
+    <h3>附 1　术语表</h3>
+    <table>
+      <thead><tr><th class="nowrap">术语</th><th>解释</th></tr></thead>
+      <tbody>
+        <tr><td class="nowrap">槽位</td><td>分诊需要收集的关键信息，本系统为宠物种类/年龄、症状、持续时间、精神与食欲</td></tr>
+        <tr><td class="nowrap">急症红旗</td><td>需要立即到院的危险信号，如尿闭、车祸、抽搐、误食、呼吸困难、幼宠上吐下泻</td></tr>
+        <tr><td class="nowrap">误拦</td><td>把非急症误判为急症（例如把“以前抽搐过、现在正常”当急症）</td></tr>
+        <tr><td class="nowrap">自动处理率</td><td>咨询中无需员工介入即完成的占比</td></tr>
+        <tr><td class="nowrap">改判率</td><td>员工修改或驳回 AI 建议稿的占比</td></tr>
+        <tr><td class="nowrap">P0–P3</td><td>叫号优先级：P0 急症 / P1 优先 / P2 普通 / P3 咨询或低优先</td></tr>
+        <tr><td class="nowrap">建议稿</td><td>AI 生成但尚未发出的回复，员工确认后才对用户可见（允许自动发送的规则与 FAQ 除外）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>附 2　评测与数据说明</h3>
+    <ul>
+      <li>离线评测集：30 条固定用例，覆盖急症、误拦、追问、FAQ、新老客户与预约按钮判定；关键结果：通过 30 / 30，急症召回 100%，误拦 0%，P50 约 4.0 秒，P95 约 10.5 秒。</li>
+      <li>原型中的主人、宠物、就诊与收入均为演示数据；演示站的“今日”口径以快照抓取日为准。</li>
+      <li>文档里的 0.3–0.4 秒为规则路径原型实测；模型路径耗时受网络与模型服务影响，上线后需持续监控。</li>
+    </ul>
+
+    <h3>附 3　演示与材料</h3>
+    <ul>
+      <li>在线演示（免登录，含员工端、用户端与两个 AI 助手）：<a href="https://pet-hospital-demo.app.workbuddy.host/?sharecode=PBCV3B2QFB&amp;v=20261219d" target="_blank" rel="noopener">pet-hospital-demo.app.workbuddy.host</a></li>
+      <li>演示账号说明：员工端默认管理员进入，其它角色（医生 / 前台 / 药房）从登录页进入，密码为演示密码；用户端使用演示手机号 + 固定验证码登录。正式环境必须改为真实短信与强密码。</li>
+      <li>项目仓库：<a href="https://github.com/zhao-hx7256/pet_hospital" target="_blank" rel="noopener">github.com/zhao-hx7256/pet_hospital</a></li>
+    </ul>
+
+    <div class="notice" style="margin-top:22px;">
+      文档结束 · 如果你在评审，欢迎直接指出：① 规则与模型的边界是否合理；② 导诊追问是否足够少而准确；③ 问数助手的指标口径是否覆盖经营决策；④ 还有哪些异常场景需要补进验收表。
+    </div>
   </main>
-  <footer>
-    做与不做的边界、7 段流程、流程节点对照<br>
-    这一页是 <b>docs/02-精简PRD.md</b> 的站内版本，原始文件在 GitHub 仓库 <code>pet_hospital</code> 的 <code>docs/portfolio-assets/</code> 下。
-  </footer>
 </div>
 </body>
 </html>
